@@ -26,8 +26,8 @@ export function Archive({ slug, start, people, lang }: { slug: string; start: st
       {days.length ? (
         <ul className="grid gap-2 sm:grid-cols-2">
           {days.map((day) => {
-            const { guesses, won } = loadPlay(slug, day);
-            const answer = won ? byId.get(guesses.at(-1)!) : undefined;
+            const { guesses, won, revealed } = loadPlay(slug, day);
+            const answer = byId.get(won ? guesses.at(-1)! : (revealed ?? ""));
             return (
               <li key={day}>
                 <Link
@@ -45,7 +45,7 @@ export function Archive({ slug, start, people, lang }: { slug: string; start: st
                     <span className="label">{formatDay(day, lang)}</span>
                     <span className="truncate text-xs text-muted">
                       {answer
-                        ? `${answer.name} · ${t.solved(guesses.length)}`
+                        ? `${answer.name} · ${won ? t.solved(guesses.length) : t.revealedShort}`
                         : guesses.length
                           ? t.started(guesses.length)
                           : t.notPlayed}

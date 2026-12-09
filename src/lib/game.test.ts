@@ -126,6 +126,18 @@ test("playerStats : série du jour même, joués après coup comptés à part", 
   assert.deepEqual(st, { played: 5, won: 4, streak: 2, best: 2, average: 7 / 4, found: ["A", "B", "C", "D"] });
 });
 
+test("playerStats : réponse révélée = jouée, pas trouvée, série cassée ; collection seulement si gardée", () => {
+  const log: Record<string, Play> = {
+    "2026-12-01": { guesses: ["A"], won: true, late: false },
+    "2026-12-02": { guesses: ["X"], won: false, late: false, revealed: "B", kept: true },
+    "2026-12-03": { guesses: ["X"], won: false, late: false, revealed: "C", kept: false },
+    "2026-12-04": { guesses: ["D"], won: true, late: false },
+    "2026-12-05": { guesses: ["X"], won: false, late: false, revealed: "E" }, // aujourd'hui, révélée : casse la série
+  };
+  const st = playerStats("2026-12-01", "2026-12-05", (d) => log[d] ?? { guesses: [], won: false, late: false });
+  assert.deepEqual(st, { played: 5, won: 2, streak: 0, best: 1, average: 1, found: ["A", "B", "D"] });
+});
+
 test("dailyShuffle : même ordre le même jour, autre ordre le lendemain, rien de perdu", () => {
   const list = Array.from({ length: 50 }, (_, i) => i);
   const a = dailyShuffle(list, "2026-12-09");

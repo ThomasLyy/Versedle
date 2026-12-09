@@ -8,8 +8,10 @@ import {
   compare,
   isDay,
   normalize,
+  REVEAL_AFTER,
   suggest,
   type Game,
+  type Play,
   type Value,
   type Verdict,
 } from "@/lib/game";
@@ -114,9 +116,10 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
   const answerIndex = indexById.get(answerId)!; // vérifié par AnswerLoader
   const answer = game.characters[answerIndex];
 
-  const [guesses, setGuesses] = useState(() =>
-    loadPlay(game.slug, day).guesses.flatMap((id) => indexById.get(id) ?? []),
-  );
+  const [saved] = useState(() => loadPlay(game.slug, day));
+  const [guesses, setGuesses] = useState(() => saved.guesses.flatMap((id) => indexById.get(id) ?? []));
+  const [revealed, setRevealed] = useState(saved.revealed === answerId);
+  const [kept, setKept] = useState(saved.kept);
   const [fresh, setFresh] = useState<number | null>(null); // essai à révéler en animation
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
@@ -127,6 +130,26 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
 
   const won = guesses.includes(answerIndex);
   const guessed = new Set(guesses);
+
+  function persist(next: number[], extra: Partial<Play> = {}) {
+    savePlay(game.slug, day, {
+      guesses: next.map((i) => game.characters[i].id),
+      won: next.includes(answerIndex),
+      late: past,
+      ...(revealed && { revealed: answerId, kept }),
+      ...extra,
+    });
+  }
+
+  function reveal() {
+    setRevealed(true);
+    persist(guesses, { revealed: answerId });
+  }
+
+  function keep(choice: boolean) {
+    setKept(choice);
+    persist(guesses, { revealed: answerId, kept: choice });
+  }
   const remaining = game.characters.filter((_, i) => !guessed.has(i)).map((c) => c.name);
   const suggestions = open ? suggest(remaining, input) : [];
   const active = Math.min(activeIndex, suggestions.length - 1);
@@ -138,7 +161,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
     const next = [...guesses, index];
     setGuesses(next);
     setFresh(index);
-    savePlay(game.slug, day, { guesses: next.map((i) => game.characters[i].id), won: index === answerIndex, late: past });
+    persist(next);
     setInput("");
     setError("");
     setActiveIndex(0);
@@ -178,6 +201,29 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
 
   // Le dernier essai gagnant se révèle avant le panneau de victoire.
   const revealDelay = fresh === answerIndex ? game.attributes.length * 110 + 400 : 0;
+  const link = "label flex min-h-11 items-center text-accent hover:text-text";
+  const collectionLink = (
+    <Link href={`/${lang}/${game.slug}/collection`} className={link}>
+      {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)} ▶
+    </Link>
+  );
+  // Bas des panneaux de fin (trouvé ou révélé) : stats, puis la suite.
+  const footer = (
+    <>
+      <div className="w-full max-w-md border-t border-line pt-4">
+        <Stats slug={game.slug} start={game.start} today={today} lang={lang} />
+      </div>
+      <div>
+        {past ? (
+          <Link href={`/${lang}/${game.slug}/archive`} className={link}>
+            {t.archive} →
+          </Link>
+        ) : (
+          <Countdown lang={lang} />
+        )}
+      </div>
+    </>
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -197,12 +243,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
         >
           <Avatar character={answer} size={128} className="border-b-4 border-accent" />
           <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
-          <Link
-            href={`/${lang}/${game.slug}/collection`}
-            className="label flex min-h-11 items-center text-accent hover:text-text"
-          >
-            {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)} ▶
-          </Link>
+          {collectionLink}
           <button
             onClick={share}
             className="btn btn-accent"
@@ -220,18 +261,30 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
               className="w-full max-w-xs resize-none border border-line bg-surface-2 p-3 text-center font-mono text-sm"
             />
           )}
-          <div className="w-full max-w-md border-t border-line pt-4">
-            <Stats slug={game.slug} start={game.start} today={today} lang={lang} />
-          </div>
-          <div>
-            {past ? (
-              <Link href={`/${lang}/${game.slug}/archive`} className="label flex min-h-11 items-center text-accent hover:text-text">
-                {t.archive} →
-              </Link>
-            ) : (
-              <Countdown lang={lang} />
-            )}
-          </div>
+          {footer}
+        </section>
+      ) : revealed ? (
+        <section role="status" className="flex flex-col items-center gap-4 border-t-8 border-line bg-surface px-6 py-8 text-center">
+          <Avatar character={answer} size={128} className="border-b-4 border-line" />
+          <p className="headline max-w-lg text-4xl text-balance">{t.revealed(answer.name)}</p>
+          {kept === undefined ? (
+            <div className="flex flex-col items-center gap-3">
+              <p className="label">{t.keepQuestion}</p>
+              <div className="flex gap-3">
+                <button onClick={() => keep(true)} className="btn btn-accent">
+                  {t.yes}
+                </button>
+                <button onClick={() => keep(false)} className="btn btn-ghost">
+                  {t.no}
+                </button>
+              </div>
+            </div>
+          ) : kept ? (
+            collectionLink
+          ) : (
+            <p className="text-muted">{t.notKept}</p>
+          )}
+          {footer}
         </section>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-2">
@@ -297,6 +350,11 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
           <p id="guess-error" className="min-h-5 text-sm text-rose-300" aria-live="polite">
             {error}
           </p>
+          {guesses.length >= REVEAL_AFTER && (
+            <button type="button" onClick={reveal} className="btn btn-ghost self-start">
+              {t.reveal}
+            </button>
+          )}
         </form>
       )}
 
