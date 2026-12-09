@@ -20,6 +20,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
         "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).",
         "Univers jeu vidéo, anime / manga, gacha, comics et films & séries, avec un filtre par catégorie et une recherche.",
         "Énigmes précédentes rejouables, statistiques et série de victoires par univers.",
+        "Une collection par univers : chaque perso trouvé y prend sa place.",
         "Partage du résultat sans dévoiler la réponse.",
         "Site en français et en anglais.",
       ],
@@ -27,6 +28,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
         "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time).",
         "Video game, anime / manga, gacha, comics and films & series universes, with a category filter and a search bar.",
         "Replayable past puzzles, stats and win streak for each universe.",
+        "A collection for each universe: every character you find takes their place in it.",
         "Share your result without spoiling the answer.",
         "Site available in French and English.",
       ],
@@ -235,7 +237,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Ce qui est enregistré",
           body: [
-            "Tes parties (essais, victoires, série) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
           ],
         },
         {
@@ -261,7 +263,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "What is stored",
           body: [
-            "Your games (guesses, wins, streak) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
+            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
           ],
         },
         {

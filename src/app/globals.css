@@ -1,79 +1,80 @@
 @import "tailwindcss";
 
+/* Charte : docs/brand-guidelines.md. Écran de sélection : noir rayé, jaune, titres condensés en italique. */
 @theme inline {
-  --color-ink: #0c0e13;
-  --color-surface: #151821;
-  --color-surface-2: #1d212d;
-  --color-line: rgb(255 255 255 / 0.09);
-  --color-text: #eceef3;
-  --color-muted: #9aa1b2;
+  --color-ink: #0d0d12;
+  --color-surface: #18181f;
+  --color-surface-2: #23232c;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-text: #f2f0ea;
+  --color-muted: #a3a097;
+  /* Jaune Versedle : marque, bouton principal, sélection. Texte noir dessus. */
+  --color-brand: #ffd400;
   /* Verdicts : contraste ≥ 4.5:1 avec du texte blanc. */
   --color-correct: #23845a;
   --color-partial: #a8640f;
   --color-wrong: #7d2b37;
   /* Couleur du jeu courant, posée par la page (style="--accent: …"). */
   --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-shoulders);
 }
 
 :root {
-  --accent: #e8e3d6;
+  --accent: #ffd400;
   color-scheme: dark;
 }
 
 body {
-  background: var(--color-ink);
+  background-color: var(--color-ink);
+  /* Rayures fines en biais, le fond de l'écran de sélection. */
+  background-image: repeating-linear-gradient(115deg, transparent 0 22px, rgb(255 255 255 / 0.025) 22px 23px);
   color: var(--color-text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-barlow), system-ui, sans-serif;
 }
 
-/* Halo de la couleur du jeu en haut de page. */
-.glow {
-  background:
-    radial-gradient(60rem 28rem at 20% -6rem, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
-    radial-gradient(40rem 22rem at 90% -4rem, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%);
+/* Titre maison : condensé, noir, italique, capitales. */
+@utility headline {
+  font-family: var(--font-shoulders), system-ui, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
 }
 
-/* Entrée de page, une fois au chargement. */
-.enter {
-  animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
+/* Panneau coupé en biais (parallélogramme) : le texte reste droit, contrairement à un skew. */
+@utility cut {
+  clip-path: polygon(0.6rem 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
 }
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+@utility cut-sm {
+  clip-path: polygon(0.35rem 0, 100% 0, calc(100% - 0.35rem) 100%, 0 100%);
 }
 
 /* Révélation des cases d'un nouvel essai, une par une. */
 .reveal {
-  animation: reveal 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms);
-  transform-origin: 50% 0;
+  animation: reveal 0.45s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 100ms);
 }
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: perspective(400px) rotateX(-80deg);
+    transform: translateX(-10px) skewX(-8deg);
   }
 }
 
-/* Portrait de la réponse quand on gagne. */
+/* Victoire : le panneau entre comme un « K.O. ». */
 .pop {
-  animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 @keyframes pop {
   from {
     opacity: 0;
-    transform: scale(0.6);
+    transform: scale(1.15) skewX(-6deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter,
   .reveal,
   .pop {
     animation: none;

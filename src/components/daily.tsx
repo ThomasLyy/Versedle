@@ -37,13 +37,16 @@ export function savePlay(slug: string, day: string, play: Play) {
 export const loadStats = (slug: string, start: string, today: string) =>
   playerStats(start, today, (day) => loadPlay(slug, day));
 
+/** Ids des persos trouvés dans cet univers (sa collection). */
+export const loadCollection = (slug: string, start: string, today: string) => new Set(loadStats(slug, start, today).found);
+
 /** « 04:12:09 » avant minuit à Paris ; rien côté serveur. */
 export function Countdown({ lang }: { lang: Locale }) {
   const left = useSyncExternalStore(everySecond, () => secondsUntilNextPuzzle(), () => null);
   return (
-    <p className="text-sm text-muted">
-      {dictionaries[lang].nextIn}{" "}
-      <time className="font-mono text-base font-semibold text-text tabular-nums" suppressHydrationWarning>
+    <p className="flex items-baseline gap-2 text-sm font-semibold uppercase tracking-wide text-muted">
+      {dictionaries[lang].nextIn}
+      <time className="headline text-2xl text-text tabular-nums" suppressHydrationWarning>
         {left === null
           ? "--:--:--"
           : `${pad(Math.floor(left / 3600))}:${pad(Math.floor((left % 3600) / 60))}:${pad(left % 60)}`}
@@ -58,7 +61,7 @@ export function TodayStatus({ slug, lang }: { slug: string; lang: Locale }) {
   const today = useToday();
   const { guesses, won } = today ? loadPlay(slug, today) : EMPTY;
   const status = !guesses.length ? t.todo : won ? `✓ ${t.solved(guesses.length)}` : t.started(guesses.length);
-  return <span className="text-xs font-medium text-muted">{status}</span>;
+  return <span className="text-xs font-semibold uppercase tracking-wide text-muted">{status}</span>;
 }
 
 /** Parties, victoires, série en cours, meilleure série, essais moyens. */
@@ -77,7 +80,7 @@ export function Stats({ slug, start, today, lang }: { slug: string; start: strin
       {items.map(([value, label]) => (
         <div key={label} className="flex flex-col-reverse gap-0.5">
           <dt className="text-[11px] leading-tight text-muted">{label}</dt>
-          <dd className="font-display text-2xl font-bold tabular-nums">{value}</dd>
+          <dd className="headline text-4xl tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>

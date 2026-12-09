@@ -147,18 +147,20 @@ export type Play = { guesses: string[]; won: boolean; late: boolean };
 /** Bilan du joueur du jour `start` à `today` ; `load(day)` donne sa partie de ce jour-là. */
 export function playerStats(start: string, today: string, load: (day: string) => Play) {
   let played = 0, won = 0, total = 0, streak = 0, best = 0;
+  const found: string[] = []; // collection : le dernier essai d'une partie gagnée est la réponse
   for (let day = start; day <= today; day = addDays(day, 1)) {
     const { guesses, won: solved, late } = load(day);
     if (guesses.length) played++;
     if (solved) {
       won++;
       total += guesses.length;
+      found.push(guesses.at(-1)!);
     }
     // Série : énigmes trouvées le jour même ; celle d'aujourd'hui, pas encore trouvée, ne la casse pas.
     if (solved && !late) best = Math.max(best, ++streak);
     else if (day !== today) streak = 0;
   }
-  return { played, won, streak, best, average: won ? total / won : 0 };
+  return { played, won, streak, best, average: won ? total / won : 0, found };
 }
 
 /** Les `limit` premiers noms qui commencent par la saisie, puis ceux qui la contiennent. */

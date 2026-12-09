@@ -115,7 +115,8 @@ test("playerStats : série du jour même, joués après coup comptés à part", 
     "2026-12-05": { guesses: ["X"], won: false, late: false }, // aujourd'hui, pas encore trouvé
   };
   const st = playerStats("2026-12-01", "2026-12-05", (d) => log[d] ?? { guesses: [], won: false, late: false });
-  assert.deepEqual(st, { played: 5, won: 4, streak: 2, best: 2, average: 7 / 4 });
+  // found : la collection, rattrapages compris, dans l'ordre des jours.
+  assert.deepEqual(st, { played: 5, won: 4, streak: 2, best: 2, average: 7 / 4, found: ["A", "B", "C", "D"] });
 });
 
 test("todayKey suit l'heure de Paris", () => {

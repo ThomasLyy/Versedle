@@ -69,7 +69,7 @@ const TEXT = {
 } satisfies Record<Locale, unknown>;
 
 const field =
-  "min-h-11 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm placeholder:text-muted focus:border-text/40 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text";
+  "min-h-11 w-full border-b-2 border-line bg-surface px-4 py-2.5 text-sm placeholder:text-muted focus:border-brand focus:outline-none";
 
 export function FeedbackForm({ lang, universes }: { lang: Locale; universes: string[] }) {
   const t = TEXT[lang];
@@ -95,12 +95,12 @@ export function FeedbackForm({ lang, universes }: { lang: Locale; universes: str
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-medium">{t.kind}</legend>
+        <legend className="mb-2 text-sm font-bold uppercase tracking-wide">{t.kind}</legend>
         <div className="flex flex-wrap gap-2">
           {KINDS.map((k) => (
             <label
               key={k}
-              className="flex min-h-10 cursor-pointer items-center rounded-full border border-line px-4 text-sm text-muted transition hover:text-text has-checked:border-text has-checked:bg-text has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-text"
+              className="cut-sm flex min-h-10 cursor-pointer items-center bg-surface px-4 text-sm font-bold uppercase tracking-wide text-muted transition hover:text-text has-checked:bg-brand has-checked:text-ink has-focus-visible:text-text has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-text"
             >
               <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="sr-only" />
               {t.kinds[k]}
@@ -153,7 +153,7 @@ export function FeedbackForm({ lang, universes }: { lang: Locale; universes: str
       <div className="flex flex-col gap-3">
         <button
           type="submit"
-          className="flex min-h-12 w-fit items-center gap-2 rounded-full bg-text px-7 font-semibold text-ink transition hover:gap-3 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+          className="cut flex min-h-12 w-fit items-center gap-2 bg-brand px-8 font-bold uppercase tracking-wide text-ink transition hover:bg-text focus-visible:bg-text focus-visible:outline-none active:scale-95"
         >
           {t.submit}
           <span aria-hidden>↗</span>

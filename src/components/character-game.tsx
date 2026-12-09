@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Countdown, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
+import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
 import {
   answerId,
   compare,
@@ -21,7 +21,7 @@ export function CharacterGame({ game, lang }: { game: Game; lang: Locale }) {
   // À minuit la date change, et key={day} recrée le plateau sur la nouvelle énigme.
   const today = useToday();
   const asked = useSearchParams().get("day");
-  if (!today) return <div aria-hidden className="h-16 rounded-2xl border border-line bg-surface" />;
+  if (!today) return <div aria-hidden className="h-16 bg-surface" />;
   // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (pas de triche sur demain).
   const day = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= game.schedule.start && asked < today ? asked : today;
   return <Board key={day} game={game} lang={lang} day={day} today={today} />;
@@ -44,7 +44,7 @@ const VERDICT_EMOJI: Record<Verdict, string> = {
   unknown: "⬛",
 };
 
-/** Portrait rond du perso, ou son initiale quand il n'a pas d'image. */
+/** Portrait carré du perso, ou son initiale quand il n'a pas d'image. */
 export function Avatar({ character, size, className = "" }: { character: { name: string; image?: Value }; size: number; className?: string }) {
   const style = { width: size, height: size };
   if (typeof character.image !== "string") {
@@ -52,7 +52,7 @@ export function Avatar({ character, size, className = "" }: { character: { name:
       <span
         aria-hidden
         style={style}
-        className={`grid shrink-0 place-items-center rounded-full bg-surface-2 font-display font-bold text-muted ${className}`}
+        className={`headline grid shrink-0 place-items-center bg-surface-2 text-muted ${className}`}
       >
         {character.name[0]}
       </span>
@@ -66,7 +66,7 @@ export function Avatar({ character, size, className = "" }: { character: { name:
       width={size}
       height={size}
       style={style}
-      className={`shrink-0 rounded-full bg-surface-2 object-cover ${className}`}
+      className={`shrink-0 bg-surface-2 object-cover ${className}`}
     />
   );
 }
@@ -159,9 +159,9 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
   return (
     <div className="flex flex-col gap-6">
       {past && (
-        <p className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-5 py-3 text-sm">
-          <span className="font-semibold">{t.pastPuzzle(formatDay(day, lang))}</span>
-          <Link href={`/${lang}/${game.slug}`} className="flex min-h-11 items-center font-semibold text-accent hover:underline">
+        <p className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-accent bg-surface px-5 py-2 text-sm">
+          <span className="font-bold uppercase tracking-wide">{t.pastPuzzle(formatDay(day, lang))}</span>
+          <Link href={`/${lang}/${game.slug}`} className="flex min-h-11 items-center font-bold uppercase tracking-wide text-accent hover:text-text">
             {t.backToToday}
           </Link>
         </p>
@@ -169,15 +169,20 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
       {won ? (
         <section
           role="status"
-          className="pop relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl border border-accent/40 bg-surface px-6 py-8 text-center"
+          className="pop flex flex-col items-center gap-4 border-t-8 border-accent bg-surface px-6 py-8 text-center"
           style={{ animationDelay: `${revealDelay}ms` }}
         >
-          <div aria-hidden className="glow pointer-events-none absolute inset-0" />
-          <Avatar character={answer} size={112} className="relative ring-4 ring-accent" />
-          <p className="relative font-display text-2xl font-bold tracking-tight">{t.won(answer.name, guesses.length)}</p>
+          <Avatar character={answer} size={128} className="border-b-4 border-accent" />
+          <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
+          <Link
+            href={`/${lang}/${game.slug}/collection`}
+            className="flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-accent hover:text-text"
+          >
+            {t.addedToCollection(loadCollection(game.slug, game.schedule.start, today).size, game.characters.length)} ▶
+          </Link>
           <button
             onClick={share}
-            className="relative min-h-11 rounded-full bg-accent px-6 font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95"
+            className="cut min-h-12 bg-accent px-8 font-bold uppercase tracking-wide text-ink transition hover:bg-text focus-visible:bg-text focus-visible:outline-none active:scale-95"
           >
             {copied ? t.copied : t.share}
           </button>
@@ -189,15 +194,15 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
               rows={manualShare.split("\n").length}
               onFocus={(e) => e.target.select()}
               autoFocus
-              className="relative w-full max-w-xs resize-none rounded-xl border border-line bg-surface-2 p-3 text-center font-mono text-sm"
+              className="w-full max-w-xs resize-none border border-line bg-surface-2 p-3 text-center font-mono text-sm"
             />
           )}
-          <div className="relative w-full max-w-md border-t border-line pt-4">
+          <div className="w-full max-w-md border-t border-line pt-4">
             <Stats slug={game.slug} start={game.schedule.start} today={today} lang={lang} />
           </div>
-          <div className="relative">
+          <div>
             {past ? (
-              <Link href={`/${lang}/${game.slug}/archive`} className="flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">
+              <Link href={`/${lang}/${game.slug}/archive`} className="flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-accent hover:text-text">
                 {t.archive} →
               </Link>
             ) : (
@@ -207,7 +212,7 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
         </section>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-2">
-          <label htmlFor="guess" className="text-sm font-medium text-muted">
+          <label htmlFor="guess" className="text-sm font-bold uppercase tracking-wide text-muted">
             {t.typeName}
           </label>
           <div className="flex gap-2">
@@ -231,13 +236,13 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
                 onFocus={() => setOpen(true)}
                 onBlur={() => setOpen(false)}
                 autoComplete="off"
-                className="h-14 w-full rounded-2xl border border-line bg-surface px-5 text-base placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+                className="h-14 w-full border-b-4 border-line bg-surface px-5 text-lg font-medium placeholder:text-muted/70 focus:border-accent focus:outline-none"
               />
               {suggestions.length > 0 && (
                 <ul
                   id="guess-suggestions"
                   role="listbox"
-                  className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-surface-2 p-1.5 shadow-2xl shadow-black/50"
+                  className="absolute z-20 mt-1 w-full overflow-hidden border-t-4 border-accent bg-surface-2 p-1 shadow-2xl shadow-black/60"
                 >
                   {suggestions.map((name, i) => (
                     <li
@@ -251,18 +256,18 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
                         guess(name);
                       }}
                       onMouseEnter={() => setActiveIndex(i)}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 ${
-                        i === active ? "bg-accent/15 text-text" : "text-text/90"
+                      className={`flex cursor-pointer items-center gap-3 border-l-4 px-3 py-1.5 ${
+                        i === active ? "border-accent bg-accent/15 text-text" : "border-transparent text-text/90"
                       }`}
                     >
-                      <Avatar character={game.characters[indexByName.get(normalize(name))!]} size={36} />
-                      <span className="font-medium">{name}</span>
+                      <Avatar character={game.characters[indexByName.get(normalize(name))!]} size={40} />
+                      <span className="font-semibold">{name}</span>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-            <button className="h-14 rounded-2xl bg-accent px-6 font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95">
+            <button className="cut h-14 bg-accent px-8 font-bold uppercase tracking-wide text-ink transition hover:bg-text focus-visible:bg-text focus-visible:outline-none active:scale-95">
               {t.submit}
             </button>
           </div>
@@ -275,11 +280,11 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
       {guesses.length > 0 && (
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-            <span className="font-semibold text-text">{t.attempts(guesses.length)}</span>
+            <span className="headline text-2xl text-text">{t.attempts(guesses.length)}</span>
             <ul className="flex flex-wrap gap-3">
               {(["correct", "partial", "wrong", "unknown"] as const).map((v) => (
                 <li key={v} className="flex items-center gap-1.5">
-                  <span aria-hidden className={`size-3 rounded-sm ${VERDICT_STYLE[v]}`} />
+                  <span aria-hidden className={`cut-sm h-3 w-4 ${VERDICT_STYLE[v]}`} />
                   {t.legend[v]}
                 </li>
               ))}
@@ -311,8 +316,8 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
                     <tr key={index}>
                       <th
                         scope="row"
-                        className={`rounded-xl border px-2 py-2 text-left font-semibold ${
-                          index === answerIndex ? "border-accent bg-accent/15" : "border-line bg-surface"
+                        className={`border-l-4 px-2 py-2 text-left font-bold ${
+                          index === answerIndex ? "border-accent bg-accent/15" : "border-transparent bg-surface"
                         }`}
                       >
                         <span className="flex items-center gap-3 pr-2">
@@ -325,7 +330,7 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
                         return (
                           <td
                             key={a.key}
-                            className={`h-16 min-w-20 rounded-xl px-2 py-1.5 font-medium leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
+                            className={`h-16 min-w-20 px-2 py-1.5 font-semibold leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
                             style={{ "--i": i } as React.CSSProperties}
                           >
                             {format(c[a.key], a.unit, lang)}
