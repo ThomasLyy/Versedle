@@ -55,7 +55,7 @@ L'accueil, le filtre par catégorie et les pages de jeu s'adaptent seuls.
 
 ```
 feat/xxx ─┐
-fix/xxx  ─┼─ PR ─▶ dev ─ PR ─▶ main ─▶ production (Vercel)
+fix/xxx  ─┼─ PR ─▶ dev ─ PR ─▶ main ─▶ production (Scaleway)
 docs/xxx ─┘
 ```
 
@@ -63,15 +63,17 @@ docs/xxx ─┘
 - **`dev` est la branche d'intégration.** Les branches de travail en partent et y reviennent par PR. Une PR `dev → main` part en production.
 - **Préfixes des branches de travail :** `feat/` pour une fonctionnalité, `fix/` pour un bug, `data/` pour une fiche ou un univers, `docs/` pour la documentation, `chore/` pour la maintenance.
 - **CI** (`.github/workflows/ci.yml`) : lint, types, tests et build, à chaque push sur une branche et sur chaque PR. Une PR ne peut être fusionnée que si la CI est verte.
-- **CD** (`.github/workflows/deploy.yml`) : à chaque merge sur `main`, la CI est rejouée, puis le site est construit et mis en production sur Vercel. Les déploiements automatiques de Vercel sont coupés (`vercel.json`) pour que seule cette chaîne déploie.
+- **CD** (`.github/workflows/deploy.yml`) : à chaque merge sur `main`, la CI est rejouée, puis une image Docker du site (`Dockerfile`, serveur Next autonome) est poussée dans le registre Scaleway et mise en production sur Scaleway Serverless Containers (Paris). Le conteneur est créé au premier déploiement ; il s'éteint sans visite et monte à 2 instances au plus.
 
 ### Mise en place (une seule fois)
 
-1. **Vercel**
-   - Créer le projet : importer le dépôt GitHub, framework Next.js.
-   - Créer un token dans Account Settings → Tokens.
-   - Lancer `npx vercel link` dans le dépôt : la commande crée `.vercel/project.json`, qui contient `orgId` et `projectId`.
-2. **Secrets GitHub** (Settings → Secrets and variables → Actions) : `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+1. **Scaleway** (console, région Paris `fr-par`) :
+   - Container Registry : créer un namespace **privé**, par exemple `versedle`.
+   - Serverless Containers : créer un namespace, et noter son ID. Ne pas créer le conteneur : le premier déploiement s'en charge.
+   - IAM : créer une clé d'API pour le projet, et noter l'ID du projet et celui de l'organisation.
+2. **GitHub** (Settings → Secrets and variables → Actions) :
+   - secrets : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID` ;
+   - variables : `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre), `SCW_CONTAINER_NAMESPACE_ID` (l'ID du namespace des conteneurs).
 3. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
    - exiger une pull request ;
    - exiger le statut `check` ;

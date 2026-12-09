@@ -11,9 +11,9 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 
 - [ ] Date de la 1re énigme : `START = "2026-12-01"` dans `scripts/schedule.mjs`, l'historique remonte jusque-là. Pour la changer, supprimer les `src/games/*/schedule.json` puis lancer `npm run schedule`. Possible seulement tant que le site n'est pas en ligne : ensuite, les jours passés sont figés.
 - [ ] **Mettre en place la CD**, en suivant CONTRIBUTING.md (« Mise en place ») :
-  - créer le projet Vercel ;
-  - ajouter les 3 secrets GitHub ;
-  - brancher le domaine.
+  - créer les namespaces Scaleway et la clé d'API ;
+  - ajouter les 4 secrets et les 2 variables GitHub ;
+  - brancher le domaine sur le conteneur.
   Mettre à jour la page Confidentialité si l'hébergeur ajoute de la mesure d'audience.
 - [ ] SEO :
   - `metadataBase`, `sitemap.xml`, `robots.txt` ;
