@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { extend } from "./schedule.mjs";
+import { duplicateNames, extend } from "./schedule.mjs";
 
 const ids = ["A", "B", "C", "D", "E"];
 
@@ -18,4 +18,10 @@ test("extend : jours figés intacts, nouveau perso dans la suite du cycle, perso
   assert.deepEqual(days.slice(0, 4), ["A", "B", "C", "D"]);
   assert.ok(["A", "B", "C", "D", "F"].includes(days[4])); // E retiré
   assert.ok(days.slice(4, 6).includes("F")); // F finit le 1er cycle
+});
+
+test("duplicateNames : même nom sans accents ni casse, dans l'une ou l'autre langue", () => {
+  assert.deepEqual(duplicateNames([{ name: "Mew" }, { name: "Mewtwo" }]), []);
+  assert.deepEqual(duplicateNames([{ name: { fr: "Pikachu", en: "Pikachu" } }, { name: { fr: "pikachu", en: "Pikachu Libre" } }]), ["pikachu"]);
+  assert.deepEqual(duplicateNames([{ name: "Élise" }, { name: "Elise" }]), ["Elise", "Elise"]);
 });

@@ -10,6 +10,7 @@ import {
   normalize,
   dailyShuffle,
   isDay,
+  isPlayable,
   playerStats,
   secondsUntilNextPuzzle,
   suggest,
@@ -136,6 +137,18 @@ test("isDay : seulement de vraies dates AAAA-MM-JJ", () => {
   assert.equal(isDay("2026-12-05"), true);
   assert.equal(isDay("2024-02-29"), true);
   for (const s of ["2026-13-01", "2026-02-30", "2026-12-5", "2026-12-05x", "", "../../etc"]) assert.equal(isDay(s), false, s);
+});
+
+test("isPlayable : jours passés et du jour, demain seulement 5 min avant minuit", () => {
+  const start = "2026-12-01";
+  const at = (iso: string) => new Date(iso);
+  assert.equal(isPlayable("2026-12-09", start, at("2026-12-09T12:00:00Z")), true);
+  assert.equal(isPlayable("2026-12-01", start, at("2026-12-09T12:00:00Z")), true);
+  assert.equal(isPlayable("2026-11-30", start, at("2026-12-09T12:00:00Z")), false); // avant le lancement
+  assert.equal(isPlayable("2026-12-10", start, at("2026-12-09T22:50:00Z")), false); // 23:50 à Paris : trop tôt
+  assert.equal(isPlayable("2026-12-10", start, at("2026-12-09T22:57:00Z")), true); // 23:57 : horloge du joueur en avance
+  assert.equal(isPlayable("2026-12-11", start, at("2026-12-09T22:57:00Z")), false);
+  assert.equal(isPlayable("../../etc", start, at("2026-12-09T12:00:00Z")), false);
 });
 
 test("todayKey suit l'heure de Paris", () => {
