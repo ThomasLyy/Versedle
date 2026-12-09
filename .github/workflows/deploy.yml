@@ -1,6 +1,6 @@
 name: Deploy
 
-# Chaque merge sur main : CI complète, puis image Docker poussée sur Scaleway et mise en production.
+# Chaque merge sur main (déjà vérifié par la CI de sa PR) : image Docker poussée sur Scaleway et mise en production.
 # Réglages à créer dans GitHub (Settings → Secrets and variables → Actions), voir CONTRIBUTING.md :
 # - secrets : SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID, SCW_DEFAULT_ORGANIZATION_ID, SCW_REGISTRY_NAMESPACE
 # Tout en secrets, jamais en variables : les logs sont publics, seuls les secrets y sont masqués.
@@ -20,11 +20,7 @@ env:
   DOMAINS: versedle.net www.versedle.net
 
 jobs:
-  ci:
-    uses: ./.github/workflows/ci.yml
-
   deploy:
-    needs: ci
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -83,3 +79,15 @@ jobs:
           for host in $DOMAINS; do
             grep -qx "$host" <<< "$attached" || scw container domain create container-id="$id" hostname="$host" region="$REGION" -o json > /dev/null
           done
+
+      # Garde les 5 dernières images : le registre public n'est gratuit que jusqu'à 75 Go.
+      # Un échec ici ne doit pas marquer la mise en production comme ratée : le site est déjà à jour.
+      - name: Ménage du registre
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          rns=$(scw registry namespace list region="$REGION" -o json | jq -r --arg n "${{ secrets.SCW_REGISTRY_NAMESPACE }}" 'map(select(.name == $n))[0].id')
+          img=$(scw registry image list namespace-id="$rns" region="$REGION" -o json | jq -r 'map(select(.name == "versedle"))[0].id')
+          scw registry tag list image-id="$img" region="$REGION" -o json \
+            | jq -r 'sort_by(.created_at) | reverse | .[5:][].id' \
+            | xargs -r -I{} scw registry tag delete {} region="$REGION" -o json > /dev/null
