@@ -23,7 +23,13 @@ export function loadPlay(slug: string, day: string): Play {
   try {
     const p = JSON.parse(localStorage.getItem(playKey(slug, day)) ?? "null");
     return p && Array.isArray(p.guesses)
-      ? { guesses: p.guesses.filter((g: unknown) => typeof g === "string"), won: p.won === true, late: p.late === true }
+      ? {
+          guesses: p.guesses.filter((g: unknown) => typeof g === "string"),
+          won: p.won === true,
+          late: p.late === true,
+          ...(typeof p.revealed === "string" && { revealed: p.revealed }),
+          ...(typeof p.kept === "boolean" && { kept: p.kept }),
+        }
       : EMPTY;
   } catch {
     return EMPTY;

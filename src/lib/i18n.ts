@@ -71,6 +71,13 @@ export const dictionaries = {
     won: (name: string, n: number) => `Bravo ! C'était ${name}, trouvé en ${plural(n, "essai")}.`,
     share: "Partager",
     copied: "Copié !",
+    reveal: "Révéler la réponse",
+    revealed: (name: string) => `La réponse était ${name}.`,
+    revealedShort: "Réponse révélée",
+    keepQuestion: "L'ajouter à ta collection ?",
+    yes: "Oui",
+    no: "Non",
+    notKept: "Pas ajouté à ta collection.",
     shareText: (title: string, day: string, n: number) => `${SITE.name} ${title} ${day} : trouvé en ${plural(n, "essai")}`,
     verdict: {
       correct: "correct",
@@ -139,6 +146,13 @@ export const dictionaries = {
     won: (name: string, n: number) => `Well done! It was ${name}, found in ${plural(n, "guess", "guesses")}.`,
     share: "Share",
     copied: "Copied!",
+    reveal: "Reveal the answer",
+    revealed: (name: string) => `The answer was ${name}.`,
+    revealedShort: "Answer revealed",
+    keepQuestion: "Add it to your collection?",
+    yes: "Yes",
+    no: "No",
+    notKept: "Not added to your collection.",
     shareText: (title: string, day: string, n: number) =>
       `${SITE.name} ${title} ${day}: found in ${plural(n, "guess", "guesses")}`,
     verdict: {
