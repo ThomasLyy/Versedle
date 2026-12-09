@@ -130,7 +130,7 @@ test("playerStats : réponse révélée = jouée, pas trouvée, série cassée ;
   const log: Record<string, Play> = {
     "2026-12-01": { guesses: ["A"], won: true, late: false },
     "2026-12-02": { guesses: ["X"], won: false, late: false, revealed: "B", kept: true },
-    "2026-12-03": { guesses: ["X"], won: false, late: false, revealed: "C", kept: false },
+    "2026-12-03": { guesses: [], won: false, late: true, revealed: "C", kept: false }, // passée, révélée sans essai
     "2026-12-04": { guesses: ["D"], won: true, late: false },
     "2026-12-05": { guesses: ["X"], won: false, late: false, revealed: "E" }, // aujourd'hui, révélée : casse la série
   };

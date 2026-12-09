@@ -181,7 +181,7 @@ export function answerId(schedule: Schedule, day: string): string | undefined {
  * revealed : id de la réponse, si le joueur l'a fait révéler ; kept : il a choisi de la garder dans sa collection. */
 export type Play = { guesses: string[]; won: boolean; late: boolean; revealed?: string; kept?: boolean };
 
-/** Essais avant de proposer « Révéler la réponse ». */
+/** Essais avant de proposer « Révéler la réponse » sur l'énigme du jour (les passées la proposent d'emblée). */
 export const REVEAL_AFTER = 5;
 
 /** Bilan du joueur du jour `start` à `today` ; `load(day)` donne sa partie de ce jour-là. */
@@ -190,7 +190,7 @@ export function playerStats(start: string, today: string, load: (day: string) =>
   const found: string[] = []; // collection : le dernier essai d'une partie gagnée est la réponse
   for (let day = start; day <= today; day = addDays(day, 1)) {
     const { guesses, won: solved, late, revealed, kept } = load(day);
-    if (guesses.length) played++;
+    if (guesses.length || revealed) played++;
     if (solved) {
       won++;
       total += guesses.length;
