@@ -1,28 +1,21 @@
 import Link from "next/link";
 import { lang } from "next/root-params";
 import { Countdown } from "@/components/daily";
+import { SelectScreen, type Face } from "@/components/select-screen";
 import { games } from "@/games";
 import { featuredCharacters } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
 // Tout est calculé depuis `games` : ajouter ou retirer un jeu ne demande rien ici.
-const GRID = 18; // écran de sélection : 3 lignes de 6
-const PICKED = 7; // la case « P1 »
 
 /** Accueil : un écran de sélection de personnage, le bouton mène à la liste des univers (/games). */
 export default async function Home() {
   const locale = (await lang()) as Locale; // validé par le layout
   const t = dictionaries[locale];
-  // Le 1er visage de chaque jeu, puis le 2e…, pour mélanger les univers.
-  const faces = [0, 1, 2, 3, 4]
-    .flatMap((k) =>
-      games.flatMap((g) => {
-        const f = featuredCharacters(g, locale)[k];
-        return f ? [{ ...f, accent: g.accent, game: g.title }] : [];
-      }),
-    )
-    .slice(0, GRID);
-  const picked = faces[PICKED];
+  // Tous les persos vedettes : l'écran de sélection en tire 18 par jour.
+  const pool: Face[] = games.flatMap((g) => featuredCharacters(g, locale).map((f) => ({ ...f, accent: g.accent, game: g.title, slug: g.slug })));
+  // Aperçu de la collection : le 1er perso vedette de quelques univers.
+  const faces = games.flatMap((g) => featuredCharacters(g, locale).slice(0, 1));
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-5 pb-12 pt-10 sm:pt-16">
@@ -44,25 +37,7 @@ export default async function Home() {
             <Countdown lang={locale} />
           </div>
         </div>
-        <figure aria-hidden className="flex flex-col gap-4">
-          <ul className="grid grid-cols-6 gap-1.5">
-            {faces.map((f, i) => (
-              <li
-                key={f.image}
-                className={`cut-sm relative aspect-square bg-surface ${i === PICKED ? "z-10 scale-110 bg-brand p-1" : "opacity-75"}`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- portraits locaux de 160 px, déjà optimisés */}
-                <img src={f.image} alt="" width={160} height={160} className="cut-sm size-full object-cover" style={{ borderBottom: `4px solid ${f.accent}` }} />
-                {i === PICKED && <span className="absolute left-1 top-1 bg-brand px-1.5 text-xs font-black text-ink">P1</span>}
-              </li>
-            ))}
-          </ul>
-          {picked && (
-            <figcaption className="label text-right text-brand">
-              {picked.name} · {picked.game}
-            </figcaption>
-          )}
-        </figure>
+        <SelectScreen pool={pool} lang={locale} />
       </section>
 
       <section aria-labelledby="how" className="flex flex-col gap-8">

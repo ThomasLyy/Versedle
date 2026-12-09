@@ -37,7 +37,8 @@ export function CollectionIndex({ universes, lang }: { universes: Universe[]; la
               {u.image && <img src={u.image} alt="" width={56} height={56} className="size-14 shrink-0 bg-surface-2 object-cover" />}
               <span className="flex min-w-0 flex-1 flex-col gap-2">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="headline truncate text-2xl">{u.title}</span>
+                  {/* pr : l'italique déborde à droite, truncate (overflow: hidden) couperait la dernière lettre. */}
+                  <span className="headline truncate pr-[0.15em] text-2xl">{u.title}</span>
                   <span className="shrink-0 text-sm font-bold tabular-nums">
                     {n} <span className="text-muted">/ {u.total}</span>
                   </span>

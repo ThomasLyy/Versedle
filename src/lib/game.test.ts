@@ -8,6 +8,7 @@ import {
   localize,
   localizeGame,
   normalize,
+  dailyShuffle,
   isDay,
   playerStats,
   secondsUntilNextPuzzle,
@@ -121,6 +122,14 @@ test("playerStats : série du jour même, joués après coup comptés à part", 
   const st = playerStats("2026-12-01", "2026-12-05", (d) => log[d] ?? { guesses: [], won: false, late: false });
   // found : la collection, rattrapages compris, dans l'ordre des jours.
   assert.deepEqual(st, { played: 5, won: 4, streak: 2, best: 2, average: 7 / 4, found: ["A", "B", "C", "D"] });
+});
+
+test("dailyShuffle : même ordre le même jour, autre ordre le lendemain, rien de perdu", () => {
+  const list = Array.from({ length: 50 }, (_, i) => i);
+  const a = dailyShuffle(list, "2026-12-09");
+  assert.deepEqual(dailyShuffle(list, "2026-12-09"), a);
+  assert.notDeepEqual(dailyShuffle(list, "2026-12-10"), a);
+  assert.deepEqual([...a].sort((x, y) => x - y), list);
 });
 
 test("isDay : seulement de vraies dates AAAA-MM-JJ", () => {
