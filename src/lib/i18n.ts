@@ -28,7 +28,6 @@ export const dictionaries = {
     heroText:
       "Propose un nom, compare les indices, trouve le perso du jour. Même énigme pour tout le monde, renouvelée à minuit, heure de Paris.",
     nextIn: "Prochaine énigme dans",
-    pickUniverse: "Choisir un univers",
     howItWorks: "Comment ça marche",
     steps: [
       { title: "Choisis un univers", text: "Jeux vidéo, anime, manga ou gachas : un personnage différent t'attend dans chacun." },
@@ -49,6 +48,14 @@ export const dictionaries = {
     footer:
       "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn). Données : PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki.",
     allGames: "← Tous les jeux",
+    backHome: "← Accueil",
+    gamesNav: "Jeux",
+    gamesTitle: "Choisis ton univers",
+    gamesText: (n: number) => `Une énigme par jour dans chacun des ${n} univers. Filtre par catégorie ou cherche ton préféré.`,
+    ctaTitle: "Prêt à deviner ?",
+    search: "Rechercher un univers",
+    searchPlaceholder: "Naruto, Genshin…",
+    noResults: "Aucun univers ne correspond.",
     filter: "Filtrer par catégorie",
     categories: { all: "Tout", "video-game": "Jeu vidéo", "anime-manga": "Anime / Manga", gacha: "Gacha" },
     typeName: "Tape un nom :",
@@ -83,7 +90,6 @@ export const dictionaries = {
     heroText:
       "Type a name, compare the clues, find today's character. Same puzzle for everyone, renewed at midnight, Paris time.",
     nextIn: "Next puzzle in",
-    pickUniverse: "Pick a universe",
     howItWorks: "How it works",
     steps: [
       { title: "Pick a universe", text: "Video games, anime, manga or gachas: a different character awaits in each one." },
@@ -104,6 +110,14 @@ export const dictionaries = {
     footer:
       "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn). Data: PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki.",
     allGames: "← All games",
+    backHome: "← Home",
+    gamesNav: "Games",
+    gamesTitle: "Pick your universe",
+    gamesText: (n: number) => `One puzzle a day in each of the ${n} universes. Filter by category or search for your favorite.`,
+    ctaTitle: "Ready to guess?",
+    search: "Search a universe",
+    searchPlaceholder: "Naruto, Genshin…",
+    noResults: "No universe matches.",
     filter: "Filter by category",
     categories: { all: "All", "video-game": "Video games", "anime-manga": "Anime / Manga", gacha: "Gacha" },
     typeName: "Type a name:",

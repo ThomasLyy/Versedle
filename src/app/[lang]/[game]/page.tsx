@@ -25,7 +25,7 @@ export default async function GamePage({ params }: PageProps<"/[lang]/[game]">) 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-8 pt-6">
       <Link
-        href={`/${locale}`}
+        href={`/${locale}/games`}
         className="flex min-h-11 w-fit items-center rounded-full text-sm text-muted transition hover:-translate-x-0.5 hover:text-text"
       >
         {dictionaries[locale].allGames}

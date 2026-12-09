@@ -1,7 +1,7 @@
-// Identité du site : le nom n'est pas définitif, il ne doit apparaître qu'ici.
+// Identité du site : le nom ne doit apparaître qu'ici dans le code.
 export const SITE = {
-  name: "Characterdle",
-  repo: "https://github.com/ThomasLyy/Characterdle",
+  name: "Versedle",
+  repo: "https://github.com/ThomasLyy/Versedle",
 } as const;
 
 export const issuesUrl = `${SITE.repo}/issues`;

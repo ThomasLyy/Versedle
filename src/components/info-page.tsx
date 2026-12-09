@@ -45,7 +45,7 @@ export function InfoPage({ slug, lang }: { slug: Slug; lang: Locale }) {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-5 pb-8 pt-6">
       <Link href={`/${lang}`} className="flex min-h-11 w-fit items-center text-sm text-muted transition hover:text-text">
-        {t.allGames}
+        {t.backHome}
       </Link>
       <header className="enter flex flex-col gap-3">
         <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{page.title}</h1>

@@ -18,14 +18,14 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
     items: {
       fr: [
         "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).",
-        "Univers jeu vidéo, anime / manga et gacha, avec un filtre par catégorie sur l'accueil.",
+        "Univers jeu vidéo, anime / manga et gacha, avec un filtre par catégorie et une recherche.",
         "Énigmes précédentes rejouables, statistiques et série de victoires par univers.",
         "Partage du résultat sans dévoiler la réponse.",
         "Site en français et en anglais.",
       ],
       en: [
         "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time).",
-        "Video game, anime / manga and gacha universes, with a category filter on the home page.",
+        "Video game, anime / manga and gacha universes, with a category filter and a search bar.",
         "Replayable past puzzles, stats and win streak for each universe.",
         "Share your result without spoiling the answer.",
         "Site available in French and English.",
@@ -296,7 +296,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "Propriété intellectuelle",
           body: [
             "Fan site non officiel, sans lien avec les éditeurs, studios et auteurs cités. Les noms, personnages et images appartiennent à leurs ayants droit respectifs et sont utilisés à titre non commercial, pour un usage de fan. Sur simple demande d'un ayant droit (page Support), le contenu concerné est retiré.",
-            `Le code source de ${N} est publié sur GitHub, sous la licence indiquée dans le dépôt.`,
+            `Le code source de ${N} est publié sur GitHub sous licence MIT. Elle ne couvre que le code, pas les personnages ni les images.`,
           ],
         },
         {
@@ -323,7 +323,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "Intellectual property",
           body: [
             "Unofficial fan site, not affiliated with the publishers, studios and authors mentioned. Names, characters and images belong to their respective owners and are used non-commercially, as fan use. On request from a rights holder (Support page), the content concerned is removed.",
-            `${N}'s source code is published on GitHub, under the license stated in the repository.`,
+            `${N}'s source code is published on GitHub under the MIT license. It covers the code only, not the characters or images.`,
           ],
         },
         {

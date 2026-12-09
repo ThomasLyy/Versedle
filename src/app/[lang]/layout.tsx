@@ -50,7 +50,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             </span>
             {SITE.name}
           </Link>
-          <LangSwitch current={locale} />
+          <div className="flex items-center gap-4">
+            <Link href={`/${locale}/games`} className="flex min-h-11 items-center text-sm font-medium text-muted transition hover:text-text">
+              {t.gamesNav}
+            </Link>
+            <LangSwitch current={locale} />
+          </div>
         </header>
         {children}
         <footer className="mx-auto mt-auto flex w-full max-w-5xl flex-col gap-5 border-t border-line px-5 py-8 text-sm text-muted">
