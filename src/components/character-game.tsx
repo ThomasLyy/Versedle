@@ -339,13 +339,14 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
                     <tr key={index}>
                       <th
                         scope="row"
-                        className={`border-l-4 px-2 py-2 text-left font-bold ${
+                        className={`min-w-40 border-l-4 px-2 py-2 text-left font-bold ${
                           index === answerIndex ? "border-accent bg-accent/15" : "border-transparent bg-surface"
                         }`}
                       >
                         <span className="flex items-center gap-3 pr-2">
                           <Avatar character={c} size={44} />
-                          <span className="max-w-36 leading-tight">{c.name}</span>
+                          {/* min-w sur la cellule : Safari mobile calcule mal la largeur d'un flex dans une table et laissait le nom déborder. */}
+                          <span className="min-w-0 max-w-36 leading-tight [overflow-wrap:anywhere]">{c.name}</span>
                         </span>
                       </th>
                       {game.attributes.map((a, i) => {
