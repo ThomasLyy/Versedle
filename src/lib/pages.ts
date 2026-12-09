@@ -1,0 +1,340 @@
+// Contenu des pages d'information (pied de page). Le texte reste ici pour être relu et traduit d'un seul coup d'œil.
+import type { Locale } from "./i18n";
+import { issuesUrl, SITE } from "./site";
+
+export type Block = string | { list: string[] };
+export type InfoContent = { title: string; intro: string; sections: { heading: string; body: Block[] }[] };
+
+export const infoPages = ["how-to-play", "about", "updates", "support", "privacy", "terms"] as const;
+export type InfoPage = (typeof infoPages)[number];
+
+const N = SITE.name;
+
+/** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
+export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
+  {
+    date: "2026-12-09",
+    title: { fr: "Lancement", en: "Launch" },
+    items: {
+      fr: [
+        "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).",
+        "Univers jeu vidéo, anime / manga et gacha, avec un filtre par catégorie sur l'accueil.",
+        "Énigmes précédentes rejouables, statistiques et série de victoires par univers.",
+        "Partage du résultat sans dévoiler la réponse.",
+        "Site en français et en anglais.",
+      ],
+      en: [
+        "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time).",
+        "Video game, anime / manga and gacha universes, with a category filter on the home page.",
+        "Replayable past puzzles, stats and win streak for each universe.",
+        "Share your result without spoiling the answer.",
+        "Site available in French and English.",
+      ],
+    },
+  },
+];
+
+export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
+  "how-to-play": {
+    fr: {
+      title: "Comment jouer",
+      intro: `Chaque jour, ${N} cache un personnage dans chaque univers. À toi de le retrouver avec le moins d'essais possible.`,
+      sections: [
+        {
+          heading: "Le principe",
+          body: [
+            { list: [
+              "Choisis un univers sur l'accueil.",
+              "Tape le nom d'un personnage : la liste propose les noms au fil de la frappe.",
+              "Chaque essai révèle une ligne d'indices qui compare ton personnage à celui du jour.",
+              "Recoupe les indices et recommence jusqu'à trouver. Le nombre d'essais n'est pas limité.",
+            ] },
+          ],
+        },
+        {
+          heading: "Lire les indices",
+          body: [
+            { list: [
+              "Vert : la valeur est exacte.",
+              "Orange : en partie juste (par exemple un des deux types, ou une affiliation sur plusieurs).",
+              "Rouge : la valeur ne correspond pas.",
+              "Gris : la valeur est inconnue pour ce personnage, elle ne donne aucun indice.",
+              "Flèche ↑ ou ↓ : pour les valeurs ordonnées (taille, génération, prime, 1re apparition…), la réponse est plus haute ou plus basse.",
+            ] },
+          ],
+        },
+        {
+          heading: "Une énigme par jour",
+          body: [
+            "La réponse change à minuit, heure de Paris, et elle est la même pour tout le monde. Un personnage ne revient qu'après que toute la liste de l'univers est passée.",
+            "Les énigmes des jours précédents restent jouables depuis la page de chaque univers. Elles ne comptent pas dans ta série.",
+          ],
+        },
+        {
+          heading: "Statistiques et partage",
+          body: [
+            "Tes parties, ta série et ton record sont enregistrés dans ton navigateur, sans compte. Le bouton Partager copie ton score sans dévoiler la réponse.",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "How to play",
+      intro: `Every day, ${N} hides one character in each universe. Find it in as few guesses as you can.`,
+      sections: [
+        {
+          heading: "The idea",
+          body: [
+            { list: [
+              "Pick a universe on the home page.",
+              "Type a character's name: the list suggests names as you type.",
+              "Each guess reveals a row of clues comparing your character with today's.",
+              "Cross-check the clues and keep guessing until you find it. There is no guess limit.",
+            ] },
+          ],
+        },
+        {
+          heading: "Reading the clues",
+          body: [
+            { list: [
+              "Green: the value is right.",
+              "Orange: partly right (for example one of two types, or one affiliation out of several).",
+              "Red: the value doesn't match.",
+              "Grey: the value is unknown for this character and gives no clue.",
+              "Arrow ↑ or ↓: for ordered values (height, generation, bounty, debut…), the answer is higher or lower.",
+            ] },
+          ],
+        },
+        {
+          heading: "One puzzle a day",
+          body: [
+            "The answer changes at midnight, Paris time, and is the same for everyone. A character only comes back once the whole list of the universe has been used.",
+            "Past puzzles stay playable from each universe's page. They don't count toward your streak.",
+          ],
+        },
+        {
+          heading: "Stats and sharing",
+          body: [
+            "Your games, streak and best are stored in your browser, no account needed. The Share button copies your score without spoiling the answer.",
+          ],
+        },
+      ],
+    },
+  },
+  about: {
+    fr: {
+      title: `À propos de ${N}`,
+      intro: `${N} est un jeu de devinettes quotidien, gratuit et sans compte, inspiré de Wordle, autour des personnages de jeux vidéo, d'anime, de manga et de gachas.`,
+      sections: [
+        {
+          heading: "Le projet",
+          body: [
+            "Un fan site non officiel et non commercial, fait par des fans pour des fans. Chaque univers a ses propres indices, choisis pour qu'on puisse raisonner (élément, affiliation, rang, première apparition…).",
+            "D'autres univers arrivent régulièrement : films et séries (Star Wars, Marvel…), autres jeux et autres mangas. Les nouveautés sont listées sur la page Nouveautés.",
+          ],
+        },
+        {
+          heading: "Les données",
+          body: [
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Une erreur dans une fiche ? Signale-la depuis la page Support.",
+          ],
+        },
+        {
+          heading: "Open source",
+          body: [`Le code est public sur GitHub : ${SITE.repo}. Les contributions sont bienvenues, en particulier pour ajouter un univers.`],
+        },
+      ],
+    },
+    en: {
+      title: `About ${N}`,
+      intro: `${N} is a free daily guessing game, no account needed, inspired by Wordle, about characters from video games, anime, manga and gachas.`,
+      sections: [
+        {
+          heading: "The project",
+          body: [
+            "An unofficial, non-commercial fan site, made by fans for fans. Each universe has its own clues, picked so you can reason your way to the answer (element, affiliation, rank, debut…).",
+            "More universes are on the way: films and series (Star Wars, Marvel…), more games and more manga. New additions are listed on the Updates page.",
+          ],
+        },
+        {
+          heading: "The data",
+          body: [
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Found a mistake in a sheet? Report it from the Support page.",
+          ],
+        },
+        {
+          heading: "Open source",
+          body: [`The code is public on GitHub: ${SITE.repo}. Contributions are welcome, especially new universes.`],
+        },
+      ],
+    },
+  },
+  updates: {
+    fr: { title: "Nouveautés", intro: `Les changements de ${N}, du plus récent au plus ancien.`, sections: [] },
+    en: { title: "Updates", intro: `What changed on ${N}, newest first.`, sections: [] },
+  },
+  support: {
+    fr: {
+      title: "Support",
+      intro: "Un bug, une fiche erronée, une idée d'univers ? Voici comment nous joindre.",
+      sections: [
+        {
+          heading: "Signaler un problème ou proposer une idée",
+          body: [
+            `Ouvre un ticket sur GitHub : ${issuesUrl}. Indique l'univers, la date de l'énigme et ce que tu attendais. Une capture d'écran aide beaucoup.`,
+          ],
+        },
+        {
+          heading: "Avant d'écrire",
+          body: [
+            { list: [
+              "Ta progression a disparu ? Elle est enregistrée dans ton navigateur : elle ne suit pas d'un appareil à l'autre et disparaît si tu effaces les données du site ou navigues en privé.",
+              "L'énigme n'a pas changé ? Elle change à minuit, heure de Paris : recharge la page.",
+            ] },
+          ],
+        },
+        {
+          heading: "Ayants droit",
+          body: ["Si tu représentes un ayant droit et souhaites qu'un contenu soit retiré, ouvre un ticket : il sera traité en priorité."],
+        },
+      ],
+    },
+    en: {
+      title: "Support",
+      intro: "A bug, a wrong character sheet, an idea for a universe? Here's how to reach us.",
+      sections: [
+        {
+          heading: "Report a problem or suggest an idea",
+          body: [
+            `Open an issue on GitHub: ${issuesUrl}. Mention the universe, the puzzle date and what you expected. A screenshot helps a lot.`,
+          ],
+        },
+        {
+          heading: "Before you write",
+          body: [
+            { list: [
+              "Lost your progress? It's stored in your browser: it doesn't follow you across devices and is lost if you clear the site's data or browse privately.",
+              "Puzzle didn't change? It changes at midnight, Paris time: reload the page.",
+            ] },
+          ],
+        },
+        {
+          heading: "Rights holders",
+          body: ["If you represent a rights holder and want content removed, open an issue: it will be handled first."],
+        },
+      ],
+    },
+  },
+  privacy: {
+    fr: {
+      title: "Confidentialité",
+      intro: `${N} ne demande ni compte, ni e-mail, ni aucune donnée personnelle.`,
+      sections: [
+        {
+          heading: "Ce qui est enregistré",
+          body: [
+            "Tes parties (essais, victoires, série) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+          ],
+        },
+        {
+          heading: "Cookies et mesure d'audience",
+          body: ["Aucun cookie publicitaire, aucun traceur, aucun outil de mesure d'audience."],
+        },
+        {
+          heading: "Hébergement",
+          body: [
+            "Comme pour tout site web, l'hébergeur peut conserver des journaux techniques (adresse IP, page demandée, date) pour assurer la sécurité et le bon fonctionnement du service. Nous ne les utilisons pas pour te suivre.",
+          ],
+        },
+        {
+          heading: "Contact",
+          body: ["Pour toute question sur cette page, passe par la page Support."],
+        },
+      ],
+    },
+    en: {
+      title: "Privacy",
+      intro: `${N} asks for no account, no email and no personal data.`,
+      sections: [
+        {
+          heading: "What is stored",
+          body: [
+            "Your games (guesses, wins, streak) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
+          ],
+        },
+        {
+          heading: "Cookies and analytics",
+          body: ["No advertising cookies, no trackers, no analytics."],
+        },
+        {
+          heading: "Hosting",
+          body: [
+            "As with any website, the host may keep technical logs (IP address, requested page, date) for security and to keep the service running. We don't use them to track you.",
+          ],
+        },
+        {
+          heading: "Contact",
+          body: ["For any question about this page, use the Support page."],
+        },
+      ],
+    },
+  },
+  terms: {
+    fr: {
+      title: "Conditions d'utilisation",
+      intro: `En utilisant ${N}, tu acceptes ces quelques règles simples.`,
+      sections: [
+        {
+          heading: "Le service",
+          body: [
+            `${N} est un jeu gratuit, proposé tel quel, sans garantie de disponibilité ni d'exactitude des fiches. Il peut évoluer, ajouter ou retirer des univers à tout moment.`,
+          ],
+        },
+        {
+          heading: "Propriété intellectuelle",
+          body: [
+            "Fan site non officiel, sans lien avec les éditeurs, studios et auteurs cités. Les noms, personnages et images appartiennent à leurs ayants droit respectifs et sont utilisés à titre non commercial, pour un usage de fan. Sur simple demande d'un ayant droit (page Support), le contenu concerné est retiré.",
+            `Le code source de ${N} est publié sur GitHub, sous la licence indiquée dans le dépôt.`,
+          ],
+        },
+        {
+          heading: "Bon usage",
+          body: ["Pas d'aspiration massive du site ni d'utilisation qui en perturbe le fonctionnement."],
+        },
+        {
+          heading: "Modifications",
+          body: ["Ces conditions peuvent être mises à jour ; la version en ligne fait foi."],
+        },
+      ],
+    },
+    en: {
+      title: "Terms of use",
+      intro: `By using ${N}, you agree to these few simple rules.`,
+      sections: [
+        {
+          heading: "The service",
+          body: [
+            `${N} is a free game, provided as is, with no guarantee of availability or of the accuracy of character sheets. It may change, add or remove universes at any time.`,
+          ],
+        },
+        {
+          heading: "Intellectual property",
+          body: [
+            "Unofficial fan site, not affiliated with the publishers, studios and authors mentioned. Names, characters and images belong to their respective owners and are used non-commercially, as fan use. On request from a rights holder (Support page), the content concerned is removed.",
+            `${N}'s source code is published on GitHub, under the license stated in the repository.`,
+          ],
+        },
+        {
+          heading: "Fair use",
+          body: ["No mass scraping of the site and no use that disrupts it."],
+        },
+        {
+          heading: "Changes",
+          body: ["These terms may be updated; the online version applies."],
+        },
+      ],
+    },
+  },
+};

@@ -1,0 +1,89 @@
+// Calendrier des réponses : src/games/<slug>/schedule.json, commité.
+// Les jours passés (et les prochains FREEZE jours, déjà peut-être en ligne) ne changent jamais : ajouter des persos
+// ne modifie que la suite. Chaque perso sort une fois par cycle, dans un ordre tiré au hasard.
+//   node scripts/schedule.mjs          met à jour tous les jeux (lancé aussi par save() après chaque data:*)
+//   node scripts/schedule.mjs --check  vérifie sans rien écrire (prebuild) : ids connus, assez de jours d'avance
+import { randomInt } from "node:crypto";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { addDays, daysBetween, todayKey } from "../src/lib/game.ts";
+
+const START = "2026-12-01"; // 1re énigme : l'historique remonte jusque-là
+const FREEZE = 3; // jours après aujourd'hui qu'un déploiement en retard pourrait déjà servir
+const HORIZON = 400; // jours tirés d'avance
+const MIN_AHEAD = 60; // en dessous, --check fait échouer le build
+
+const games = new URL("../src/games/", import.meta.url);
+const idOf = (c) => (typeof c.name === "string" ? c.name : c.name.en);
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Calendrier prolongé : garde les jours figés, finit le cycle en cours avec les persos pas encore sortis, puis tire de nouveaux cycles. */
+export function extend(schedule, ids, today) {
+  const known = new Set(ids);
+  const frozen = Math.max(0, daysBetween(schedule.start, today) + 1 + FREEZE);
+  // Un perso retiré des données ne peut plus être deviné : on le remplace sur place (retirer le jour décalerait tous les suivants).
+  const days = schedule.days.slice(0, frozen).map((id) => (known.has(id) ? id : ids[randomInt(ids.length)]));
+  let used = new Set();
+  for (const id of days) {
+    used.add(id);
+    if (used.size === ids.length) used = new Set();
+  }
+  while (days.length < frozen + HORIZON) {
+    let next = shuffle(ids.filter((id) => !used.has(id)));
+    // Pas le même perso deux jours de suite à la jonction de deux cycles.
+    if (next.length > 1 && next[0] === days.at(-1)) next = [...next.slice(1), next[0]];
+    days.push(...next);
+    used = new Set();
+  }
+  return { start: schedule.start, days };
+}
+
+const read = async (url, fallback) => {
+  try {
+    return JSON.parse(await readFile(url, "utf8"));
+  } catch (e) {
+    if (e.code === "ENOENT") return fallback;
+    throw e;
+  }
+};
+
+export async function updateSchedule(slug, characters) {
+  const url = new URL(`${slug}/schedule.json`, games);
+  const schedule = extend(await read(url, { start: START, days: [] }), characters.map(idOf), todayKey());
+  await writeFile(url, JSON.stringify(schedule));
+}
+
+async function check(slug, characters) {
+  const schedule = await read(new URL(`${slug}/schedule.json`, games), null);
+  if (!schedule) return `${slug} : pas de schedule.json (node scripts/schedule.mjs)`;
+  const ids = new Set(characters.map(idOf));
+  const missing = schedule.days.filter((id) => !ids.has(id));
+  if (missing.length) return `${slug} : persos du calendrier absents des données : ${[...new Set(missing)].slice(0, 5).join(", ")}`;
+  const ahead = schedule.days.length - daysBetween(schedule.start, todayKey());
+  if (ahead < MIN_AHEAD) return `${slug} : plus que ${ahead} jours tirés d'avance (node scripts/schedule.mjs)`;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const errors = [];
+  for (const dir of await readdir(games, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const characters = await read(new URL(`${dir.name}/characters.json`, games), null);
+    if (!characters) continue;
+    if (process.argv.includes("--check")) errors.push(await check(dir.name, characters));
+    else await updateSchedule(dir.name, characters);
+  }
+  const bad = errors.filter(Boolean);
+  if (bad.length) {
+    console.error(bad.join("\n"));
+    process.exit(1);
+  }
+  console.log(process.argv.includes("--check") ? "Calendriers OK" : `Calendriers à jour (jusqu'au ${addDays(todayKey(), HORIZON)})`);
+}

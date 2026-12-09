@@ -1,0 +1,58 @@
+{
+  "name": "characterdle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/schedule.mjs --check",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
+    "schedule": "node scripts/schedule.mjs",
+    "data:arknights": "node scripts/fetch-arknights.mjs",
+    "data:azurlane": "node scripts/fetch-azurlane.mjs",
+    "data:bleach": "node scripts/fetch-curated.mjs bleach",
+    "data:dokkan": "node scripts/fetch-dokkan.mjs",
+    "data:dragon-ball": "node scripts/fetch-curated.mjs dragon-ball",
+    "data:fairy-tail": "node scripts/fetch-curated.mjs fairy-tail",
+    "data:ffbe": "node scripts/fetch-ffbe.mjs",
+    "data:fgo": "node scripts/fetch-fgo.mjs",
+    "data:genshin": "node scripts/fetch-genshin.mjs",
+    "data:gfl": "node scripts/fetch-gfl.mjs",
+    "data:hi3": "node scripts/fetch-hi3.mjs",
+    "data:hsr": "node scripts/fetch-hsr.mjs",
+    "data:jojo": "node scripts/fetch-curated.mjs jojo",
+    "data:my-hero-academia": "node scripts/fetch-curated.mjs my-hero-academia",
+    "data:naruto": "node scripts/fetch-curated.mjs naruto",
+    "data:nikke": "node scripts/fetch-nikke.mjs",
+    "data:one-piece": "node scripts/fetch-curated.mjs one-piece",
+    "data:pgr": "node scripts/fetch-pgr.mjs",
+    "data:pokemon": "node scripts/fetch-pokemon.mjs",
+    "data:raid": "node scripts/fetch-raid.mjs",
+    "data:summonerswar": "node scripts/fetch-summonerswar.mjs",
+    "data:umamusume": "node scripts/fetch-umamusume.mjs",
+    "data:wuwa": "node scripts/fetch-wuwa.mjs",
+    "data:zzz": "node scripts/fetch-zzz.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

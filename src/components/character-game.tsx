@@ -1,0 +1,348 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { Countdown, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
+import {
+  answerId,
+  compare,
+  normalize,
+  suggest,
+  type Game,
+  type Value,
+  type Verdict,
+} from "@/lib/game";
+import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
+
+/** Énigme du jour, ou d'un jour passé avec ?day=AAAA-MM-JJ (depuis l'historique). */
+export function CharacterGame({ game, lang }: { game: Game; lang: Locale }) {
+  // null côté serveur : la date et le localStorage n'existent que dans le navigateur.
+  // À minuit la date change, et key={day} recrée le plateau sur la nouvelle énigme.
+  const today = useToday();
+  const asked = useSearchParams().get("day");
+  if (!today) return <div aria-hidden className="h-16 rounded-2xl border border-line bg-surface" />;
+  // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (pas de triche sur demain).
+  const day = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= game.schedule.start && asked < today ? asked : today;
+  return <Board key={day} game={game} lang={lang} day={day} today={today} />;
+}
+
+const VERDICT_STYLE: Record<Verdict, string> = {
+  correct: "bg-correct",
+  partial: "bg-partial",
+  wrong: "bg-wrong",
+  higher: "bg-wrong",
+  lower: "bg-wrong",
+  unknown: "bg-surface-2 text-muted",
+};
+const VERDICT_EMOJI: Record<Verdict, string> = {
+  correct: "🟩",
+  partial: "🟧",
+  wrong: "🟥",
+  higher: "⬆️",
+  lower: "⬇️",
+  unknown: "⬛",
+};
+
+/** Portrait rond du perso, ou son initiale quand il n'a pas d'image. */
+export function Avatar({ character, size, className = "" }: { character: { name: string; image?: Value }; size: number; className?: string }) {
+  const style = { width: size, height: size };
+  if (typeof character.image !== "string") {
+    return (
+      <span
+        aria-hidden
+        style={style}
+        className={`grid shrink-0 place-items-center rounded-full bg-surface-2 font-display font-bold text-muted ${className}`}
+      >
+        {character.name[0]}
+      </span>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- portraits locaux de 160 px, déjà optimisés
+    <img
+      src={character.image}
+      alt=""
+      width={size}
+      height={size}
+      style={style}
+      className={`shrink-0 rounded-full bg-surface-2 object-cover ${className}`}
+    />
+  );
+}
+
+function format(value: Value, unit: string | undefined, lang: Locale) {
+  // Une valeur par ligne : « Observation / Armement / Rois » sur une ligne déborde des cases.
+  if (Array.isArray(value)) return value.map((v) => <span key={v} className="block">{v}</span>);
+  if (typeof value === "number") {
+    // compact : « 4,05 Md » au lieu de « 4 048 900 000 », seulement à partir du million (« 1 187 cm » reste lisible).
+    const n = value.toLocaleString(lang, { notation: value >= 1e6 ? "compact" : "standard", maximumFractionDigits: 2 });
+    return `${n}${unit ? ` ${unit}` : ""}`;
+  }
+  return value;
+}
+
+function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: string; today: string }) {
+  const t = dictionaries[lang];
+  const past = day !== today;
+  const indexByName = useMemo(() => new Map(game.characters.map((c, i) => [normalize(c.name), i])), [game]);
+  const indexById = useMemo(() => new Map(game.characters.map((c, i) => [c.id, i])), [game]);
+  // schedule.mjs --check garantit au build que chaque id du calendrier existe.
+  const answerIndex = indexById.get(answerId(game.schedule, day)!)!;
+  const answer = game.characters[answerIndex];
+
+  const [guesses, setGuesses] = useState(() =>
+    loadPlay(game.slug, day).guesses.flatMap((id) => indexById.get(id) ?? []),
+  );
+  const [fresh, setFresh] = useState<number | null>(null); // essai à révéler en animation
+  const [input, setInput] = useState("");
+  const [error, setError] = useState("");
+  const [open, setOpen] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [manualShare, setManualShare] = useState(""); // résultat à copier à la main si le presse-papier est refusé
+
+  const won = guesses.includes(answerIndex);
+  const guessed = new Set(guesses);
+  const remaining = game.characters.filter((_, i) => !guessed.has(i)).map((c) => c.name);
+  const suggestions = open ? suggest(remaining, input) : [];
+  const active = Math.min(activeIndex, suggestions.length - 1);
+
+  function guess(name: string) {
+    const index = indexByName.get(normalize(name));
+    if (index === undefined) return setError(t.unknown);
+    if (guesses.includes(index)) return setError(t.already);
+    const next = [...guesses, index];
+    setGuesses(next);
+    setFresh(index);
+    savePlay(game.slug, day, { guesses: next.map((i) => game.characters[i].id), won: index === answerIndex, late: past });
+    setInput("");
+    setError("");
+    setActiveIndex(0);
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    // Entrée valide la suggestion surlignée (la 1re par défaut), sinon le texte tapé tel quel.
+    guess(active >= 0 ? suggestions[active] : input);
+  }
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!suggestions.length) return setOpen(true);
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      setActiveIndex((active + step + suggestions.length) % suggestions.length);
+    } else if (e.key === "Escape") {
+      setOpen(false);
+    }
+  }
+
+  async function share() {
+    const rows = guesses.map((i) =>
+      game.attributes.map((a) => VERDICT_EMOJI[compare(a, game.characters[i], answer)]).join(""),
+    );
+    const url = `${location.origin}/${lang}/${game.slug}${past ? `?day=${day}` : ""}`;
+    const text = `${t.shareText(game.title, day, guesses.length)}\n${rows.join("\n")}\n${url}`;
+    try {
+      // navigator.clipboard n'existe qu'en https / localhost, et le navigateur peut refuser.
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setManualShare(text);
+    }
+  }
+
+  // Le dernier essai gagnant se révèle avant le panneau de victoire.
+  const revealDelay = fresh === answerIndex ? game.attributes.length * 110 + 400 : 0;
+
+  return (
+    <div className="flex flex-col gap-6">
+      {past && (
+        <p className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-5 py-3 text-sm">
+          <span className="font-semibold">{t.pastPuzzle(formatDay(day, lang))}</span>
+          <Link href={`/${lang}/${game.slug}`} className="flex min-h-11 items-center font-semibold text-accent hover:underline">
+            {t.backToToday}
+          </Link>
+        </p>
+      )}
+      {won ? (
+        <section
+          role="status"
+          className="pop relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl border border-accent/40 bg-surface px-6 py-8 text-center"
+          style={{ animationDelay: `${revealDelay}ms` }}
+        >
+          <div aria-hidden className="glow pointer-events-none absolute inset-0" />
+          <Avatar character={answer} size={112} className="relative ring-4 ring-accent" />
+          <p className="relative font-display text-2xl font-bold tracking-tight">{t.won(answer.name, guesses.length)}</p>
+          <button
+            onClick={share}
+            className="relative min-h-11 rounded-full bg-accent px-6 font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95"
+          >
+            {copied ? t.copied : t.share}
+          </button>
+          {manualShare && (
+            <textarea
+              readOnly
+              aria-label={t.share}
+              value={manualShare}
+              rows={manualShare.split("\n").length}
+              onFocus={(e) => e.target.select()}
+              autoFocus
+              className="relative w-full max-w-xs resize-none rounded-xl border border-line bg-surface-2 p-3 text-center font-mono text-sm"
+            />
+          )}
+          <div className="relative w-full max-w-md border-t border-line pt-4">
+            <Stats slug={game.slug} start={game.schedule.start} today={today} lang={lang} />
+          </div>
+          <div className="relative">
+            {past ? (
+              <Link href={`/${lang}/${game.slug}/archive`} className="flex min-h-11 items-center text-sm font-semibold text-accent hover:underline">
+                {t.archive} →
+              </Link>
+            ) : (
+              <Countdown lang={lang} />
+            )}
+          </div>
+        </section>
+      ) : (
+        <form onSubmit={submit} className="flex flex-col gap-2">
+          <label htmlFor="guess" className="text-sm font-medium text-muted">
+            {t.typeName}
+          </label>
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <input
+                id="guess"
+                role="combobox"
+                aria-expanded={suggestions.length > 0}
+                aria-controls="guess-suggestions"
+                aria-autocomplete="list"
+                aria-activedescendant={active >= 0 ? `suggestion-${active}` : undefined}
+                aria-describedby="guess-error"
+                placeholder={t.placeholder}
+                value={input}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  setOpen(true);
+                  setActiveIndex(0);
+                }}
+                onKeyDown={onKeyDown}
+                onFocus={() => setOpen(true)}
+                onBlur={() => setOpen(false)}
+                autoComplete="off"
+                className="h-14 w-full rounded-2xl border border-line bg-surface px-5 text-base placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+              />
+              {suggestions.length > 0 && (
+                <ul
+                  id="guess-suggestions"
+                  role="listbox"
+                  className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-surface-2 p-1.5 shadow-2xl shadow-black/50"
+                >
+                  {suggestions.map((name, i) => (
+                    <li
+                      key={name}
+                      id={`suggestion-${i}`}
+                      role="option"
+                      aria-selected={i === active}
+                      // mousedown + preventDefault : le champ garde le focus, pas de blur avant le clic.
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        guess(name);
+                      }}
+                      onMouseEnter={() => setActiveIndex(i)}
+                      className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 ${
+                        i === active ? "bg-accent/15 text-text" : "text-text/90"
+                      }`}
+                    >
+                      <Avatar character={game.characters[indexByName.get(normalize(name))!]} size={36} />
+                      <span className="font-medium">{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <button className="h-14 rounded-2xl bg-accent px-6 font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95">
+              {t.submit}
+            </button>
+          </div>
+          <p id="guess-error" className="min-h-5 text-sm text-rose-300" aria-live="polite">
+            {error}
+          </p>
+        </form>
+      )}
+
+      {guesses.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+            <span className="font-semibold text-text">{t.attempts(guesses.length)}</span>
+            <ul className="flex flex-wrap gap-3">
+              {(["correct", "partial", "wrong", "unknown"] as const).map((v) => (
+                <li key={v} className="flex items-center gap-1.5">
+                  <span aria-hidden className={`size-3 rounded-sm ${VERDICT_STYLE[v]}`} />
+                  {t.legend[v]}
+                </li>
+              ))}
+              <li className="flex items-center gap-1.5">
+                <span aria-hidden className="font-bold text-text">↑↓</span>
+                {t.legend.arrows}
+              </li>
+            </ul>
+          </div>
+          <div className="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-color:var(--color-surface-2)_transparent] [scrollbar-width:thin]">
+            <table className="w-full border-separate border-spacing-1.5 text-center text-sm">
+              <thead>
+                <tr>
+                  <th scope="col" className="px-2 pb-1 text-left text-xs font-semibold uppercase tracking-wider text-muted">
+                    {t.name}
+                  </th>
+                  {game.attributes.map((a) => (
+                    <th key={a.key} scope="col" className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-muted">
+                      {a.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[...guesses].reverse().map((index) => {
+                  const c = game.characters[index];
+                  const animate = index === fresh;
+                  return (
+                    <tr key={index}>
+                      <th
+                        scope="row"
+                        className={`rounded-xl border px-2 py-2 text-left font-semibold ${
+                          index === answerIndex ? "border-accent bg-accent/15" : "border-line bg-surface"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3 pr-2">
+                          <Avatar character={c} size={44} />
+                          <span className="max-w-36 leading-tight">{c.name}</span>
+                        </span>
+                      </th>
+                      {game.attributes.map((a, i) => {
+                        const v = compare(a, c, answer);
+                        return (
+                          <td
+                            key={a.key}
+                            className={`h-16 min-w-20 rounded-xl px-2 py-1.5 font-medium leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
+                            style={{ "--i": i } as React.CSSProperties}
+                          >
+                            {format(c[a.key], a.unit, lang)}
+                            {v === "higher" && <span aria-hidden> ↑</span>}
+                            {v === "lower" && <span aria-hidden> ↓</span>}
+                            <span className="sr-only"> ({t.verdict[v]})</span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,85 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
+import { dictionaries, type Locale } from "@/lib/i18n";
+
+const everySecond = (tick: () => void) => {
+  const id = setInterval(tick, 1000);
+  return () => clearInterval(id);
+};
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Date du jour à Paris, revérifiée chaque seconde (change d'énigme pile à minuit sans recharger) ; null côté serveur. */
+export function useToday() {
+  return useSyncExternalStore(everySecond, () => todayKey(), () => null);
+}
+
+/** Partie d'un jour, rangée par id (nom anglais) : elle survit au changement de langue et aux mises à jour des données. */
+const playKey = (slug: string, day: string) => `play:${slug}:${day}`;
+const EMPTY: Play = { guesses: [], won: false, late: false };
+
+export function loadPlay(slug: string, day: string): Play {
+  try {
+    const p = JSON.parse(localStorage.getItem(playKey(slug, day)) ?? "null");
+    return p && Array.isArray(p.guesses)
+      ? { guesses: p.guesses.filter((g: unknown) => typeof g === "string"), won: p.won === true, late: p.late === true }
+      : EMPTY;
+  } catch {
+    return EMPTY;
+  }
+}
+
+export function savePlay(slug: string, day: string, play: Play) {
+  localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+}
+
+export const loadStats = (slug: string, start: string, today: string) =>
+  playerStats(start, today, (day) => loadPlay(slug, day));
+
+/** « 04:12:09 » avant minuit à Paris ; rien côté serveur. */
+export function Countdown({ lang }: { lang: Locale }) {
+  const left = useSyncExternalStore(everySecond, () => secondsUntilNextPuzzle(), () => null);
+  return (
+    <p className="text-sm text-muted">
+      {dictionaries[lang].nextIn}{" "}
+      <time className="font-mono text-base font-semibold text-text tabular-nums" suppressHydrationWarning>
+        {left === null
+          ? "--:--:--"
+          : `${pad(Math.floor(left / 3600))}:${pad(Math.floor((left % 3600) / 60))}:${pad(left % 60)}`}
+      </time>
+    </p>
+  );
+}
+
+/** Où en est le joueur aujourd'hui sur ce jeu. */
+export function TodayStatus({ slug, lang }: { slug: string; lang: Locale }) {
+  const t = dictionaries[lang];
+  const today = useToday();
+  const { guesses, won } = today ? loadPlay(slug, today) : EMPTY;
+  const status = !guesses.length ? t.todo : won ? `✓ ${t.solved(guesses.length)}` : t.started(guesses.length);
+  return <span className="text-xs font-medium text-muted">{status}</span>;
+}
+
+/** Parties, victoires, série en cours, meilleure série, essais moyens. */
+export function Stats({ slug, start, today, lang }: { slug: string; start: string; today: string; lang: Locale }) {
+  const t = dictionaries[lang];
+  const s = loadStats(slug, start, today);
+  const items = [
+    [s.played, t.stats.played],
+    [s.won, t.stats.won],
+    [s.streak, t.stats.streak],
+    [s.best, t.stats.best],
+    [s.average.toLocaleString(lang, { maximumFractionDigits: 1 }), t.stats.average],
+  ] as const;
+  return (
+    <dl className="grid grid-cols-5 gap-2 text-center">
+      {items.map(([value, label]) => (
+        <div key={label} className="flex flex-col-reverse gap-0.5">
+          <dt className="text-[11px] leading-tight text-muted">{label}</dt>
+          <dd className="font-display text-2xl font-bold tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

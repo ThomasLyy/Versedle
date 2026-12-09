@@ -1,0 +1,135 @@
+import { SITE } from "./site.ts";
+
+export const locales = ["fr", "en"] as const;
+export type Locale = (typeof locales)[number];
+
+export const hasLocale = (s: string): s is Locale => (locales as readonly string[]).includes(s);
+
+/** Langue préférée d'après l'en-tête Accept-Language (ordre du navigateur), anglais par défaut. */
+export function pickLocale(acceptLanguage: string | null): Locale {
+  for (const part of (acceptLanguage ?? "").split(",")) {
+    const lang = part.split(";")[0].trim().slice(0, 2).toLowerCase();
+    if (hasLocale(lang)) return lang;
+  }
+  return "en";
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
+
+/** "2026-12-05" → « 5 décembre 2026 » / "December 5, 2026". */
+export const formatDay = (day: string, lang: Locale) =>
+  new Date(`${day}T12:00:00Z`).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export const dictionaries = {
+  fr: {
+    tagline: "Un personnage à deviner par jour, pour chaque univers.",
+    heroTitle: "Un personnage par jour,",
+    heroAccent: (n: number) => `${n} univers à deviner.`,
+    heroText:
+      "Propose un nom, compare les indices, trouve le perso du jour. Même énigme pour tout le monde, renouvelée à minuit, heure de Paris.",
+    nextIn: "Prochaine énigme dans",
+    pickUniverse: "Choisir un univers",
+    howItWorks: "Comment ça marche",
+    steps: [
+      { title: "Choisis un univers", text: "Jeux vidéo, anime, manga ou gachas : un personnage différent t'attend dans chacun." },
+      { title: "Propose un personnage", text: "Chaque essai compare ses caractéristiques à celles du personnage du jour." },
+      { title: "Suis les indices", text: "Vert : exact. Orange : en partie. Flèches : plus haut ou plus bas. Trouve en un minimum d'essais." },
+    ],
+    fullRules: "Toutes les règles",
+    aboutLink: `À propos de ${SITE.name}`,
+    footerNav: "Informations",
+    play: "Jouer",
+    characters: (n: number) => `${n} personnages`,
+    solved: (n: number) => `Trouvé en ${plural(n, "essai")}`,
+    started: (n: number) => `${plural(n, "essai")}, pas encore trouvé`,
+    todo: "À jouer aujourd'hui",
+    placeholder: "Commence à taper un nom…",
+    attempts: (n: number) => plural(n, "essai"),
+    legend: { correct: "Juste", partial: "En partie", wrong: "Faux", unknown: "Inconnu", arrows: "Plus haut / plus bas" },
+    footer:
+      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn). Données : PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki.",
+    allGames: "← Tous les jeux",
+    filter: "Filtrer par catégorie",
+    categories: { all: "Tout", "video-game": "Jeu vidéo", "anime-manga": "Anime / Manga", gacha: "Gacha" },
+    typeName: "Tape un nom :",
+    submit: "Valider",
+    unknown: "Personnage inconnu.",
+    already: "Déjà essayé.",
+    name: "Nom",
+    won: (name: string, n: number) => `Bravo ! C'était ${name}, trouvé en ${plural(n, "essai")}.`,
+    share: "Partager",
+    copied: "Copié !",
+    shareText: (title: string, day: string, n: number) => `${SITE.name} ${title} ${day} : trouvé en ${plural(n, "essai")}`,
+    verdict: {
+      correct: "correct",
+      partial: "partiellement correct",
+      wrong: "incorrect",
+      higher: "la réponse est plus grande",
+      lower: "la réponse est plus petite",
+      unknown: "valeur inconnue, aucun indice",
+    },
+    stats: { played: "Parties", won: "Trouvés", streak: "Série", best: "Record", average: "Essais moy." },
+    archive: "Énigmes précédentes",
+    archiveText: "Rejoue les jours manqués. Ceux-là ne comptent pas dans la série.",
+    pastPuzzle: (date: string) => `Énigme du ${date}`,
+    backToToday: "Énigme du jour →",
+    notPlayed: "À jouer",
+    noArchive: "Pas encore d'énigme passée : reviens demain.",
+  },
+  en: {
+    tagline: "One character to guess every day, for each universe.",
+    heroTitle: "One character a day,",
+    heroAccent: (n: number) => `${plural(n, "universe")} to guess.`,
+    heroText:
+      "Type a name, compare the clues, find today's character. Same puzzle for everyone, renewed at midnight, Paris time.",
+    nextIn: "Next puzzle in",
+    pickUniverse: "Pick a universe",
+    howItWorks: "How it works",
+    steps: [
+      { title: "Pick a universe", text: "Video games, anime, manga or gachas: a different character awaits in each one." },
+      { title: "Guess a character", text: "Each guess compares their traits with today's character." },
+      { title: "Follow the clues", text: "Green: right. Orange: partly. Arrows: higher or lower. Find it in as few guesses as you can." },
+    ],
+    fullRules: "Full rules",
+    aboutLink: `About ${SITE.name}`,
+    footerNav: "Information",
+    play: "Play",
+    characters: (n: number) => `${n} characters`,
+    solved: (n: number) => `Found in ${plural(n, "guess", "guesses")}`,
+    started: (n: number) => `${plural(n, "guess", "guesses")}, not found yet`,
+    todo: "Play today",
+    placeholder: "Start typing a name…",
+    attempts: (n: number) => plural(n, "guess", "guesses"),
+    legend: { correct: "Right", partial: "Partly", wrong: "Wrong", unknown: "Unknown", arrows: "Higher / lower" },
+    footer:
+      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn). Data: PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki.",
+    allGames: "← All games",
+    filter: "Filter by category",
+    categories: { all: "All", "video-game": "Video games", "anime-manga": "Anime / Manga", gacha: "Gacha" },
+    typeName: "Type a name:",
+    submit: "Guess",
+    unknown: "Unknown character.",
+    already: "Already guessed.",
+    name: "Name",
+    won: (name: string, n: number) => `Well done! It was ${name}, found in ${plural(n, "guess", "guesses")}.`,
+    share: "Share",
+    copied: "Copied!",
+    shareText: (title: string, day: string, n: number) =>
+      `${SITE.name} ${title} ${day}: found in ${plural(n, "guess", "guesses")}`,
+    verdict: {
+      correct: "correct",
+      partial: "partially correct",
+      wrong: "wrong",
+      higher: "the answer is higher",
+      lower: "the answer is lower",
+      unknown: "unknown value, no clue",
+    },
+    stats: { played: "Played", won: "Found", streak: "Streak", best: "Best", average: "Avg. guesses" },
+    archive: "Previous puzzles",
+    archiveText: "Replay the days you missed. They don't count toward your streak.",
+    pastPuzzle: (date: string) => `Puzzle of ${date}`,
+    backToToday: "Today's puzzle →",
+    notPlayed: "Not played",
+    noArchive: "No past puzzle yet: come back tomorrow.",
+  },
+} satisfies Record<Locale, unknown>;

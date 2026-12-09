@@ -1,0 +1,182 @@
+import type { Locale } from "./i18n";
+
+export type Value = string | number | string[];
+/** Valeur des données : identique dans toutes les langues, ou traduite { fr, en }. */
+export type Localized<T> = T | Record<Locale, T>;
+
+export type Attribute = {
+  key: string;
+  label: Localized<string>;
+  // ordered : nombres ou chaînes triables ("2024-03", "2.10"), avec indice ↑/↓.
+  kind: "exact" | "ordered";
+  unit?: string;
+};
+
+/** Calendrier des réponses (scripts/schedule.mjs) : days[0] tombe le jour `start`. Ids = noms anglais. */
+export type Schedule = { start: string; days: string[] };
+
+/** Filtres de l'accueil. Un jeu peut en cocher plusieurs (Pokémon : jeu vidéo et anime). */
+export const categories = ["video-game", "anime-manga", "gacha"] as const;
+export type Category = (typeof categories)[number];
+
+export type GameDef = {
+  slug: string;
+  title: string;
+  categories: Category[];
+  /** Couleur d'accent de la page du jeu (texte foncé dessus : rester clair). */
+  accent: string;
+  /** Noms anglais des persos montrés sur la carte d'accueil. */
+  featured: string[];
+  description: Localized<string>;
+  attributes: Attribute[];
+  characters: Record<string, Localized<Value>>[];
+  schedule: Schedule;
+};
+
+/** `id` : nom anglais, stable d'une langue à l'autre et quand la liste change. */
+export type Character = { name: string; id: string } & Record<string, Value>;
+
+/** Jeu traduit dans une langue, prêt à être envoyé au client. */
+export type Game = {
+  slug: string;
+  title: string;
+  accent: string;
+  description: string;
+  attributes: (Omit<Attribute, "label"> & { label: string })[];
+  characters: Character[];
+  schedule: Schedule;
+};
+
+export function localize<T extends Value>(v: Localized<T>, lang: Locale): T {
+  return typeof v === "object" && !Array.isArray(v) ? v[lang] : v;
+}
+
+export function localizeGame(def: GameDef, lang: Locale): Game {
+  return {
+    slug: def.slug,
+    title: def.title,
+    accent: def.accent,
+    description: localize(def.description, lang),
+    attributes: def.attributes.map((a) => ({ ...a, label: localize(a.label, lang) })),
+    characters: def.characters.map(
+      (c) =>
+        ({
+          ...Object.fromEntries(Object.entries(c).map(([k, v]) => [k, localize(v, lang)])),
+          id: localize(c.name, "en"),
+        }) as Character,
+    ),
+    schedule: def.schedule,
+  };
+}
+
+// partial : listes qui se recoupent sans être identiques (ex. genre « Femme / Homme » contre « Femme »).
+// higher : la réponse a une valeur plus grande que l'essai.
+// unknown : l'un des deux persos a une valeur inconnue, la case n'apprend rien.
+export type Verdict = "correct" | "partial" | "wrong" | "higher" | "lower" | "unknown";
+
+const UNKNOWN = new Set(["Inconnu", "Inconnue", "Unknown"]);
+const isUnknown = (v: Value) => [v].flat().every((x) => UNKNOWN.has(String(x)));
+
+export function compare(attr: Attribute, guess: Record<string, Value>, answer: Record<string, Value>): Verdict {
+  const g = guess[attr.key];
+  const a = answer[attr.key];
+  if (isUnknown(g) || isUnknown(a)) return "unknown";
+  if (Array.isArray(g) || Array.isArray(a)) {
+    const gs = [g].flat();
+    const as = [a].flat();
+    const common = gs.filter((x) => as.includes(x)).length;
+    if (common === gs.length && common === as.length) return "correct";
+    return common ? "partial" : "wrong";
+  }
+  if (g === a) return "correct";
+  // Une valeur hors échelle (« Nukenin » face à « 3 · Jônin ») n'a ni plus ni moins : simplement faux.
+  if (attr.kind === "ordered" && orderable(a) && orderable(g)) return order(a, g) > 0 ? "higher" : "lower";
+  return "wrong";
+}
+
+const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" && /^\d/.test(v));
+
+// numeric: true → "2.10" > "2.9" ; les dates ISO se trient aussi correctement.
+const order = (a: string | number, b: string | number) =>
+  typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), undefined, { numeric: true });
+
+/** Persos vedettes d'un jeu (nom et portrait), dans l'ordre de `featured`. */
+export function featuredCharacters(def: GameDef, lang: Locale) {
+  return def.featured.flatMap((en) => {
+    const c = def.characters.find((c) => localize(c.name, "en") === en);
+    return c?.image ? [{ name: localize(c.name, lang) as string, image: c.image as string }] : [];
+  });
+}
+
+/** Secondes avant le prochain minuit à Paris (changement d'énigme). */
+export function secondsUntilNextPuzzle(now = new Date()): number {
+  const [h, m, s] = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Paris",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  })
+    .format(now)
+    .split(":")
+    .map(Number);
+  return (86400 - (h * 3600 + m * 60 + s)) % 86400; // shortcut: ignore les jours de changement d'heure (23 h / 25 h)
+}
+
+/** Date du jour à Paris, "YYYY-MM-DD" : tout le monde change d'énigme à minuit heure française. */
+export function todayKey(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(now);
+}
+
+const DAY = 86_400_000;
+/** Jours de `from` à `day` ("YYYY-MM-DD"), négatif si `day` est avant. */
+export const daysBetween = (from: string, day: string) => Math.round((Date.parse(day) - Date.parse(from)) / DAY);
+export const addDays = (day: string, n: number) => new Date(Date.parse(day) + n * DAY).toISOString().slice(0, 10);
+
+/** Id du perso à deviner ce jour-là ; undefined avant le lancement du calendrier. */
+export function answerId(schedule: Schedule, day: string): string | undefined {
+  const i = daysBetween(schedule.start, day);
+  if (i < 0) return undefined;
+  // shortcut: au-delà du calendrier on reboucle dessus ; le build échoue bien avant (schedule.mjs --check).
+  return schedule.days[i % schedule.days.length];
+}
+
+/** Partie d'un jour : ids essayés dans l'ordre, trouvée ou non, jouée après coup (depuis l'historique) ou non. */
+export type Play = { guesses: string[]; won: boolean; late: boolean };
+
+/** Bilan du joueur du jour `start` à `today` ; `load(day)` donne sa partie de ce jour-là. */
+export function playerStats(start: string, today: string, load: (day: string) => Play) {
+  let played = 0, won = 0, total = 0, streak = 0, best = 0;
+  for (let day = start; day <= today; day = addDays(day, 1)) {
+    const { guesses, won: solved, late } = load(day);
+    if (guesses.length) played++;
+    if (solved) {
+      won++;
+      total += guesses.length;
+    }
+    // Série : énigmes trouvées le jour même ; celle d'aujourd'hui, pas encore trouvée, ne la casse pas.
+    if (solved && !late) best = Math.max(best, ++streak);
+    else if (day !== today) streak = 0;
+  }
+  return { played, won, streak, best, average: won ? total / won : 0 };
+}
+
+/** Les `limit` premiers noms qui commencent par la saisie, puis ceux qui la contiennent. */
+export function suggest(names: string[], query: string, limit = 10): string[] {
+  const q = normalize(query);
+  if (!q) return [];
+  const starts: string[] = [];
+  const contains: string[] = [];
+  for (const name of names) {
+    const n = normalize(name);
+    if (n === q) starts.unshift(name); // « Mew » avant « Mewtwo »
+    else if (n.startsWith(q)) starts.push(name);
+    else if (n.includes(q)) contains.push(name);
+  }
+  return [...starts, ...contains].slice(0, limit);
+}
+
+/** Comparaison de noms sans casse, accents ni apostrophe typographique : "noadkoko d'alola" trouve "Noadkoko d’Alola". */
+export function normalize(s: string): string {
+  return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[’‘]/g, "'").toLowerCase().trim();
+}
