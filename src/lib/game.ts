@@ -16,7 +16,7 @@ export type Attribute = {
 export type Schedule = { start: string; days: string[] };
 
 /** Filtres de l'accueil. Un jeu peut en cocher plusieurs (Pokémon : jeu vidéo et anime). */
-export const categories = ["video-game", "anime-manga", "gacha"] as const;
+export const categories = ["video-game", "anime-manga", "gacha", "comics", "film-series"] as const;
 export type Category = (typeof categories)[number];
 
 export type GameDef = {
@@ -36,7 +36,7 @@ export type GameDef = {
 /** `id` : nom anglais, stable d'une langue à l'autre et quand la liste change. */
 export type Character = { name: string; id: string } & Record<string, Value>;
 
-/** Jeu traduit dans une langue, prêt à être envoyé au client. */
+/** Jeu traduit dans une langue, prêt à être envoyé au client : sans le calendrier (réponses via /api/answer). */
 export type Game = {
   slug: string;
   title: string;
@@ -44,7 +44,7 @@ export type Game = {
   description: string;
   attributes: (Omit<Attribute, "label"> & { label: string })[];
   characters: Character[];
-  schedule: Schedule;
+  start: string;
 };
 
 export function localize<T extends Value>(v: Localized<T>, lang: Locale): T {
@@ -65,7 +65,7 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
           id: localize(c.name, "en"),
         }) as Character,
     ),
-    schedule: def.schedule,
+    start: def.schedule.start,
   };
 }
 
@@ -128,6 +128,9 @@ export function todayKey(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(now);
 }
 
+/** "AAAA-MM-JJ" et date réelle : refuse "2026-13-45" ou "2026-02-30", que la regex seule laisserait passer. */
+export const isDay = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+
 const DAY = 86_400_000;
 /** Jours de `from` à `day` ("YYYY-MM-DD"), négatif si `day` est avant. */
 export const daysBetween = (from: string, day: string) => Math.round((Date.parse(day) - Date.parse(from)) / DAY);
@@ -147,18 +150,20 @@ export type Play = { guesses: string[]; won: boolean; late: boolean };
 /** Bilan du joueur du jour `start` à `today` ; `load(day)` donne sa partie de ce jour-là. */
 export function playerStats(start: string, today: string, load: (day: string) => Play) {
   let played = 0, won = 0, total = 0, streak = 0, best = 0;
+  const found: string[] = []; // collection : le dernier essai d'une partie gagnée est la réponse
   for (let day = start; day <= today; day = addDays(day, 1)) {
     const { guesses, won: solved, late } = load(day);
     if (guesses.length) played++;
     if (solved) {
       won++;
       total += guesses.length;
+      found.push(guesses.at(-1)!);
     }
     // Série : énigmes trouvées le jour même ; celle d'aujourd'hui, pas encore trouvée, ne la casse pas.
     if (solved && !late) best = Math.max(best, ++streak);
     else if (day !== today) streak = 0;
   }
-  return { played, won, streak, best, average: won ? total / won : 0 };
+  return { played, won, streak, best, average: won ? total / won : 0, found };
 }
 
 /** Les `limit` premiers noms qui commencent par la saisie, puis ceux qui la contiennent. */

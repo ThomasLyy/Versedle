@@ -11,6 +11,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Ni les fichiers internes, ni les fichiers statiques (favicon.ico…), ni les pages déjà en /fr ou /en.
-  matcher: ["/((?!_next|(?:fr|en)(?:/|$)|.*\\..*).*)"],
+  // Ni les fichiers internes, ni l'API, ni les fichiers statiques (favicon.ico…), ni les pages déjà en /fr ou /en.
+  matcher: ["/((?!_next|api/|(?:fr|en)(?:/|$)|.*\\..*).*)"],
 };

@@ -13,20 +13,22 @@ const N = SITE.name;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
-    date: "2026-12-09",
+    date: "2026-12-01",
     title: { fr: "Lancement", en: "Launch" },
     items: {
       fr: [
         "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).",
-        "Univers jeu vidéo, anime / manga et gacha, avec un filtre par catégorie et une recherche.",
+        "Univers jeu vidéo, anime / manga, gacha, comics et films & séries, avec un filtre par catégorie et une recherche.",
         "Énigmes précédentes rejouables, statistiques et série de victoires par univers.",
+        "Une collection par univers : chaque perso trouvé y prend sa place.",
         "Partage du résultat sans dévoiler la réponse.",
         "Site en français et en anglais.",
       ],
       en: [
         "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time).",
-        "Video game, anime / manga and gacha universes, with a category filter and a search bar.",
+        "Video game, anime / manga, gacha, comics and films & series universes, with a category filter and a search bar.",
         "Replayable past puzzles, stats and win streak for each universe.",
+        "A collection for each universe: every character you find takes their place in it.",
         "Share your result without spoiling the answer.",
         "Site available in French and English.",
       ],
@@ -124,21 +126,25 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
   about: {
     fr: {
       title: `À propos de ${N}`,
-      intro: `${N} est un jeu de devinettes quotidien, gratuit et sans compte, inspiré de Wordle, autour des personnages de jeux vidéo, d'anime, de manga et de gachas.`,
+      intro: `${N} est un jeu de devinettes quotidien, gratuit et sans compte, inspiré de Wordle, autour des personnages de jeux vidéo, d'anime, de manga, de gachas, de comics, de films et de séries.`,
       sections: [
         {
           heading: "Le projet",
           body: [
             "Un fan site non officiel et non commercial, fait par des fans pour des fans. Chaque univers a ses propres indices, choisis pour qu'on puisse raisonner (élément, affiliation, rang, première apparition…).",
-            "D'autres univers arrivent régulièrement : films et séries (Star Wars, Marvel…), autres jeux et autres mangas. Les nouveautés sont listées sur la page Nouveautés.",
+            "D'autres univers arrivent régulièrement : autres jeux, mangas, films et séries. Les nouveautés sont listées sur la page Nouveautés.",
           ],
         },
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
+        },
+        {
+          heading: "Crédits",
+          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
         },
         {
           heading: "Open source",
@@ -148,21 +154,25 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
     },
     en: {
       title: `About ${N}`,
-      intro: `${N} is a free daily guessing game, no account needed, inspired by Wordle, about characters from video games, anime, manga and gachas.`,
+      intro: `${N} is a free daily guessing game, no account needed, inspired by Wordle, about characters from video games, anime, manga, gachas, comics, films and series.`,
       sections: [
         {
           heading: "The project",
           body: [
             "An unofficial, non-commercial fan site, made by fans for fans. Each universe has its own clues, picked so you can reason your way to the answer (element, affiliation, rank, debut…).",
-            "More universes are on the way: films and series (Star Wars, Marvel…), more games and more manga. New additions are listed on the Updates page.",
+            "More universes are on the way: more games, manga, films and series. New additions are listed on the Updates page.",
           ],
         },
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
+        },
+        {
+          heading: "Credits",
+          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
         },
         {
           heading: "Open source",
@@ -183,7 +193,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Signaler un problème ou proposer une idée",
           body: [
-            `Ouvre un ticket sur GitHub : ${issuesUrl}. Indique l'univers, la date de l'énigme et ce que tu attendais. Une capture d'écran aide beaucoup.`,
+            `Le plus simple : le formulaire « Signaler ou proposer » (lien en bas de page), qui prépare le ticket pour toi. Sinon, ouvre directement un ticket sur GitHub : ${issuesUrl}. Indique l'univers, la date de l'énigme et ce que tu attendais. Une capture d'écran aide beaucoup.`,
           ],
         },
         {
@@ -208,7 +218,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Report a problem or suggest an idea",
           body: [
-            `Open an issue on GitHub: ${issuesUrl}. Mention the universe, the puzzle date and what you expected. A screenshot helps a lot.`,
+            `The easiest way: the "Report or suggest" form (link at the bottom of the page), which prepares the issue for you. Or open an issue directly on GitHub: ${issuesUrl}. Mention the universe, the puzzle date and what you expected. A screenshot helps a lot.`,
           ],
         },
         {
@@ -235,7 +245,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Ce qui est enregistré",
           body: [
-            "Tes parties (essais, victoires, série) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
           ],
         },
         {
@@ -261,7 +271,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "What is stored",
           body: [
-            "Your games (guesses, wins, streak) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
+            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
           ],
         },
         {

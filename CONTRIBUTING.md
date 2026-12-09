@@ -4,7 +4,7 @@ Merci de ton aide ! Tickets et pull requests sont les bienvenus, en français ou
 
 ## Signaler une erreur ou proposer une idée
 
-Ouvre un ticket et précise :
+Le formulaire « Signaler ou proposer » du site (`/feedback`) prépare le ticket pour toi. Sinon, ouvre un ticket et précise :
 - l'univers ;
 - le personnage ou la date de l'énigme ;
 - la valeur attendue, avec une source si possible (wiki, fiche officielle).

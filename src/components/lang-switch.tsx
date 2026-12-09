@@ -10,15 +10,15 @@ export function LangSwitch({ current }: { current: Locale }) {
   const rest = pathname.replace(/^\/[^/]+/, ""); // retire le préfixe de langue
 
   return (
-    <nav aria-label="Language" className="flex rounded-full border border-line bg-surface p-1 text-xs font-semibold">
+    <nav aria-label="Language" className="flex text-xs font-bold">
       {locales.map((l) => (
         <Link
           key={l}
           href={`/${l}${rest}`}
           hrefLang={l}
           aria-current={l === current ? "true" : undefined}
-          className={`grid min-h-11 min-w-11 place-items-center rounded-full uppercase transition ${
-            l === current ? "bg-text text-ink" : "text-muted hover:text-text"
+          className={`cut-sm grid min-h-11 min-w-11 place-items-center uppercase transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-text ${
+            l === current ? "bg-brand text-ink" : "text-muted hover:text-text"
           }`}
         >
           {l}

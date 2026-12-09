@@ -2,8 +2,9 @@ import Link from "next/link";
 import { lang } from "next/root-params";
 import { TodayStatus } from "@/components/daily";
 import { GameGrid } from "@/components/game-grid";
+import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
-import { featuredCharacters, localize } from "@/lib/game";
+import { featuredCharacters } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata() {
@@ -14,79 +15,50 @@ export async function generateMetadata() {
 export default async function GamesPage() {
   const locale = (await lang()) as Locale; // validé par le layout
   const t = dictionaries[locale];
-  const cards = games.map((g) => ({ g, featured: featuredCharacters(g, locale) }));
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pb-8 pt-10 sm:pt-14">
-      <header className="enter flex flex-col gap-3">
-        <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{t.gamesTitle}</h1>
-        <p className="max-w-xl text-muted">{t.gamesText(games.length)}</p>
-      </header>
-      <section>
-        <GameGrid
-          lang={locale}
-          items={cards.map(({ g, featured }) => ({
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-12 pt-10 sm:pt-14">
+      <PageHeader title={t.gamesTitle} text={t.gamesText(games.length)} />
+      <GameGrid
+        lang={locale}
+        items={games.map((g, i) => {
+          const face = featuredCharacters(g, locale)[0];
+          return {
             slug: g.slug,
             title: g.title,
             categories: g.categories,
             card: (
+              // Panneau d'écran de sélection : tranche à la couleur du jeu, portrait à droite.
               <Link
                 href={`/${locale}/${g.slug}`}
                 style={{ "--accent": g.accent } as React.CSSProperties}
-                className="group relative flex h-full min-h-56 flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="cut group relative flex h-44 overflow-hidden bg-surface shadow-[inset_0.9rem_0_0_var(--accent)] transition hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
               >
-                <div
-                  aria-hidden
-                  className="glow pointer-events-none absolute inset-0"
-                />
-                {featured[0] && (
+                {face && (
                   // eslint-disable-next-line @next/next/no-img-element -- portrait local de 160 px
                   <img
-                    src={featured[0].image}
+                    src={face.image}
                     alt=""
                     width={160}
                     height={160}
-                    className="pointer-events-none absolute -top-2 -right-3 size-28 opacity-50 transition sm:size-40 sm:opacity-90 duration-300 [mask-composite:intersect] [mask-image:linear-gradient(to_left,black_40%,transparent),linear-gradient(to_bottom,black_55%,transparent)] group-hover:scale-[1.03]"
+                    className="absolute bottom-0 right-0 h-full w-auto object-cover opacity-85 transition duration-300 [mask-image:linear-gradient(to_left,black_55%,transparent)] group-hover:scale-105 group-hover:opacity-100"
                   />
                 )}
-                <div className="relative flex flex-col gap-1">
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                    {t.characters(g.characters.length)}
+                <div className="relative flex flex-col justify-between py-4 pl-8 pr-4 [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]">
+                  <span aria-hidden className="label text-muted tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="font-display text-2xl font-bold tracking-tight">
-                    {g.title}
-                  </h2>
-                  <p className="max-w-[16rem] text-sm text-muted">
-                    {localize(g.description, locale)}
-                  </p>
-                </div>
-                <div className="relative flex items-end justify-between gap-4">
-                  <div className="flex flex-col gap-3">
-                    <div className="flex -space-x-2.5">
-                      {featured.slice(1).map((c) => (
-                        // eslint-disable-next-line @next/next/no-img-element -- portraits locaux de 160 px
-                        <img
-                          key={c.image}
-                          src={c.image}
-                          alt={c.name}
-                          width={40}
-                          height={40}
-                          className="size-10 rounded-full border-2 border-surface bg-surface-2 object-cover"
-                        />
-                      ))}
-                    </div>
+                  <div className="flex flex-col gap-1">
+                    <h2 className="headline text-4xl">{g.title}</h2>
+                    <span className="label text-xs text-accent">{t.characters(g.characters.length)}</span>
                     <TodayStatus slug={g.slug} lang={locale} />
                   </div>
-                  <span className="flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink transition group-hover:gap-2.5 group-active:scale-95">
-                    {t.play}
-                    <span aria-hidden>→</span>
-                  </span>
                 </div>
               </Link>
             ),
-          }))}
-        />
-      </section>
+          };
+        })}
+      />
     </main>
   );
 }
