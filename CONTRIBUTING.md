@@ -63,16 +63,12 @@ docs/xxx ─┘
 - **`dev` est la branche d'intégration.** Les branches de travail en partent et y reviennent par PR. Une PR `dev → main` part en production.
 - **Préfixes des branches de travail :** `feat/` pour une fonctionnalité, `fix/` pour un bug, `data/` pour une fiche ou un univers, `docs/` pour la documentation, `chore/` pour la maintenance.
 - **CI** (`.github/workflows/ci.yml`) : lint, types, tests et build, à chaque push sur une branche et sur chaque PR. Une PR ne peut être fusionnée que si la CI est verte.
-- **CD** (`.github/workflows/deploy.yml`) : à chaque merge sur `main`, la CI est rejouée, puis le site est construit et mis en production sur Vercel. Les déploiements automatiques de Vercel sont coupés (`vercel.json`) pour que seule cette chaîne déploie.
+- **CD** : Vercel est relié au dépôt. Chaque merge sur `main` met la production à jour. Les autres branches et les PR reçoivent une URL de prévisualisation, que Vercel poste dans la PR.
 
 ### Mise en place (une seule fois)
 
-1. **Vercel**
-   - Créer le projet : importer le dépôt GitHub, framework Next.js.
-   - Créer un token dans Account Settings → Tokens.
-   - Lancer `npx vercel link` dans le dépôt : la commande crée `.vercel/project.json`, qui contient `orgId` et `projectId`.
-2. **Secrets GitHub** (Settings → Secrets and variables → Actions) : `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
-3. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
+1. **Vercel :** importer le dépôt (Add New → Project). Framework : Next.js. Laisser le dossier racine et les commandes par défaut. Aucune variable d'environnement.
+2. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
    - exiger une pull request ;
    - exiger le statut `check` ;
    - bloquer les force push et la suppression.

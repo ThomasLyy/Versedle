@@ -1,12 +1,10 @@
 name: CI
 
-# Toutes les branches de travail (dev, feat/*, fix/*…) et les pull requests.
-# main n'est pas listée ici : deploy.yml rappelle ce workflow avant de déployer.
+# Toutes les branches et les pull requests. Le déploiement est fait par Vercel (intégration Git) :
+# production à chaque merge sur main, prévisualisation pour les autres branches.
 on:
   push:
-    branches-ignore: [main]
   pull_request:
-  workflow_call:
 
 concurrency:
   group: ci-${{ github.ref }}
