@@ -69,7 +69,7 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
   };
 }
 
-// partial : listes qui se recoupent sans être identiques (ex. genre « Femme / Homme » contre « Femme »).
+// partial : listes qui se recoupent sans être identiques (ex. genre « Féminin / Masculin » contre « Féminin »).
 // higher : la réponse a une valeur plus grande que l'essai.
 // unknown : l'un des deux persos a une valeur inconnue, la case n'apprend rien.
 export type Verdict = "correct" | "partial" | "wrong" | "higher" | "lower" | "unknown";
@@ -99,6 +99,17 @@ const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" 
 // numeric: true → "2.10" > "2.9" ; les dates ISO se trient aussi correctement.
 const order = (a: string | number, b: string | number) =>
   typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), undefined, { numeric: true });
+
+/** Ids (noms anglais) des persos qui ont exactement les mêmes indices qu'un autre : le joueur ne pourrait pas les départager,
+ * donc ils ne sont jamais la réponse du jour (scripts/schedule.mjs). Ils restent devinables. */
+export function twinIds(attributes: Attribute[], characters: GameDef["characters"]): Set<string> {
+  const groups = new Map<string, string[]>();
+  for (const c of characters) {
+    const clues = JSON.stringify(attributes.map((a) => c[a.key]));
+    groups.set(clues, [...(groups.get(clues) ?? []), localize(c.name, "en") as string]);
+  }
+  return new Set([...groups.values()].filter((ids) => ids.length > 1).flat());
+}
 
 /** Persos vedettes d'un jeu (nom et portrait), dans l'ordre de `featured`. */
 export function featuredCharacters(def: GameDef, lang: Locale) {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { loadCollection, useToday } from "@/components/daily";
+import { loadCollection, usePlays, useToday } from "@/components/daily";
 import type { Value } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
@@ -21,6 +21,7 @@ function Bar({ value, total }: { value: number; total: number }) {
 /** Tous les univers, avec la progression de leur collection. */
 export function CollectionIndex({ universes, lang }: { universes: Universe[]; lang: Locale }) {
   const today = useToday();
+  usePlays();
   if (!today) return <Placeholder className="h-96" />;
 
   return (
@@ -57,6 +58,7 @@ export function CollectionIndex({ universes, lang }: { universes: Universe[]; la
 export function CollectionGrid({ slug, start, people, lang }: { slug: string; start: string; people: Person[]; lang: Locale }) {
   const t = dictionaries[lang];
   const today = useToday();
+  usePlays();
   if (!today) return <Placeholder className="h-96" />;
   const found = loadCollection(slug, start, today);
   const n = people.filter((p) => found.has(p.id)).length;

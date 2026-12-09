@@ -35,7 +35,7 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 - [ ] Haki : 42 persos sur 103 en « Inconnu » (case neutre). Compléter ceux qu'on connaît, ou remplacer la catégorie.
 - [ ] Mer d'origine « Inconnue » (vide sur le wiki) : Mihawk, Rayleigh, Yamato, Helmeppo, Koala.
 - [ ] Persos sans prime affichés « 0 ฿ » (Marines compris) : afficher plutôt « Aucune » ?
-- [ ] Genre de Yamato : Femme dans les données, alors qu'il se présente comme un homme dans le manga.
+- [ ] Genre de Yamato : Féminin dans les données, alors qu'il se présente comme un homme dans le manga.
 - [ ] Espèces : Urouge « Skypiéen », Wyper « Humain » (Shandia), King « Lunarien ».
 - [ ] 1re apparition :
   - les anciens persos ont un arc écrit à la main (Marco = Water Seven, alors qu'il apparaît au ch. 234, saga Skypiea) ;
@@ -53,7 +53,7 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 - [ ] Portraits à contrôler :
   - A, trouvé par la recherche AniList « Raikage » ;
   - Zetsu Noir, fiche « Zetsu » (blanc et noir ensemble).
-- [ ] Genre de Zetsu Noir mis à « Homme » (vide sur le wiki).
+- [ ] Genre de Zetsu Noir mis à « Masculin » (vide sur le wiki).
 - [ ] 1re apparition retirée du jeu, gardée dans les données : à remettre ou non.
 
 ### Pokémon
@@ -116,6 +116,10 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Rang S : seulement 5 « Oui », catégorie à garder ou non.
   - Familles de magie regroupées à la main.
   - Arcs de 1re apparition donnés de mémoire.
+
+### Collabs (`scripts/data/collabs.mjs`, `fetch-summonerswar.mjs`)
+- [ ] Listes écrites de mémoire : à faire relire. Arknights (Rainbow Six, Dungeon Meshi, Monster Hunter), Genshin (Aloy), HSR (Fate), HI3 (Evangelion, Genshin, Star Rail), WuWa (Cyberpunk: Edgerunners).
+- [ ] Summoners War : Ken (Street Fighter) et Altaïr (Assassin's Creed) absents de SWARFARM ? Une nouvelle collab = l'ajouter à `COLLABS`.
 
 ## Portraits
 

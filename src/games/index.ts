@@ -1,60 +1,60 @@
 import type { GameDef } from "@/lib/game";
-import arknights from "./arknights/characters.json";
-import arknightsSchedule from "./arknights/schedule.json";
-import azurlane from "./azurlane/characters.json";
-import azurlaneSchedule from "./azurlane/schedule.json";
-import bleach from "./bleach/characters.json";
-import bleachSchedule from "./bleach/schedule.json";
-import dc from "./dc/characters.json";
-import dcSchedule from "./dc/schedule.json";
-import dragonBall from "./dragon-ball/characters.json";
-import dragonBallSchedule from "./dragon-ball/schedule.json";
-import fairyTail from "./fairy-tail/characters.json";
-import fairyTailSchedule from "./fairy-tail/schedule.json";
-import fgo from "./fgo/characters.json";
-import fgoSchedule from "./fgo/schedule.json";
-import genshin from "./genshin/characters.json";
-import genshinSchedule from "./genshin/schedule.json";
-import gfl from "./gfl/characters.json";
-import gflSchedule from "./gfl/schedule.json";
-import hi3 from "./hi3/characters.json";
-import hi3Schedule from "./hi3/schedule.json";
-import hsr from "./hsr/characters.json";
-import hsrSchedule from "./hsr/schedule.json";
-import jojo from "./jojo/characters.json";
-import jojoSchedule from "./jojo/schedule.json";
-import lol from "./lol/characters.json";
-import lolSchedule from "./lol/schedule.json";
-import marvel from "./marvel/characters.json";
-import marvelSchedule from "./marvel/schedule.json";
-import mha from "./my-hero-academia/characters.json";
-import mhaSchedule from "./my-hero-academia/schedule.json";
-import naruto from "./naruto/characters.json";
-import narutoSchedule from "./naruto/schedule.json";
-import nikke from "./nikke/characters.json";
-import nikkeSchedule from "./nikke/schedule.json";
-import onePiece from "./one-piece/characters.json";
-import onePieceSchedule from "./one-piece/schedule.json";
-import overwatch from "./overwatch/characters.json";
-import overwatchSchedule from "./overwatch/schedule.json";
-import pgr from "./pgr/characters.json";
-import pgrSchedule from "./pgr/schedule.json";
-import pokemon from "./pokemon/characters.json";
-import pokemonSchedule from "./pokemon/schedule.json";
-import starWars from "./star-wars/characters.json";
-import starWarsSchedule from "./star-wars/schedule.json";
-import summonerswar from "./summonerswar/characters.json";
-import summonerswarSchedule from "./summonerswar/schedule.json";
-import umamusume from "./umamusume/characters.json";
-import umamusumeSchedule from "./umamusume/schedule.json";
-import valorant from "./valorant/characters.json";
-import valorantSchedule from "./valorant/schedule.json";
-import wuwa from "./wuwa/characters.json";
-import wuwaSchedule from "./wuwa/schedule.json";
-import xmen from "./x-men/characters.json";
-import xmenSchedule from "./x-men/schedule.json";
-import zzz from "./zzz/characters.json";
-import zzzSchedule from "./zzz/schedule.json";
+import arknights from "./arknights/characters.json" with { type: "json" };
+import arknightsSchedule from "./arknights/schedule.json" with { type: "json" };
+import azurlane from "./azurlane/characters.json" with { type: "json" };
+import azurlaneSchedule from "./azurlane/schedule.json" with { type: "json" };
+import bleach from "./bleach/characters.json" with { type: "json" };
+import bleachSchedule from "./bleach/schedule.json" with { type: "json" };
+import dc from "./dc/characters.json" with { type: "json" };
+import dcSchedule from "./dc/schedule.json" with { type: "json" };
+import dragonBall from "./dragon-ball/characters.json" with { type: "json" };
+import dragonBallSchedule from "./dragon-ball/schedule.json" with { type: "json" };
+import fairyTail from "./fairy-tail/characters.json" with { type: "json" };
+import fairyTailSchedule from "./fairy-tail/schedule.json" with { type: "json" };
+import fgo from "./fgo/characters.json" with { type: "json" };
+import fgoSchedule from "./fgo/schedule.json" with { type: "json" };
+import genshin from "./genshin/characters.json" with { type: "json" };
+import genshinSchedule from "./genshin/schedule.json" with { type: "json" };
+import gfl from "./gfl/characters.json" with { type: "json" };
+import gflSchedule from "./gfl/schedule.json" with { type: "json" };
+import hi3 from "./hi3/characters.json" with { type: "json" };
+import hi3Schedule from "./hi3/schedule.json" with { type: "json" };
+import hsr from "./hsr/characters.json" with { type: "json" };
+import hsrSchedule from "./hsr/schedule.json" with { type: "json" };
+import jojo from "./jojo/characters.json" with { type: "json" };
+import jojoSchedule from "./jojo/schedule.json" with { type: "json" };
+import lol from "./lol/characters.json" with { type: "json" };
+import lolSchedule from "./lol/schedule.json" with { type: "json" };
+import marvel from "./marvel/characters.json" with { type: "json" };
+import marvelSchedule from "./marvel/schedule.json" with { type: "json" };
+import mha from "./my-hero-academia/characters.json" with { type: "json" };
+import mhaSchedule from "./my-hero-academia/schedule.json" with { type: "json" };
+import naruto from "./naruto/characters.json" with { type: "json" };
+import narutoSchedule from "./naruto/schedule.json" with { type: "json" };
+import nikke from "./nikke/characters.json" with { type: "json" };
+import nikkeSchedule from "./nikke/schedule.json" with { type: "json" };
+import onePiece from "./one-piece/characters.json" with { type: "json" };
+import onePieceSchedule from "./one-piece/schedule.json" with { type: "json" };
+import overwatch from "./overwatch/characters.json" with { type: "json" };
+import overwatchSchedule from "./overwatch/schedule.json" with { type: "json" };
+import pgr from "./pgr/characters.json" with { type: "json" };
+import pgrSchedule from "./pgr/schedule.json" with { type: "json" };
+import pokemon from "./pokemon/characters.json" with { type: "json" };
+import pokemonSchedule from "./pokemon/schedule.json" with { type: "json" };
+import starWars from "./star-wars/characters.json" with { type: "json" };
+import starWarsSchedule from "./star-wars/schedule.json" with { type: "json" };
+import summonerswar from "./summonerswar/characters.json" with { type: "json" };
+import summonerswarSchedule from "./summonerswar/schedule.json" with { type: "json" };
+import umamusume from "./umamusume/characters.json" with { type: "json" };
+import umamusumeSchedule from "./umamusume/schedule.json" with { type: "json" };
+import valorant from "./valorant/characters.json" with { type: "json" };
+import valorantSchedule from "./valorant/schedule.json" with { type: "json" };
+import wuwa from "./wuwa/characters.json" with { type: "json" };
+import wuwaSchedule from "./wuwa/schedule.json" with { type: "json" };
+import xmen from "./x-men/characters.json" with { type: "json" };
+import xmenSchedule from "./x-men/schedule.json" with { type: "json" };
+import zzz from "./zzz/characters.json" with { type: "json" };
+import zzzSchedule from "./zzz/schedule.json" with { type: "json" };
 
 const exact = (key: string, fr: string, en: string) => ({ key, label: { fr, en }, kind: "exact" }) as const;
 const RARITY = { key: "rarity", label: { fr: "Rareté", en: "Rarity" }, kind: "ordered", unit: "★" } as const;
@@ -67,6 +67,8 @@ const FACTION = { key: "faction", label: { fr: "Faction", en: "Faction" }, kind:
 const PATCH = { key: "patch", label: { fr: "Patch", en: "Patch" }, kind: "ordered" } as const;
 const PLAYABLE = { fr: "Trouve le personnage jouable du jour.", en: "Find today's playable character." };
 const CLASS = { key: "class", label: { fr: "Classe", en: "Class" }, kind: "exact" } as const;
+// Collab d'origine (scripts/data/collabs.mjs, fetch-summonerswar.mjs), « Aucune » sinon.
+const COLLAB = { key: "collab", label: { fr: "Collab", en: "Collab" }, kind: "exact" } as const;
 const TYPE = { key: "type", label: { fr: "Type", en: "Type" }, kind: "exact" } as const;
 const RANK = { key: "rank", label: { fr: "Rang", en: "Rank" }, kind: "exact" } as const;
 const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "ordered", unit: "cm" } as const;
@@ -164,6 +166,7 @@ const all: GameDef[] = [
       exact("gender", "Genre", "Gender"),
       exact("race", "Race", "Race"),
       exact("affiliation", "Affiliation", "Affiliation"),
+      exact("family", "Famille", "Family"),
       exact("universe", "Univers", "Universe"),
       { key: "age", label: { fr: "Âge", en: "Age" }, kind: "ordered" },
       { key: "stage", label: { fr: "Stade de transformation", en: "Transformation stage" }, kind: "ordered" },
@@ -272,6 +275,7 @@ const all: GameDef[] = [
       GENDER,
       BODY,
       PATCH,
+      COLLAB,
     ],
     characters: genshin,
     schedule: genshinSchedule,
@@ -290,6 +294,7 @@ const all: GameDef[] = [
       GENDER,
       FACTION,
       PATCH,
+      COLLAB,
     ],
     characters: hsr,
     schedule: hsrSchedule,
@@ -320,7 +325,7 @@ const all: GameDef[] = [
     featured: ["Jinhsi", "Camellya", "Shorekeeper", "Changli", "Jiyan"],
     title: "Wuthering Waves",
     description: PLAYABLE,
-    attributes: [ELEMENT, WEAPON, RARITY, GENDER, BODY, FACTION, PATCH],
+    attributes: [ELEMENT, WEAPON, RARITY, GENDER, BODY, FACTION, PATCH, COLLAB],
     characters: wuwa,
     schedule: wuwaSchedule,
   },
@@ -339,6 +344,7 @@ const all: GameDef[] = [
       GENDER,
       exact("race", "Race", "Race"),
       exact("nation", "Nation", "Nation"),
+      COLLAB,
     ],
     characters: arknights,
     schedule: arknightsSchedule,
@@ -409,6 +415,7 @@ const all: GameDef[] = [
       exact("family", "Famille", "Family"),
       exact("leader", "Talent de chef", "Leader skill"),
       exact("secondAwakening", "2e éveil", "2nd awakening"),
+      COLLAB,
     ],
     characters: summonerswar,
     schedule: summonerswarSchedule,
@@ -484,6 +491,7 @@ const all: GameDef[] = [
       exact("damage", "Dégâts", "Damage"),
       { key: "version", label: { fr: "Version", en: "Version" }, kind: "ordered" },
       exact("augment", "Augment", "Augment"),
+      COLLAB,
     ],
     characters: hi3,
     schedule: hi3Schedule,
@@ -626,6 +634,9 @@ const all: GameDef[] = [
     schedule: starWarsSchedule,
   },
 ];
+
+/** Tous les univers, masqués compris : le calendrier (scripts/schedule.mjs) en a besoin pour écarter les jumeaux. */
+export const allGames = all;
 
 // Ordre alphabétique partout (accueil, filtres) : l'ordre du tableau ci-dessus n'a pas d'importance.
 export const games = all.filter((g) => !HIDDEN.has(g.slug)).sort((x, y) => x.title.localeCompare(y.title, "fr"));
