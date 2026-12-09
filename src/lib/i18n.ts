@@ -46,7 +46,7 @@ export const dictionaries = {
     attempts: (n: number) => plural(n, "essai"),
     legend: { correct: "Juste", partial: "En partie", wrong: "Faux", unknown: "Inconnu", arrows: "Plus haut / plus bas" },
     footer:
-      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, Riot Games). Données : PokeAPI, AniList, Data Dragon, Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki. " +
+      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, DC, Riot Games, Blizzard Entertainment). Données : PokeAPI, AniList, Data Dragon, Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki. " +
       SITE.name +
       " n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc.",
     allGames: "← Tous les jeux",
@@ -112,7 +112,7 @@ export const dictionaries = {
     attempts: (n: number) => plural(n, "guess", "guesses"),
     legend: { correct: "Right", partial: "Partly", wrong: "Wrong", unknown: "Unknown", arrows: "Higher / lower" },
     footer:
-      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, Riot Games). Data: PokeAPI, AniList, Data Dragon, Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki. " +
+      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, DC, Riot Games, Blizzard Entertainment). Data: PokeAPI, AniList, Data Dragon, Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki. " +
       SITE.name +
       " isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
     allGames: "← All games",

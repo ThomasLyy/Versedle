@@ -18,8 +18,8 @@ L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (
 | Catégorie | Univers |
 | --- | --- |
 | Anime / Manga | Dragon Ball Z · GT · Super, Fairy Tail, JoJo's Bizarre Adventure, My Hero Academia, Naruto, One Piece, Pokémon |
-| Jeu vidéo | League of Legends, Pokémon et tous les gachas |
-| Comics | Marvel, X-Men |
+| Jeu vidéo | League of Legends, Overwatch, Pokémon, Valorant et tous les gachas |
+| Comics | DC Comics, Marvel, X-Men |
 | Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
 
 Deux univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) : Bleach (à refaire) et Nikke (portraits manquants).

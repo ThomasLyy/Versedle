@@ -136,7 +136,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
@@ -160,7 +160,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },

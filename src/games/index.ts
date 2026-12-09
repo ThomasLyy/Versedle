@@ -5,6 +5,8 @@ import azurlane from "./azurlane/characters.json";
 import azurlaneSchedule from "./azurlane/schedule.json";
 import bleach from "./bleach/characters.json";
 import bleachSchedule from "./bleach/schedule.json";
+import dc from "./dc/characters.json";
+import dcSchedule from "./dc/schedule.json";
 import dragonBall from "./dragon-ball/characters.json";
 import dragonBallSchedule from "./dragon-ball/schedule.json";
 import fairyTail from "./fairy-tail/characters.json";
@@ -33,6 +35,8 @@ import nikke from "./nikke/characters.json";
 import nikkeSchedule from "./nikke/schedule.json";
 import onePiece from "./one-piece/characters.json";
 import onePieceSchedule from "./one-piece/schedule.json";
+import overwatch from "./overwatch/characters.json";
+import overwatchSchedule from "./overwatch/schedule.json";
 import pgr from "./pgr/characters.json";
 import pgrSchedule from "./pgr/schedule.json";
 import pokemon from "./pokemon/characters.json";
@@ -41,6 +45,8 @@ import summonerswar from "./summonerswar/characters.json";
 import summonerswarSchedule from "./summonerswar/schedule.json";
 import umamusume from "./umamusume/characters.json";
 import umamusumeSchedule from "./umamusume/schedule.json";
+import valorant from "./valorant/characters.json";
+import valorantSchedule from "./valorant/schedule.json";
 import wuwa from "./wuwa/characters.json";
 import wuwaSchedule from "./wuwa/schedule.json";
 import xmen from "./x-men/characters.json";
@@ -494,12 +500,48 @@ const all: GameDef[] = [
       exact("resource", "Ressource", "Resource"),
       exact("range", "Portée", "Range"),
       exact("region", "Région", "Region"),
-      { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" },
+      RELEASE,
     ],
     characters: lol,
     schedule: lolSchedule,
   },
-  // Marvel et X-Men : même source (superhero-api), espèce et équipes souvent absentes (TODO.md).
+  {
+    slug: "valorant",
+    categories: ["video-game"],
+    accent: "#ff4655",
+    featured: ["Jett", "Sage", "Reyna", "Phoenix", "Omen"],
+    title: "Valorant",
+    description: find("l'agent", "agent"),
+    attributes: [
+      GENDER,
+      exact("role", "Rôle", "Role"),
+      exact("country", "Pays", "Country"),
+      exact("continent", "Continent", "Continent"),
+      RELEASE,
+    ],
+    characters: valorant,
+    schedule: valorantSchedule,
+  },
+  {
+    slug: "overwatch",
+    categories: ["video-game"],
+    accent: "#f99e1a",
+    featured: ["Tracer", "Mercy", "Reinhardt", "D.Va", "Genji"],
+    title: "Overwatch",
+    description: find("le héros", "hero"),
+    attributes: [
+      GENDER,
+      exact("role", "Rôle", "Role"),
+      exact("subrole", "Sous-rôle", "Sub-role"),
+      exact("species", "Espèce", "Species"),
+      exact("origin", "Origine", "Origin"),
+      { key: "age", label: { fr: "Âge", en: "Age" }, kind: "ordered" },
+      { key: "health", label: { fr: "Points de vie", en: "Health" }, kind: "ordered" },
+    ],
+    characters: overwatch,
+    schedule: overwatchSchedule,
+  },
+  // Marvel, X-Men et DC : même source (superhero-api), espèce et équipes souvent absentes (TODO.md).
   {
     slug: "marvel",
     categories: ["comics"],
@@ -543,6 +585,29 @@ const all: GameDef[] = [
     ],
     characters: xmen,
     schedule: xmenSchedule,
+  },
+  {
+    slug: "dc",
+    categories: ["comics"],
+    accent: "#0476f2",
+    featured: ["Superman", "Wonder Woman", "Joker", "Harley Quinn", "Flash"],
+    title: "DC Comics",
+    description: {
+      fr: "Trouve le héros (ou le vilain) DC du jour : Ligue de justice, Teen Titans, ennemis de Batman…",
+      en: "Find today's DC hero (or villain): Justice League, Teen Titans, Batman's rogues…",
+    },
+    attributes: [
+      GENDER,
+      exact("side", "Camp", "Side"),
+      exact("species", "Espèce", "Species"),
+      exact("teams", "Équipes", "Teams"),
+      HEIGHT,
+      { key: "weight", label: { fr: "Poids", en: "Weight" }, kind: "ordered", unit: "kg" },
+      exact("hair", "Cheveux", "Hair"),
+      exact("eyes", "Yeux", "Eyes"),
+    ],
+    characters: dc,
+    schedule: dcSchedule,
   },
 ];
 

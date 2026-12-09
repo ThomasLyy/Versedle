@@ -64,15 +64,27 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 ### Pokémon
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
-### Marvel et X-Men (`scripts/fetch-marvel.mjs`, source superhero-api)
+### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
 - [ ] Espèce « Inconnue » pour 95 persos sur 290, équipes « Aucune » pour un tiers : compléter à la main (table de corrections dans le script) ou remplacer ces colonnes.
 - [ ] Pas d'indice « 1re apparition » : l'année manque pour un tiers des persos dans la source.
 - [ ] Noms français : seuls les plus connus sont traduits (`FR` dans le script).
+- [ ] DC : espèce « Inconnue » pour 40 persos sur 164, équipes « Aucune » pour 49. Mêmes indices que Marvel : à revoir avec la discussion sur Marvel.
 - [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste (84 persos).
 
 ### League of Legends (`scripts/fetch-lol.mjs`)
 - [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
 - [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
+- [ ] Espèce écrite à la main (`SPECIES` dans le script, une ou deux valeurs par champion) : faire relire par un joueur.
+- [ ] Région unique : loldle accepte plusieurs régions par champion, la source n'en donne qu'une.
+
+### Valorant (`scripts/fetch-valorant.mjs`)
+- [ ] Genre, pays et année de sortie écrits à la main (`AGENTS`) : chaque nouvel agent fait échouer le script tant qu'il n'y est pas.
+- [ ] Pays inconnu pour Omen, KAY/O et Vyse ; Clove est non-binaire.
+
+### Overwatch (`scripts/fetch-overwatch.mjs`)
+- [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
+- [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
+- [ ] Pas d'année de sortie : l'API n'en donne pas.
 
 ### Univers récents : à faire confirmer par des connaisseurs
 Catégories et valeurs posées sans relecture. Pour chacun, valider les catégories, puis relire `scripts/data/<slug>.mjs` ligne par ligne.
