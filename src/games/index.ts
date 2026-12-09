@@ -67,6 +67,8 @@ const FACTION = { key: "faction", label: { fr: "Faction", en: "Faction" }, kind:
 const PATCH = { key: "patch", label: { fr: "Patch", en: "Patch" }, kind: "ordered" } as const;
 const PLAYABLE = { fr: "Trouve le personnage jouable du jour.", en: "Find today's playable character." };
 const CLASS = { key: "class", label: { fr: "Classe", en: "Class" }, kind: "exact" } as const;
+// Collab d'origine (scripts/data/collabs.mjs, fetch-summonerswar.mjs), « Aucune » sinon.
+const COLLAB = { key: "collab", label: { fr: "Collab", en: "Collab" }, kind: "exact" } as const;
 const TYPE = { key: "type", label: { fr: "Type", en: "Type" }, kind: "exact" } as const;
 const RANK = { key: "rank", label: { fr: "Rang", en: "Rank" }, kind: "exact" } as const;
 const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "ordered", unit: "cm" } as const;
@@ -273,6 +275,7 @@ const all: GameDef[] = [
       GENDER,
       BODY,
       PATCH,
+      COLLAB,
     ],
     characters: genshin,
     schedule: genshinSchedule,
@@ -291,6 +294,7 @@ const all: GameDef[] = [
       GENDER,
       FACTION,
       PATCH,
+      COLLAB,
     ],
     characters: hsr,
     schedule: hsrSchedule,
@@ -321,7 +325,7 @@ const all: GameDef[] = [
     featured: ["Jinhsi", "Camellya", "Shorekeeper", "Changli", "Jiyan"],
     title: "Wuthering Waves",
     description: PLAYABLE,
-    attributes: [ELEMENT, WEAPON, RARITY, GENDER, BODY, FACTION, PATCH],
+    attributes: [ELEMENT, WEAPON, RARITY, GENDER, BODY, FACTION, PATCH, COLLAB],
     characters: wuwa,
     schedule: wuwaSchedule,
   },
@@ -340,6 +344,7 @@ const all: GameDef[] = [
       GENDER,
       exact("race", "Race", "Race"),
       exact("nation", "Nation", "Nation"),
+      COLLAB,
     ],
     characters: arknights,
     schedule: arknightsSchedule,
@@ -410,6 +415,7 @@ const all: GameDef[] = [
       exact("family", "Famille", "Family"),
       exact("leader", "Talent de chef", "Leader skill"),
       exact("secondAwakening", "2e éveil", "2nd awakening"),
+      COLLAB,
     ],
     characters: summonerswar,
     schedule: summonerswarSchedule,
@@ -485,6 +491,7 @@ const all: GameDef[] = [
       exact("damage", "Dégâts", "Damage"),
       { key: "version", label: { fr: "Version", en: "Version" }, kind: "ordered" },
       exact("augment", "Augment", "Augment"),
+      COLLAB,
     ],
     characters: hi3,
     schedule: hi3Schedule,

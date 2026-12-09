@@ -25,6 +25,28 @@ const awakened = monsters.filter((m) => m.obtainable && m.awaken_level === 1 && 
 // Collabs (Ryu, Gojo…) : même nom dans les cinq éléments, on précise l'élément.
 const homonym = (m) => awakened.some((o) => o !== m && o.name === m.name);
 
+// Indice « Collab » : les monstres sous licence ci-dessous, et leur version maison (autre nom, même kit : même skill_group_id).
+const COLLABS = {
+  "Street Fighter": ["RYU", "M. BISON", "DHALSIM", "CHUN-LI"],
+  "Cookie Run: Kingdom": ["Pure Vanilla Cookie", "Hollyberry Cookie", "Espresso Cookie", "Madeleine Cookie"],
+  "Assassin's Creed": ["Ezio", "Bayek", "Kassandra", "Eivor"],
+  "The Witcher": ["Geralt", "Ciri", "Yennefer", "Triss"],
+  "Jujutsu Kaisen": ["Satoru Gojo", "Yuji Itadori", "Megumi Fushiguro", "Nobara Kugisaki"],
+  "Demon Slayer": ["Tanjiro Kamado", "Nezuko Kamado", "Inosuke Hashibira", "Zenitsu Agatsuma"],
+  Tekken: ["Jin Kazama", "Hwoarang", "Paul Phoenix", "Nina Williams"],
+  "The Lord of the Rings": ["Gandalf", "Aragorn", "Legolas", "Gollum"],
+  Frieren: ["Frieren", "Fern", "Stark", "Übel"],
+};
+const FR_COLLAB = { "The Lord of the Rings": "Le Seigneur des anneaux" };
+const collabOfGroup = new Map();
+for (const [franchise, names] of Object.entries(COLLABS)) {
+  for (const name of names) {
+    const found = awakened.filter((m) => m.name === name);
+    if (!found.length) throw new Error(`Collab ${franchise} : ${name} introuvable dans SWARFARM`);
+    for (const m of found) collabOfGroup.set(m.skill_group_id, l(FR_COLLAB[franchise] ?? franchise, franchise));
+  }
+}
+
 const characters = awakened.map((m) => {
   const element = ELEMENTS[m.element];
   return {
@@ -35,6 +57,7 @@ const characters = awakened.map((m) => {
     family: byId.get(m.awakens_from)?.name ?? m.name,
     leader: m.leader_skill ? LEADER[m.leader_skill.attribute] : l("Aucun", "None"),
     secondAwakening: m.awakens_to ? l("Oui", "Yes") : l("Non", "No"),
+    collab: collabOfGroup.get(m.skill_group_id) ?? l("Aucune", "None"),
     image: `https://swarfarm.com/static/herders/images/monsters/${m.image_filename}`,
   };
 });
