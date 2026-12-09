@@ -350,7 +350,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
           <p id="guess-error" className="min-h-5 text-sm text-rose-300" aria-live="polite">
             {error}
           </p>
-          {guesses.length >= REVEAL_AFTER && (
+          {(past || guesses.length >= REVEAL_AFTER) && (
             <button type="button" onClick={reveal} className="btn btn-ghost self-start">
               {t.reveal}
             </button>
