@@ -1,12 +1,9 @@
 name: CI
 
-# Toutes les branches de travail (dev, feat/*, fix/*…) et les pull requests.
-# main n'est pas listée ici : deploy.yml rappelle ce workflow avant de déployer.
+# Chaque pull request (le statut « check » est exigé pour merger). Pas de déclencheur push : il doublait chaque PR.
+# Rien à rejouer au merge sur main : la PR devait être à jour (ruleset), le code mergé est celui qui a été testé.
 on:
-  push:
-    branches-ignore: [main]
   pull_request:
-  workflow_call:
 
 concurrency:
   group: ci-${{ github.ref }}
