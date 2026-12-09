@@ -30,7 +30,7 @@ export const dictionaries = {
     nextIn: "Prochaine énigme dans",
     howItWorks: "Comment ça marche",
     steps: [
-      { title: "Choisis un univers", text: "Jeux vidéo, anime, manga ou gachas : un personnage différent t'attend dans chacun." },
+      { title: "Choisis un univers", text: "Jeux vidéo, anime, manga, gachas, comics ou films : un personnage différent t'attend dans chacun." },
       { title: "Propose un personnage", text: "Chaque essai compare ses caractéristiques à celles du personnage du jour." },
       { title: "Suis les indices", text: "Vert : exact. Orange : en partie. Flèches : plus haut ou plus bas. Trouve en un minimum d'essais." },
     ],
@@ -46,7 +46,7 @@ export const dictionaries = {
     attempts: (n: number) => plural(n, "essai"),
     legend: { correct: "Juste", partial: "En partie", wrong: "Faux", unknown: "Inconnu", arrows: "Plus haut / plus bas" },
     footer:
-      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, DC, Riot Games, Blizzard Entertainment). Données : PokeAPI, AniList, Data Dragon, Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki. " +
+      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm). Données : PokeAPI, AniList, Data Dragon, Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki. " +
       SITE.name +
       " n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc.",
     allGames: "← Tous les jeux",
@@ -61,7 +61,7 @@ export const dictionaries = {
     searchPlaceholder: "Naruto, Genshin…",
     noResults: "Aucun univers ne correspond.",
     filter: "Filtrer par catégorie",
-    categories: { all: "Tout", "video-game": "Jeu vidéo", "anime-manga": "Anime / Manga", gacha: "Gacha", comics: "Comics" },
+    categories: { all: "Tout", "video-game": "Jeu vidéo", "anime-manga": "Anime / Manga", gacha: "Gacha", comics: "Comics", "film-series": "Films & séries" },
     typeName: "Tape un nom :",
     submit: "Valider",
     unknown: "Personnage inconnu.",
@@ -96,7 +96,7 @@ export const dictionaries = {
     nextIn: "Next puzzle in",
     howItWorks: "How it works",
     steps: [
-      { title: "Pick a universe", text: "Video games, anime, manga or gachas: a different character awaits in each one." },
+      { title: "Pick a universe", text: "Video games, anime, manga, gachas, comics or films: a different character awaits in each one." },
       { title: "Guess a character", text: "Each guess compares their traits with today's character." },
       { title: "Follow the clues", text: "Green: right. Orange: partly. Arrows: higher or lower. Find it in as few guesses as you can." },
     ],
@@ -112,7 +112,7 @@ export const dictionaries = {
     attempts: (n: number) => plural(n, "guess", "guesses"),
     legend: { correct: "Right", partial: "Partly", wrong: "Wrong", unknown: "Unknown", arrows: "Higher / lower" },
     footer:
-      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, DC, Riot Games, Blizzard Entertainment). Data: PokeAPI, AniList, Data Dragon, Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki. " +
+      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm). Data: PokeAPI, AniList, Data Dragon, Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki. " +
       SITE.name +
       " isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
     allGames: "← All games",
@@ -127,7 +127,7 @@ export const dictionaries = {
     searchPlaceholder: "Naruto, Genshin…",
     noResults: "No universe matches.",
     filter: "Filter by category",
-    categories: { all: "All", "video-game": "Video games", "anime-manga": "Anime / Manga", gacha: "Gacha", comics: "Comics" },
+    categories: { all: "All", "video-game": "Video games", "anime-manga": "Anime / Manga", gacha: "Gacha", comics: "Comics", "film-series": "Films & series" },
     typeName: "Type a name:",
     submit: "Guess",
     unknown: "Unknown character.",

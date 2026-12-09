@@ -16,7 +16,7 @@ export type Attribute = {
 export type Schedule = { start: string; days: string[] };
 
 /** Filtres de l'accueil. Un jeu peut en cocher plusieurs (Pokémon : jeu vidéo et anime). */
-export const categories = ["video-game", "anime-manga", "gacha", "comics"] as const;
+export const categories = ["video-game", "anime-manga", "gacha", "comics", "film-series"] as const;
 export type Category = (typeof categories)[number];
 
 export type GameDef = {

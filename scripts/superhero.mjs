@@ -38,15 +38,16 @@ export const teamList = (teams) => (teams.length ? l(teams.map((t) => t.fr), tea
 /**
  * Fiche de base ; `FR` traduit les noms connus, un nom porté par plusieurs persos reçoit l'identité civile entre parenthèses.
  * `POWERS` (scripts/data/comics-powers.mjs) donne les catégories de pouvoir : un perso absent renvoie null et sort du jeu.
+ * `SPECIES_FIX` (scripts/data/comics-species.mjs) complète l'espèce quand la source ne la donne pas.
  */
-export function sheets(all, FR, POWERS) {
+export function sheets(all, FR, POWERS, SPECIES_FIX = {}) {
   const counts = all.reduce((a, h) => ((a[h.name] = (a[h.name] ?? 0) + 1), a), {});
   return (h) => {
-    const race = h.appearance.race;
-    if (race && !SPECIES[race]) throw new Error(`Espèce inconnue : ${race} (${h.name})`);
     const nameEn = counts[h.name] > 1 ? `${h.name} (${h.biography.fullName})` : h.name;
     const codes = POWERS[nameEn];
     if (!codes) return null;
+    const race = h.appearance.race ?? SPECIES_FIX[nameEn];
+    if (race && !SPECIES[race]) throw new Error(`Espèce inconnue : ${race} (${h.name})`);
     return {
       name: l(FR[h.name] ? nameEn.replace(h.name, FR[h.name]) : nameEn, nameEn),
       gender: { Male: l("Homme", "Male"), Female: l("Femme", "Female") }[h.appearance.gender] ?? UNKNOWN,

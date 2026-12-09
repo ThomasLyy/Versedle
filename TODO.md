@@ -66,11 +66,16 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 
 ### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
 - [ ] Pouvoirs écrits à la main (`scripts/data/comics-powers.mjs`, 1 ou 2 catégories par perso) : faire relire. Les persos absents de la liste sont retirés (19 Marvel trop obscurs, 3 DC).
-- [ ] Espèce souvent « Inconnue » dans la source : compléter à la main ou retirer l'indice.
+- [ ] Espèce complétée à la main quand la source la laisse vide (`scripts/data/comics-species.mjs`) : faire relire.
 - [ ] Équipes « Aucune » pour un tiers des persos.
 - [ ] Pas d'indice « 1re apparition » : l'année manque pour un tiers des persos dans la source.
 - [ ] Noms français : seuls les plus connus sont traduits (`FR` dans les scripts).
 - [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste.
+
+### Star Wars (`scripts/fetch-star-wars.mjs`, `scripts/data/star-wars.mjs`)
+- [ ] 96 persos et tous les indices écrits à la main : faire relire (planètes natales, affiliations, 1re apparition).
+- [ ] Baylan Skoll et Shin Hati retirés : absents du Databank, donc sans portrait.
+- [ ] Les droïdes ont le genre « Aucun ». Anakin et Kylo Ren ont les deux côtés de la Force.
 
 ### League of Legends (`scripts/fetch-lol.mjs`)
 - [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.

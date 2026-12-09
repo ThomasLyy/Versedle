@@ -1,6 +1,7 @@
 // Marvel (comics) et X-Men : fiches et portraits depuis superhero-api (akabab, données de superherodb).
 // Deux univers à partir de la même source : tout Marvel, et le sous-ensemble mutant.
 import { MARVEL } from "./data/comics-powers.mjs";
+import { MARVEL_SPECIES } from "./data/comics-species.mjs";
 import { save } from "./lib.mjs";
 import { heroes, resize, sheets, teamList, teamMatcher } from "./superhero.mjs";
 
@@ -44,7 +45,7 @@ const teamsOf = teamMatcher([
 ]);
 const MUTANT_TEAMS = new Set(["X-Men", "X-Force", "X-Factor", "New Mutants", "Excalibur", "Brotherhood", "Hellfire Club", "Marauders", "Morlocks", "Horsemen", "Acolytes"]);
 
-const sheet = sheets(all, FR, MARVEL);
+const sheet = sheets(all, FR, MARVEL, MARVEL_SPECIES);
 
 // Persos sans catégorie de pouvoir (trop obscurs) retirés.
 const known = all.filter((h) => sheet(h));

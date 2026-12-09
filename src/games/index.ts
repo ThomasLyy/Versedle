@@ -41,6 +41,8 @@ import pgr from "./pgr/characters.json";
 import pgrSchedule from "./pgr/schedule.json";
 import pokemon from "./pokemon/characters.json";
 import pokemonSchedule from "./pokemon/schedule.json";
+import starWars from "./star-wars/characters.json";
+import starWarsSchedule from "./star-wars/schedule.json";
 import summonerswar from "./summonerswar/characters.json";
 import summonerswarSchedule from "./summonerswar/schedule.json";
 import umamusume from "./umamusume/characters.json";
@@ -600,6 +602,28 @@ const all: GameDef[] = [
     ],
     characters: dc,
     schedule: dcSchedule,
+  },
+  // Star Wars : ~100 persos des films et séries écrits à la main (scripts/data/star-wars.mjs), portraits du Databank officiel.
+  {
+    slug: "star-wars",
+    categories: ["film-series"],
+    accent: "#ffe81f",
+    featured: ["Darth Vader", "Luke Skywalker", "Yoda", "Leia Organa", "Grogu"],
+    title: "Star Wars",
+    description: {
+      fr: "Trouve le personnage Star Wars du jour : les 9 films, Rogue One, Solo et les séries.",
+      en: "Find today's Star Wars character: the 9 films, Rogue One, Solo and the series.",
+    },
+    attributes: [
+      GENDER,
+      exact("species", "Espèce", "Species"),
+      exact("affiliations", "Affiliations", "Affiliations"),
+      exact("homeworld", "Planète natale", "Homeworld"),
+      exact("force", "Force", "Force"),
+      { key: "debut", label: { fr: "1re apparition", en: "First appearance" }, kind: "ordered" },
+    ],
+    characters: starWars,
+    schedule: starWarsSchedule,
   },
 ];
 

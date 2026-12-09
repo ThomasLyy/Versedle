@@ -23,10 +23,10 @@ Chaque univers garde son mode classique (les indices). Les autres modes s'ajoute
 
 Le filtre de l'accueil accepte de nouvelles catégories sans toucher à la page (`categories` dans `src/lib/game.ts`).
 
-- **Films et séries :** Star Wars, MCU (Marvel au cinéma), Harry Potter, Le Seigneur des anneaux, Game of Thrones.
-- **Jeux vidéo :** Overwatch, Zelda, Final Fantasy, Street Fighter, Smash Bros.
+- **Films et séries :** MCU (Marvel au cinéma), Le Seigneur des anneaux, Game of Thrones. Harry Potter écarté : pas de source de portraits assez complète.
+- **Jeux vidéo :** Zelda, Final Fantasy, Street Fighter, Smash Bros.
 - **Anime / Manga :** One Punch Man, Demon Slayer, Jujutsu Kaisen, Hunter × Hunter, Attack on Titan, Bleach (à refaire).
-- **Comics, dessins animés :** DC (même source que Marvel), Avatar, Disney.
+- **Comics, dessins animés :** Avatar, Disney.
 
 Pour chaque univers, il faut trouver une source de données fiable et choisir des indices qui permettent de raisonner (CONTRIBUTING.md).
 
