@@ -68,12 +68,12 @@ docs/xxx ─┘
 ### Mise en place (une seule fois)
 
 1. **Scaleway** (console, région Paris `fr-par`) :
-   - Container Registry : créer un namespace **privé**, par exemple `versedle`.
-   - Serverless Containers : créer un namespace, et noter son ID. Ne pas créer le conteneur : le premier déploiement s'en charge.
+   - Container Registry : créer un namespace **public** (gratuit jusqu'à 75 Go ; l'image ne contient aucun secret).
+   - Serverless Containers : rien à faire. Le premier déploiement crée le namespace et le conteneur `versedle`.
    - IAM : créer une clé d'API pour le projet, et noter l'ID du projet et celui de l'organisation.
 2. **GitHub** (Settings → Secrets and variables → Actions) :
-   - secrets : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID` ;
-   - variables : `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre), `SCW_CONTAINER_NAMESPACE_ID` (l'ID du namespace des conteneurs).
+   - secrets : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre).
+   - Tout passe en secret : les logs des Actions sont publics sur un dépôt public, et seuls les secrets y sont masqués. Aucune valeur Scaleway ne doit apparaître dans le dépôt.
 3. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
    - exiger une pull request ;
    - exiger le statut `check` ;

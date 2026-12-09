@@ -2,8 +2,8 @@ name: Deploy
 
 # Chaque merge sur main : CI complète, puis image Docker poussée sur Scaleway et mise en production.
 # Réglages à créer dans GitHub (Settings → Secrets and variables → Actions), voir CONTRIBUTING.md :
-# - secrets : SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID, SCW_DEFAULT_ORGANIZATION_ID
-# - variables : SCW_REGISTRY_NAMESPACE (nom), SCW_CONTAINER_NAMESPACE_ID (id)
+# - secrets : SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID, SCW_DEFAULT_ORGANIZATION_ID, SCW_REGISTRY_NAMESPACE
+# Tout en secrets, jamais en variables : les logs sont publics, seuls les secrets y sont masqués.
 on:
   push:
     branches: [main]
@@ -43,7 +43,7 @@ jobs:
       # Une image par commit, dans le registre privé Scaleway.
       - name: Image Docker
         run: |
-          image="rg.$REGION.scw.cloud/${{ vars.SCW_REGISTRY_NAMESPACE }}/versedle:${{ github.sha }}"
+          image="rg.$REGION.scw.cloud/${{ secrets.SCW_REGISTRY_NAMESPACE }}/versedle:${{ github.sha }}"
           scw registry login region="$REGION"
           docker build -t "$image" .
           docker push "$image"
@@ -54,7 +54,11 @@ jobs:
       - id: deploy
         name: Mise en production
         run: |
-          ns="${{ vars.SCW_CONTAINER_NAMESPACE_ID }}"
+          # La console ne crée plus de namespace seul : on le crée au premier déploiement.
+          ns=$(scw container namespace list name="$CONTAINER" region="$REGION" -o json | jq -r --arg n "$CONTAINER" 'map(select(.name == $n))[0].id // empty')
+          if [ -z "$ns" ]; then
+            ns=$(scw container namespace create name="$CONTAINER" region="$REGION" --wait -o json | jq -r '.id')
+          fi
           id=$(scw container container list namespace-id="$ns" name="$CONTAINER" region="$REGION" -o json | jq -r '.[0].id // empty')
           if [ -z "$id" ]; then
             id=$(scw container container create namespace-id="$ns" name="$CONTAINER" region="$REGION" \
