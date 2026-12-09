@@ -6,7 +6,7 @@
 import { randomInt } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { addDays, daysBetween, todayKey } from "../src/lib/game.ts";
+import { addDays, daysBetween, normalize, todayKey } from "../src/lib/game.ts";
 
 const START = "2026-12-01"; // 1re énigme : l'historique remonte jusque-là
 const FREEZE = 3; // jours après aujourd'hui qu'un déploiement en retard pourrait déjà servir
@@ -61,7 +61,24 @@ export async function updateSchedule(slug, characters) {
   await writeFile(url, JSON.stringify(schedule));
 }
 
+/** Noms en double une fois normalisés, par langue : le joueur ne pourrait deviner que l'un des deux. */
+export function duplicateNames(characters) {
+  return ["fr", "en"].flatMap((lang) => {
+    const seen = new Set();
+    return characters
+      .map((c) => (typeof c.name === "string" ? c.name : c.name[lang]))
+      .filter((name) => {
+        const key = normalize(name);
+        if (seen.has(key)) return true;
+        seen.add(key);
+        return false;
+      });
+  });
+}
+
 async function check(slug, characters) {
+  const dup = duplicateNames(characters);
+  if (dup.length) return `${slug} : noms en double : ${[...new Set(dup)].slice(0, 5).join(", ")}`;
   const schedule = await read(new URL(`${slug}/schedule.json`, games), null);
   if (!schedule) return `${slug} : pas de schedule.json (node scripts/schedule.mjs)`;
   const ids = new Set(characters.map(idOf));
