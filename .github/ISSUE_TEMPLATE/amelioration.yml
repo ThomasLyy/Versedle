@@ -1,0 +1,11 @@
+name: Amélioration / Improvement
+description: Une idée pour rendre le site meilleur. / An idea to make the site better.
+labels: [amélioration]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ton idée / Your idea
+      description: Ce que tu voudrais, et pourquoi. / What you'd like, and why.
+    validations:
+      required: true

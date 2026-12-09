@@ -61,6 +61,34 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 ### Pokémon
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
+### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
+- [ ] Pouvoirs écrits à la main (`scripts/data/comics-powers.mjs`, 1 ou 2 catégories par perso) : faire relire. Les persos absents de la liste sont retirés (19 Marvel trop obscurs, 3 DC).
+- [ ] Espèce complétée à la main quand la source la laisse vide (`scripts/data/comics-species.mjs`) : faire relire.
+- [ ] Équipes « Aucune » pour un tiers des persos.
+- [ ] Pas d'indice « 1re apparition » : l'année manque pour un tiers des persos dans la source.
+- [ ] Noms français : seuls les plus connus sont traduits (`FR` dans les scripts).
+- [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste.
+
+### Star Wars (`scripts/fetch-star-wars.mjs`, `scripts/data/star-wars.mjs`)
+- [ ] 96 persos et tous les indices écrits à la main : faire relire (planètes natales, affiliations, 1re apparition).
+- [ ] Baylan Skoll et Shin Hati retirés : absents du Databank, donc sans portrait.
+- [ ] Les droïdes ont le genre « Aucun ». Anakin et Kylo Ren ont les deux côtés de la Force.
+
+### League of Legends (`scripts/fetch-lol.mjs`)
+- [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
+- [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
+- [ ] Espèce écrite à la main (`SPECIES` dans le script, une ou deux valeurs par champion) : faire relire par un joueur.
+- [ ] 2e région ajoutée à la main pour 21 champions (`EXTRA_REGIONS`) : compléter avec la liste de loldle.
+
+### Valorant (`scripts/fetch-valorant.mjs`)
+- [ ] Genre, pays et année de sortie écrits à la main (`AGENTS`) : chaque nouvel agent fait échouer le script tant qu'il n'y est pas.
+- [ ] Pays inconnu pour Omen, KAY/O et Vyse ; Clove est non-binaire.
+
+### Overwatch (`scripts/fetch-overwatch.mjs`)
+- [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
+- [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
+- [ ] Pas d'année de sortie : l'API n'en donne pas.
+
 ### Univers récents : à faire confirmer par des connaisseurs
 Catégories et valeurs posées sans relecture. Pour chacun, valider les catégories, puis relire `scripts/data/<slug>.mjs` ligne par ligne.
 
@@ -75,7 +103,6 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - **Arcs :** rangés dans l'ordre de sortie (GT avant Super).
   - **Races :** plusieurs « Inconnue ».
   - **Affiliations :** certaines ont été inventées pour regrouper des persos.
-  - **Dokkan :** il reste masqué ; le supprimer si cet univers le remplace.
 - [ ] **JoJo** (`jojo.mjs`)
   - Taille abandonnée.
   - Nationalités écrites de mémoire, plusieurs « Inconnue ».
@@ -98,4 +125,4 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Les 47 fichiers sont choisis (`IMAGES` dans `dragon-ball.mjs`), mais le wiki répond 403 aux téléchargements par script.
   - En attendant, les portraits viennent d'AniList : Trunks et Trunks du futur ont le même, toutes les formes d'un perso aussi.
   - Kami, Shu et Super C-17 n'ont pas de portrait.
-- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214), FFBE (847/1012), Raid (674/679) et Dokkan. Bleach est à remplacer ou à supprimer.
+- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214). Bleach est à remplacer ou à supprimer.

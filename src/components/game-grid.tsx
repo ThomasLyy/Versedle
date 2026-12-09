@@ -21,52 +21,45 @@ export function GameGrid({ items, lang }: { items: Item[]; lang: Locale }) {
   ].filter((f) => f.id === "all" || items.some((i) => i.categories.includes(f.id)));
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="group" aria-label={t.filter} className="flex flex-wrap gap-2">
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div role="group" aria-label={t.filter} className="flex flex-wrap gap-1.5">
           {filters.map((f) => (
             <button
               key={f.id}
               type="button"
               aria-pressed={current === f.id}
               onClick={() => setCurrent(f.id)}
-              className="flex min-h-10 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium text-muted transition hover:border-text/40 hover:text-text aria-pressed:border-text aria-pressed:bg-text aria-pressed:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+              className="chip"
             >
               {t.categories[f.id]}
               <span className="tabular-nums opacity-60">{f.count}</span>
             </button>
           ))}
         </div>
-        <label className="relative sm:w-64">
+        <label className="relative lg:w-64">
           <span className="sr-only">{t.search}</span>
           <svg aria-hidden viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted">
             <circle cx="8.5" cy="8.5" r="5.5" />
-            <path d="m13 13 4 4" strokeLinecap="round" />
+            <path d="m13 13 4 4" strokeLinecap="square" />
           </svg>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="min-h-10 w-full rounded-full border border-line bg-surface pl-10 pr-4 text-sm placeholder:text-muted focus:border-text/40 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text"
+            className="min-h-10 w-full border-b-2 border-line bg-surface pl-10 pr-4 text-sm placeholder:text-muted focus:border-brand focus:outline-none"
           />
         </label>
       </div>
       {shown.length === 0 ? (
-        <p role="status" className="rounded-2xl border border-dashed border-line px-6 py-12 text-center text-muted">
+        <p role="status" className="border-2 border-dashed border-line px-6 py-12 text-center text-muted">
           {t.noResults}
         </p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {shown.map(({ slug, card }, i) => (
-            // Nombre impair de jeux : le dernier prend toute la largeur au lieu de rester seul sur sa ligne.
-            <li
-              key={slug}
-              className={`enter ${i === shown.length - 1 && shown.length % 2 ? "sm:col-span-2" : ""}`}
-              style={{ "--i": Math.min(i, 8) + 1 } as React.CSSProperties}
-            >
-              {card}
-            </li>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map(({ slug, card }) => (
+            <li key={slug}>{card}</li>
           ))}
         </ul>
       )}

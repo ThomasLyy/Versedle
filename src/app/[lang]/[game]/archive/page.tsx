@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
+import { BackLink, PageHeader } from "@/components/ui";
 import { games, getGame } from "@/games";
 import { localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -21,7 +21,7 @@ export default async function ArchivePage({ params }: PageProps<"/[lang]/[game]/
   const locale = (await lang()) as Locale; // validé par le layout
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 pb-8 pt-6">
-      <Suspense fallback={<div aria-hidden className="h-40 rounded-3xl border border-line bg-surface" />}>
+      <Suspense fallback={<div aria-hidden className="h-40 bg-surface" />}>
         <ArchiveContent params={params} locale={locale} />
       </Suspense>
     </main>
@@ -37,18 +37,9 @@ async function ArchiveContent({ params, locale }: { params: PageProps<"/[lang]/[
 
   return (
     <div style={{ "--accent": game.accent } as React.CSSProperties} className="flex flex-col gap-6">
-      <Link
-        href={`/${locale}/${game.slug}`}
-        className="flex min-h-11 w-fit items-center rounded-full text-sm text-muted transition hover:-translate-x-0.5 hover:text-text"
-      >
-        ← {game.title}
-      </Link>
-      <header className="flex flex-col gap-2">
-        <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{game.title}</span>
-        <h1 className="font-display text-4xl font-bold tracking-tight">{t.archive}</h1>
-        <p className="text-muted">{t.archiveText}</p>
-      </header>
-      <Archive slug={game.slug} start={game.schedule.start} people={people} lang={locale} />
+      <BackLink href={`/${locale}/${game.slug}`}>{game.title}</BackLink>
+      <PageHeader eyebrow={game.title} title={t.archive} text={t.archiveText} bar />
+      <Archive slug={game.slug} start={game.start} people={people} lang={locale} />
     </div>
   );
 }

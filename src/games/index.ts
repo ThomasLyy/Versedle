@@ -5,14 +5,12 @@ import azurlane from "./azurlane/characters.json";
 import azurlaneSchedule from "./azurlane/schedule.json";
 import bleach from "./bleach/characters.json";
 import bleachSchedule from "./bleach/schedule.json";
-import dokkan from "./dokkan/characters.json";
-import dokkanSchedule from "./dokkan/schedule.json";
+import dc from "./dc/characters.json";
+import dcSchedule from "./dc/schedule.json";
 import dragonBall from "./dragon-ball/characters.json";
 import dragonBallSchedule from "./dragon-ball/schedule.json";
 import fairyTail from "./fairy-tail/characters.json";
 import fairyTailSchedule from "./fairy-tail/schedule.json";
-import ffbe from "./ffbe/characters.json";
-import ffbeSchedule from "./ffbe/schedule.json";
 import fgo from "./fgo/characters.json";
 import fgoSchedule from "./fgo/schedule.json";
 import genshin from "./genshin/characters.json";
@@ -25,6 +23,10 @@ import hsr from "./hsr/characters.json";
 import hsrSchedule from "./hsr/schedule.json";
 import jojo from "./jojo/characters.json";
 import jojoSchedule from "./jojo/schedule.json";
+import lol from "./lol/characters.json";
+import lolSchedule from "./lol/schedule.json";
+import marvel from "./marvel/characters.json";
+import marvelSchedule from "./marvel/schedule.json";
 import mha from "./my-hero-academia/characters.json";
 import mhaSchedule from "./my-hero-academia/schedule.json";
 import naruto from "./naruto/characters.json";
@@ -33,18 +35,24 @@ import nikke from "./nikke/characters.json";
 import nikkeSchedule from "./nikke/schedule.json";
 import onePiece from "./one-piece/characters.json";
 import onePieceSchedule from "./one-piece/schedule.json";
+import overwatch from "./overwatch/characters.json";
+import overwatchSchedule from "./overwatch/schedule.json";
 import pgr from "./pgr/characters.json";
 import pgrSchedule from "./pgr/schedule.json";
 import pokemon from "./pokemon/characters.json";
 import pokemonSchedule from "./pokemon/schedule.json";
-import raid from "./raid/characters.json";
-import raidSchedule from "./raid/schedule.json";
+import starWars from "./star-wars/characters.json";
+import starWarsSchedule from "./star-wars/schedule.json";
 import summonerswar from "./summonerswar/characters.json";
 import summonerswarSchedule from "./summonerswar/schedule.json";
 import umamusume from "./umamusume/characters.json";
 import umamusumeSchedule from "./umamusume/schedule.json";
+import valorant from "./valorant/characters.json";
+import valorantSchedule from "./valorant/schedule.json";
 import wuwa from "./wuwa/characters.json";
 import wuwaSchedule from "./wuwa/schedule.json";
+import xmen from "./x-men/characters.json";
+import xmenSchedule from "./x-men/schedule.json";
 import zzz from "./zzz/characters.json";
 import zzzSchedule from "./zzz/schedule.json";
 
@@ -59,16 +67,15 @@ const FACTION = { key: "faction", label: { fr: "Faction", en: "Faction" }, kind:
 const PATCH = { key: "patch", label: { fr: "Patch", en: "Patch" }, kind: "ordered" } as const;
 const PLAYABLE = { fr: "Trouve le personnage jouable du jour.", en: "Find today's playable character." };
 const CLASS = { key: "class", label: { fr: "Classe", en: "Class" }, kind: "exact" } as const;
-const ROLE = { key: "role", label: { fr: "Rôle", en: "Role" }, kind: "exact" } as const;
 const TYPE = { key: "type", label: { fr: "Type", en: "Type" }, kind: "exact" } as const;
 const RANK = { key: "rank", label: { fr: "Rang", en: "Rank" }, kind: "exact" } as const;
 const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "ordered", unit: "cm" } as const;
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Jeux prêts mais retirés du site : trop de portraits manquants (Dokkan, Nikke, FFBE, Raid) ou à remplacer (Bleach).
+// Univers prêts mais retirés du site : trop de portraits manquants (Nikke) ou à remplacer (Bleach).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["dokkan", "bleach", "nikke", "ffbe", "raid"]);
+const HIDDEN = new Set(["bleach", "nikke"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
@@ -162,7 +169,7 @@ const all: GameDef[] = [
       { key: "stage", label: { fr: "Stade de transformation", en: "Transformation stage" }, kind: "ordered" },
       { key: "arc", label: { fr: "1re apparition", en: "Debut" }, kind: "ordered" },
     ],
-    characters: dragonBall as GameDef["characters"], // Kami, Shu et Super C-17 sans portrait, cf. dokkan
+    characters: dragonBall as GameDef["characters"], // Kami, Shu et Super C-17 sans portrait : TypeScript déduit `image?: undefined`
     schedule: dragonBallSchedule,
   },
   {
@@ -249,28 +256,6 @@ const all: GameDef[] = [
     ],
     characters: bleach,
     schedule: bleachSchedule,
-  },
-  {
-    slug: "dokkan",
-    categories: ["video-game", "gacha"],
-    accent: "#ffa94d",
-    featured: ["Goku", "Vegeta", "Frieza", "Cell", "Broly"],
-    title: "Dragon Ball (Dokkan Battle)",
-    description: {
-      fr: "Trouve le personnage Dragon Ball du jour d'après ses cartes Dokkan Battle : séries, types, rareté.",
-      en: "Find today's Dragon Ball character from their Dokkan Battle cards: series, types, rarity.",
-    },
-    attributes: [
-      exact("series", "Séries", "Series"),
-      exact("types", "Types", "Types"),
-      exact("classes", "Classes", "Classes"),
-      exact("maxRarity", "Rareté max", "Max rarity"),
-      { key: "cards", label: { fr: "Nombre de cartes", en: "Cards" }, kind: "ordered" },
-      exact("fest", "Dokkan Fest", "Dokkan Fest"),
-    ],
-    // Persos sans portrait : TypeScript déduit `image?: undefined`, alors que la clé est juste absente du JSON.
-    characters: dokkan as GameDef["characters"],
-    schedule: dokkanSchedule,
   },
   {
     slug: "genshin",
@@ -504,40 +489,141 @@ const all: GameDef[] = [
     schedule: hi3Schedule,
   },
   {
-    slug: "ffbe",
-    categories: ["video-game", "gacha"],
-    accent: "#7aa7ff",
-    featured: ["Rain", "Lasswell", "Fina", "Cloud", "Noctis"],
-    title: "Final Fantasy Brave Exvius",
-    description: find("l'unité", "unit"),
-    attributes: [
-      exact("origin", "Jeu d'origine", "Origin"),
-      GENDER,
-      exact("race", "Race", "Race"),
-      exact("baseRarity", "Rareté de base", "Base rarity"),
-      exact("maxRarity", "Rareté max", "Max rarity"),
-      ROLE,
-      exact("availability", "Disponibilité", "Availability"),
-    ],
-    characters: ffbe as GameDef["characters"], // portraits partiels, cf. pgr
-    schedule: ffbeSchedule,
-  },
-  {
-    slug: "raid",
-    categories: ["video-game", "gacha"],
-    accent: "#ff9a6b",
-    featured: ["Arbiter", "Kael", "Siphi the Lost Bride", "Duchess Lilitu", "Lord Shazar"],
-    title: "Raid: Shadow Legends",
+    slug: "lol",
+    categories: ["video-game"],
+    accent: "#c8aa6e",
+    featured: ["Ahri", "Jinx", "Yasuo", "Lee Sin", "Lux"],
+    title: "League of Legends",
     description: find("le champion", "champion"),
     attributes: [
-      FACTION,
-      exact("alliance", "Alliance", "Alliance"),
-      exact("affinity", "Affinité", "Affinity"),
-      ROLE,
-      exact("rarity", "Rareté", "Rarity"),
+      GENDER,
+      exact("positions", "Postes", "Positions"),
+      exact("species", "Espèce", "Species"),
+      exact("resource", "Ressource", "Resource"),
+      exact("range", "Portée", "Range"),
+      exact("region", "Régions", "Regions"),
+      RELEASE,
     ],
-    characters: raid as GameDef["characters"], // portraits partiels, cf. pgr
-    schedule: raidSchedule,
+    characters: lol,
+    schedule: lolSchedule,
+  },
+  {
+    slug: "valorant",
+    categories: ["video-game"],
+    accent: "#ff4655",
+    featured: ["Jett", "Sage", "Reyna", "Phoenix", "Omen"],
+    title: "Valorant",
+    description: find("l'agent", "agent"),
+    attributes: [
+      GENDER,
+      exact("role", "Rôle", "Role"),
+      exact("country", "Pays", "Country"),
+      exact("continent", "Continent", "Continent"),
+      RELEASE,
+    ],
+    characters: valorant,
+    schedule: valorantSchedule,
+  },
+  {
+    slug: "overwatch",
+    categories: ["video-game"],
+    accent: "#f99e1a",
+    featured: ["Tracer", "Mercy", "Reinhardt", "D.Va", "Genji"],
+    title: "Overwatch",
+    description: find("le héros", "hero"),
+    attributes: [
+      GENDER,
+      exact("role", "Rôle", "Role"),
+      exact("subrole", "Sous-rôle", "Sub-role"),
+      exact("species", "Espèce", "Species"),
+      exact("origin", "Origine", "Origin"),
+      { key: "age", label: { fr: "Âge", en: "Age" }, kind: "ordered" },
+      { key: "health", label: { fr: "Points de vie", en: "Health" }, kind: "ordered" },
+    ],
+    characters: overwatch,
+    schedule: overwatchSchedule,
+  },
+  // Marvel, X-Men et DC : même source (superhero-api), pouvoirs écrits à la main (scripts/data/comics-powers.mjs).
+  {
+    slug: "marvel",
+    categories: ["comics"],
+    accent: "#ff5f5f",
+    featured: ["Spider-Man", "Iron Man", "Captain America", "Thor", "Hulk"],
+    title: "Marvel",
+    description: {
+      fr: "Trouve le héros (ou le vilain) Marvel du jour parmi plus de 250 personnages des comics.",
+      en: "Find today's Marvel hero (or villain) among more than 250 comic book characters.",
+    },
+    attributes: [
+      GENDER,
+      exact("side", "Camp", "Side"),
+      exact("species", "Espèce", "Species"),
+      exact("powers", "Pouvoirs", "Powers"),
+      exact("teams", "Équipes", "Teams"),
+    ],
+    characters: marvel,
+    schedule: marvelSchedule,
+  },
+  {
+    slug: "x-men",
+    categories: ["comics"],
+    accent: "#ffd23f",
+    featured: ["Wolverine", "Storm", "Cyclops", "Magneto", "Professor X"],
+    title: "X-Men",
+    description: {
+      fr: "Trouve le mutant du jour : X-Men, Confrérie, Club des Damnés et compagnie.",
+      en: "Find today's mutant: X-Men, Brotherhood, Hellfire Club and more.",
+    },
+    attributes: [
+      GENDER,
+      exact("side", "Camp", "Side"),
+      exact("powers", "Pouvoirs", "Powers"),
+      exact("teams", "Équipes mutantes", "Mutant teams"),
+    ],
+    characters: xmen,
+    schedule: xmenSchedule,
+  },
+  {
+    slug: "dc",
+    categories: ["comics"],
+    accent: "#0476f2",
+    featured: ["Superman", "Wonder Woman", "Joker", "Harley Quinn", "Flash"],
+    title: "DC Comics",
+    description: {
+      fr: "Trouve le héros (ou le vilain) DC du jour : Ligue de justice, Teen Titans, ennemis de Batman…",
+      en: "Find today's DC hero (or villain): Justice League, Teen Titans, Batman's rogues…",
+    },
+    attributes: [
+      GENDER,
+      exact("side", "Camp", "Side"),
+      exact("species", "Espèce", "Species"),
+      exact("powers", "Pouvoirs", "Powers"),
+      exact("teams", "Équipes", "Teams"),
+    ],
+    characters: dc,
+    schedule: dcSchedule,
+  },
+  // Star Wars : ~100 persos des films et séries écrits à la main (scripts/data/star-wars.mjs), portraits du Databank officiel.
+  {
+    slug: "star-wars",
+    categories: ["film-series"],
+    accent: "#ffe81f",
+    featured: ["Darth Vader", "Luke Skywalker", "Yoda", "Leia Organa", "Grogu"],
+    title: "Star Wars",
+    description: {
+      fr: "Trouve le personnage Star Wars du jour : les 9 films, Rogue One, Solo et les séries.",
+      en: "Find today's Star Wars character: the 9 films, Rogue One, Solo and the series.",
+    },
+    attributes: [
+      GENDER,
+      exact("species", "Espèce", "Species"),
+      exact("affiliations", "Affiliations", "Affiliations"),
+      exact("homeworld", "Planète natale", "Homeworld"),
+      exact("force", "Force", "Force"),
+      { key: "debut", label: { fr: "1re apparition", en: "First appearance" }, kind: "ordered" },
+    ],
+    characters: starWars,
+    schedule: starWarsSchedule,
   },
 ];
 

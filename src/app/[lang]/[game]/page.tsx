@@ -3,11 +3,11 @@ import Link from "next/link";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CharacterGame } from "@/components/character-game";
+import { BackLink } from "@/components/ui";
 import { Countdown } from "@/components/daily";
 import { games, getGame } from "@/games";
-import { featuredCharacters, localizeGame } from "@/lib/game";
+import { featuredCharacters, localize, localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
-import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
   return games.map((g) => ({ game: g.slug }));
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]">) {
   const game = getGame((await params).game);
-  return { title: game?.title };
+  return { title: game?.title, description: game && localize(game.description, (await lang()) as Locale) };
 }
 
 // params est lu dans GameContent, sous Suspense : le reste de la page est partagé entre jeux (navigation instantanée).
@@ -24,17 +24,8 @@ export default async function GamePage({ params }: PageProps<"/[lang]/[game]">) 
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-8 pt-6">
-      <Link
-        href={`/${locale}/games`}
-        className="flex min-h-11 w-fit items-center rounded-full text-sm text-muted transition hover:-translate-x-0.5 hover:text-text"
-      >
-        {dictionaries[locale].allGames}
-      </Link>
-      <Suspense
-        fallback={
-          <div aria-hidden className="h-40 rounded-3xl border border-line bg-surface" />
-        }
-      >
+      <BackLink href={`/${locale}/games`}>{dictionaries[locale].allGames}</BackLink>
+      <Suspense fallback={<div aria-hidden className="h-52 bg-surface" />}>
         <GameContent params={params} locale={locale} />
       </Suspense>
     </main>
@@ -46,12 +37,14 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
   if (!def) notFound();
   const game = localizeGame(def, locale);
   const featured = featuredCharacters(def, locale);
+  const t = dictionaries[locale];
+  const link = "label flex min-h-11 items-center text-accent hover:text-text";
 
   return (
     <div style={{ "--accent": game.accent } as React.CSSProperties} className="flex flex-col gap-8">
-      <header className="enter relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-8 sm:px-10">
-        <div aria-hidden className="glow pointer-events-none absolute inset-0" />
-        <div aria-hidden className="pointer-events-none absolute -right-6 bottom-0 hidden gap-1 lg:flex">
+      <header className="relative overflow-hidden bg-surface py-7 pl-8 pr-6 shadow-[inset_0.9rem_0_0_var(--accent)] sm:pl-12">
+        {/* Les persos phares en file, comme les adversaires d'un mode arcade. */}
+        <div aria-hidden className="pointer-events-none absolute bottom-0 right-0 hidden h-full lg:flex">
           {featured.slice(0, 3).map((c, i) => (
             // eslint-disable-next-line @next/next/no-img-element -- portraits locaux de 160 px
             <img
@@ -60,28 +53,27 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
               alt=""
               width={160}
               height={160}
-              className="size-32 [mask-image:linear-gradient(to_top,transparent,black_35%)]"
-              style={{ opacity: 1 - i * 0.25 }}
+              className="h-full w-auto object-cover [mask-image:linear-gradient(to_left,black_60%,transparent)]"
+              style={{ opacity: 0.4 + i * 0.25 }}
             />
           ))}
         </div>
-        <div className="relative flex flex-col gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">{SITE.name}</span>
-          <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{game.title}</h1>
-          <p className="max-w-md text-muted">{game.description}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div className="relative flex flex-col gap-3 [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]">
+          <span className="label text-accent">{t.characters(def.characters.length)}</span>
+          <h1 className="headline text-6xl sm:text-7xl">{game.title}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-x-8 gap-y-1">
             <Countdown lang={locale} />
-            <Link
-              href={`/${locale}/${game.slug}/archive`}
-              className="flex min-h-11 items-center text-sm font-semibold text-accent hover:underline"
-            >
-              {dictionaries[locale].archive} →
+            <Link href={`/${locale}/${game.slug}/archive`} className={link}>
+              {t.archive} ▶
+            </Link>
+            <Link href={`/${locale}/${game.slug}/collection`} className={link}>
+              {t.collectionTitle} ▶
             </Link>
           </div>
         </div>
       </header>
       {/* ?day= n'est lu que dans le navigateur : seul le plateau attend, l'en-tête reste prérendu. */}
-      <Suspense fallback={<div aria-hidden className="h-16 rounded-2xl border border-line bg-surface" />}>
+      <Suspense fallback={<div aria-hidden className="h-16 bg-surface" />}>
         <CharacterGame game={game} lang={locale} />
       </Suspense>
     </div>
