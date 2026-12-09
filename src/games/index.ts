@@ -490,9 +490,9 @@ const all: GameDef[] = [
     attributes: [
       GENDER,
       exact("positions", "Postes", "Positions"),
-      CLASS,
-      exact("range", "Portée", "Range"),
+      exact("species", "Espèce", "Species"),
       exact("resource", "Ressource", "Resource"),
+      exact("range", "Portée", "Range"),
       exact("region", "Région", "Region"),
       { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" },
     ],

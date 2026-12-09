@@ -1,5 +1,6 @@
-// League of Legends : liste, noms FR/EN, classes, ressource et icônes depuis Data Dragon (Riot) ;
-// région, postes, portée et date de sortie depuis Meraki Analytics ; genre déduit des pronoms du lore.
+// League of Legends : liste, noms FR/EN et icônes depuis Data Dragon (Riot) ;
+// région, postes, portée et date de sortie depuis Meraki Analytics ; genre déduit des pronoms du lore ; espèce à la main.
+// Mêmes indices que loldle : genre, postes, espèce, ressource, portée, région, année de sortie.
 import { get, l, save } from "./lib.mjs";
 
 const version = (await get("https://ddragon.leagueoflegends.com/api/versions.json"))[0];
@@ -34,13 +35,55 @@ const REGION = {
   "mount-targon": l("Mont Targon", "Mount Targon"), "bandle-city": l("Bandle", "Bandle City"), unaffiliated: l("Runeterra", "Runeterra"),
 };
 const POSITION = { TOP: "Top", JUNGLE: "Jungle", MIDDLE: "Mid", BOTTOM: "Bot", SUPPORT: "Support" };
-const CLASS = { Fighter: "Combattant", Mage: "Mage", Assassin: "Assassin", Marksman: "Tireur", Tank: "Tank", Support: "Support" };
 const RESOURCE = {
   MANA: "Mana", ENERGY: ["Énergie", "Energy"], NONE: ["Aucune", "None"], FURY: ["Fureur", "Fury"], HEALTH: ["PV", "Health"],
   RAGE: "Rage", FLOW: ["Flux", "Flow"], BLOOD_WELL: ["Puits de sang", "Blood Well"], FRENZY: ["Frénésie", "Frenzy"],
   COURAGE: "Courage", SHIELD: ["Bouclier", "Shield"], FEROCITY: ["Férocité", "Ferocity"], HEAT: ["Chaleur", "Heat"],
   GRIT: ["Cran", "Grit"], CRIMSON_RUSH: ["Ruée écarlate", "Crimson Rush"],
 };
+
+// Espèce, comme loldle (données écrites à la main : Riot ne la publie pas). Plusieurs valeurs = indice partiel possible.
+const S = {
+  human: ["Humain", "Human"], yordle: ["Yordle", "Yordle"], vastaya: ["Vastaya", "Vastaya"], darkin: ["Darkin", "Darkin"],
+  void: ["Créature du Néant", "Void-Being"], spirit: ["Esprit", "Spirit"], undead: ["Mort-vivant", "Undead"], golem: ["Golem", "Golem"],
+  minotaur: ["Minotaure", "Minotaur"], celestial: ["Céleste", "Celestial"], god: ["Dieu", "God"], demon: ["Démon", "Demon"],
+  dragon: ["Dragon", "Dragon"], troll: ["Troll", "Troll"], cyborg: ["Cyborg", "Cyborg"], ascended: ["Transfiguré", "Ascended"],
+  chem: ["Altéré chimiquement", "Chemically altered"], magic: ["Altéré par la magie", "Magically altered"],
+  brackern: ["Brackern", "Brackern"], creature: ["Créature", "Creature"],
+};
+const SPECIES = {
+  Aatrox: "darkin", Ahri: "vastaya", Akali: "human", Akshan: "human", Alistar: "minotaur", Ambessa: "human", Amumu: "undead",
+  Anivia: "spirit", Annie: "human", Aphelios: "human", Ashe: "human", "Aurelion Sol": "celestial", Aurora: "vastaya", Azir: "ascended",
+  Bard: "celestial", "Bel'Veth": "void", Blitzcrank: "golem", Brand: "human", Braum: "human", Briar: "magic", Caitlyn: "human",
+  Camille: "cyborg", Cassiopeia: "magic", "Cho'Gath": "void", Corki: "yordle", Darius: "human", Diana: "human", "Dr. Mundo": "chem",
+  Draven: "human", Ekko: "human", Elise: "human", Evelynn: "demon", Ezreal: "human", Fiddlesticks: "demon", Fiora: "human", Fizz: "yordle",
+  Galio: "golem", Gangplank: "human", Garen: "human", Gnar: "yordle", Gragas: "human", Graves: "human", Gwen: "magic", Hecarim: "undead",
+  Heimerdinger: "yordle", Hwei: "human", Illaoi: "human", Irelia: "human", Ivern: "magic", Janna: "spirit", "Jarvan IV": "human",
+  Jax: "human", Jayce: "human", Jhin: "human", Jinx: "human", "Kai'Sa": "human", Kalista: "undead", Karma: "human", Karthus: "undead",
+  Kassadin: "human", Katarina: "human", Kayle: "celestial", Kayn: ["human", "darkin"], Kennen: "yordle", "Kha'Zix": "void",
+  Kindred: "god", Kled: "yordle", "Kog'Maw": "void", "K'Sante": "human", LeBlanc: "human", "Lee Sin": "human", Leona: "human",
+  Lillia: "spirit", Lissandra: "human", Lucian: "human", Lulu: "yordle", Lux: "human", Malphite: "golem", Malzahar: "human",
+  Maokai: "spirit", "Master Yi": "human", Mel: "human", Milio: "human", "Miss Fortune": "human", Mordekaiser: "undead",
+  Morgana: "celestial", Naafiri: "darkin", Nami: "vastaya", Nasus: "ascended", Nautilus: "magic", Neeko: "vastaya", Nidalee: "human",
+  Nilah: "human", Nocturne: "demon", "Nunu & Willump": ["human", "creature"], Olaf: "human", Orianna: "golem", Ornn: "god",
+  Pantheon: "human", Poppy: "yordle", Pyke: "undead", Qiyana: "human", Quinn: "human", Rakan: "vastaya", Rammus: "creature",
+  "Rek'Sai": "void", Rell: "magic", "Renata Glasc": "human", Renekton: "ascended", Rengar: "vastaya", Riven: "human", Rumble: "yordle",
+  Ryze: "human", Samira: "human", Sejuani: "human", Senna: "human", Seraphine: "human", Sett: ["human", "vastaya"], Shaco: "magic",
+  Shen: "human", Shyvana: ["human", "dragon"], Singed: "human", Sion: "undead", Sivir: "human", Skarner: "brackern", Smolder: "dragon",
+  Sona: "human", Soraka: "celestial", Swain: "human", Sylas: "human", Syndra: "human", "Tahm Kench": "demon", Taliyah: "human",
+  Talon: "human", Taric: "human", Teemo: "yordle", Thresh: "undead", Tristana: "yordle", Trundle: "troll", Tryndamere: "human",
+  "Twisted Fate": "human", Twitch: "creature", Udyr: "human", Urgot: "cyborg", Varus: "darkin", Vayne: "human", Veigar: "yordle",
+  "Vel'Koz": "void", Vex: "yordle", Vi: "human", Viego: "undead", Viktor: "cyborg", Vladimir: "human", Volibear: "god", Warwick: "chem",
+  Wukong: "vastaya", Xayah: "vastaya", Xerath: "ascended", "Xin Zhao": "human", Yasuo: "human", Yone: "human", Yorick: "human",
+  Yunara: "human", Yuumi: "creature", Zac: "chem", Zed: "human", Zeri: "human", Ziggs: "yordle", Zilean: "human", Zoe: "celestial",
+  Zyra: "spirit",
+};
+function species(name) {
+  const keys = [SPECIES[name]].flat();
+  if (!SPECIES[name]) throw new Error(`Espèce manquante pour ${name} : l'ajouter à SPECIES`);
+  return l(keys.map((k) => S[k][0]), keys.map((k) => S[k][1]));
+}
+
 const both = (v) => (Array.isArray(v) ? l(v[0], v[1]) : v);
 
 const skipped = [];
@@ -53,7 +96,7 @@ const characters = Object.entries(en).flatMap(([id, e]) => {
     name: l(fr[id].name, e.name),
     gender: gender(e.name, m.lore),
     positions: m.positions.map((p) => POSITION[p]),
-    class: l(e.tags.map((t) => CLASS[t]), e.tags),
+    species: species(e.name),
     range: m.attackType === "MELEE" ? l("Mêlée", "Melee") : l("Distance", "Ranged"),
     resource: both(RESOURCE[m.resource]),
     region: REGION[m.faction],
