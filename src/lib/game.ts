@@ -69,7 +69,7 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
   };
 }
 
-// partial : listes qui se recoupent sans être identiques (ex. genre « Femme / Homme » contre « Femme »).
+// partial : listes qui se recoupent sans être identiques (ex. genre « Féminin / Masculin » contre « Féminin »).
 // higher : la réponse a une valeur plus grande que l'essai.
 // unknown : l'un des deux persos a une valeur inconnue, la case n'apprend rien.
 export type Verdict = "correct" | "partial" | "wrong" | "higher" | "lower" | "unknown";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { field, infobox, isoDate, plain } from "./lib.mjs";
+import { field, infobox, isoDate, plain, withGender } from "./lib.mjs";
 
 test("infobox : modèles et liens imbriqués, champs sur une ou plusieurs lignes", () => {
   const text = "intro {{Other|x=1}}\n{{Raid_SL_3|title1 = {{PAGENAME}}|faction ={{Iconlink|Dark Elves}} |rarity={{Iconlink|Rare}}\n| squad = [[Counters|Counter squad]]\n| empty =\n}} suite {{Raid_SL_3|rarity=Epic}}";
@@ -30,4 +30,11 @@ test("isoDate : ISO ou date anglaise en toutes lettres", () => {
   assert.equal(isoDate("April 23, 2025"), "2025-04-23");
   assert.equal(isoDate("bientôt"), undefined);
   assert.equal(isoDate(undefined), undefined);
+});
+
+test("withGender : Masculin / Féminin / Autre, le reste intact", () => {
+  assert.deepEqual(withGender({ name: "A", gender: { fr: ["Femme", "Homme"], en: ["Female", "Male"] } }).gender, { fr: ["Féminin", "Masculin"], en: ["Female", "Male"] });
+  assert.deepEqual(withGender({ name: "B", gender: { fr: "Non-binaire", en: "Non-binary" } }).gender, { fr: "Autre", en: "Other" });
+  assert.deepEqual(withGender({ name: "C", gender: { fr: "Inconnu", en: "Unknown" } }).gender, { fr: "Inconnu", en: "Unknown" });
+  assert.deepEqual(withGender({ name: "D", type: "Feu" }), { name: "D", type: "Feu" });
 });

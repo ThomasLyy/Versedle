@@ -229,12 +229,24 @@ export function fandom(wiki) {
 /** Valeur traduite { fr, en }, réduite à une seule valeur quand les deux langues sont identiques. */
 export const l = (fr, en) => (JSON.stringify(fr) === JSON.stringify(en) ? fr : { fr, en });
 
+// Genre : « Masculin / Féminin / Autre » plutôt que « Homme / Femme » ; « Inconnu » et « Aucun » restent.
+const GENDER = { Homme: "Masculin", Femme: "Féminin", "Non-binaire": "Autre", "Non-binary": "Other" };
+const renameGender = (v) => (Array.isArray(v) ? v.map(renameGender) : (GENDER[v] ?? v));
+
+/** Perso avec ses libellés de genre à jour (appliqué par save, quel que soit le script qui a écrit le genre). */
+export function withGender(c) {
+  if (!c.gender) return c;
+  const g = c.gender;
+  return { ...c, gender: typeof g === "object" && !Array.isArray(g) ? { fr: renameGender(g.fr), en: renameGender(g.en) } : renameGender(g) };
+}
+
 /** Écrit src/games/<slug>/characters.json après avoir vérifié qu'aucun champ n'est vide. */
 /**
  * `parallel` : téléchargements de portraits simultanés ; le baisser pour les wikis qui bloquent les rafales.
  * `resize` : options sharp en plus, ex. { kernel: "nearest" } pour du pixel art, { fit: "cover", position: "attention" } pour recadrer une bannière.
  */
-export async function save(slug, characters, { parallel = 8, resize } = {}) {
+export async function save(slug, list, { parallel = 8, resize } = {}) {
+  const characters = list.map(withGender);
   const bad = characters.filter((c) =>
     Object.entries(c).some(([k, v]) => k !== "image" && (v === undefined || v === null || v === "")),
   );
