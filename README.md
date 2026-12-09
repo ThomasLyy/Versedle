@@ -72,7 +72,7 @@ npm run build    # vérifie aussi les calendriers
 
 ## Contribuer
 
-Le flux de travail : branches `feat/`, `fix/`… → PR vers `dev` → PR vers `main`. Un merge sur `main` déploie la production sur Vercel après la CI. Pour ajouter un univers, corriger une fiche ou proposer une idée, voir [CONTRIBUTING.md](CONTRIBUTING.md). La suite est décrite dans [ROADMAP.md](ROADMAP.md), le travail en cours dans [TODO.md](TODO.md).
+Le flux de travail : branches `feat/`, `fix/`… → PR vers `dev` → PR vers `main`. Un merge sur `main` déploie la production sur Scaleway (Paris) après la CI. Pour ajouter un univers, corriger une fiche ou proposer une idée, voir [CONTRIBUTING.md](CONTRIBUTING.md). La suite est décrite dans [ROADMAP.md](ROADMAP.md), le travail en cours dans [TODO.md](TODO.md).
 
 ## Mentions
 
