@@ -15,6 +15,7 @@ import {
   secondsUntilNextPuzzle,
   suggest,
   todayKey,
+  twinIds,
   type Attribute,
   type Play,
 } from "./game.ts";
@@ -169,4 +170,11 @@ test("suggest : préfixe d'abord, puis contenu, limité", () => {
 test("normalize", () => {
   assert.equal(normalize(" Pêchaminus "), "pechaminus");
   assert.equal(normalize("ÉLECTRIK"), "electrik");
+});
+
+test("twinIds : persos aux indices tous identiques", () => {
+  const attrs: Attribute[] = [exact, num];
+  const cs = [{ name: "A", t: "Feu", h: 2 }, { name: { fr: "Bé", en: "B" }, t: "Feu", h: 2 }, { name: "C", t: "Feu", h: 3 }];
+  assert.deepEqual([...twinIds(attrs, cs)], ["A", "B"]);
+  assert.equal(twinIds([exact, num], [cs[0], cs[2]]).size, 0);
 });

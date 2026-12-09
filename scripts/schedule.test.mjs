@@ -25,3 +25,10 @@ test("duplicateNames : même nom sans accents ni casse, dans l'une ou l'autre la
   assert.deepEqual(duplicateNames([{ name: { fr: "Pikachu", en: "Pikachu" } }, { name: { fr: "pikachu", en: "Pikachu Libre" } }]), ["pikachu"]);
   assert.deepEqual(duplicateNames([{ name: "Élise" }, { name: "Elise" }]), ["Elise", "Elise"]);
 });
+
+test("extend : les jumeaux ne sont plus tirés, les jours figés gardent leur réponse", () => {
+  const s = { start: "2026-12-01", days: ["A", "B", "C"] };
+  const { days } = extend(s, ids, "2026-12-01", ["C", "D", "E"]);
+  assert.deepEqual(days.slice(0, 3), ["A", "B", "C"]);
+  assert.ok(days.slice(4).every((id) => ["C", "D", "E"].includes(id)));
+});
