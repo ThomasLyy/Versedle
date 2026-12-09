@@ -71,6 +71,7 @@ docs/xxx ─┘
    - Container Registry : créer un namespace **public** (gratuit jusqu'à 75 Go ; l'image ne contient aucun secret).
    - Serverless Containers : rien à faire. Le premier déploiement crée le namespace et le conteneur `versedle`.
    - IAM : créer une clé d'API pour le projet, et noter l'ID du projet et celui de l'organisation.
+   - Domaine `versedle.net` (Domains and DNS) : un `ALIAS` sur la racine et un `CNAME` sur `www`, tous deux vers l'endpoint du conteneur (affiché dans la console après le 1er déploiement). Le déploiement suivant rattache les deux domaines au conteneur ; `www` redirige vers la racine (`next.config.ts`).
 2. **GitHub, environnement `production`** (Settings → Environments → production) :
    - « Deployment branches » : `main` seulement ;
    - secrets d'environnement : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre). Seul le déploiement depuis `main` peut les lire, pas la CI des autres branches.

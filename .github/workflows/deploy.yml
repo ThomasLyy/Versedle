@@ -17,6 +17,7 @@ concurrency:
 env:
   REGION: fr-par
   CONTAINER: versedle
+  DOMAINS: versedle.net www.versedle.net
 
 jobs:
   ci:
@@ -27,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ steps.deploy.outputs.url }}
+      url: https://versedle.net
     steps:
       - uses: actions/checkout@v7
 
@@ -40,7 +41,7 @@ jobs:
           default-project-id: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
           default-organization-id: ${{ secrets.SCW_DEFAULT_ORGANIZATION_ID }}
 
-      # Une image par commit, dans le registre privé Scaleway.
+      # Une image par commit, dans le registre Scaleway (public : l'image ne contient aucun secret).
       - name: Image Docker
         run: |
           image="rg.$REGION.scw.cloud/${{ secrets.SCW_REGISTRY_NAMESPACE }}/versedle:${{ github.sha }}"
@@ -51,8 +52,7 @@ jobs:
 
       # Crée le conteneur au premier déploiement, sinon lui donne la nouvelle image, puis attend qu'il réponde.
       # 0 instance sans visite (rien n'est facturé), 2 au plus pour plafonner la facture.
-      - id: deploy
-        name: Mise en production
+      - name: Mise en production
         run: |
           set -o pipefail
           # La console ne crée plus de namespace seul : on le crée au premier déploiement.
@@ -78,5 +78,8 @@ jobs:
             sleep 5
           done
           [ "$status" = ready ] || { echo "Conteneur pas prêt après 5 min (statut : $status)"; exit 1; }
-          domain=$(scw container container get "$id" region="$REGION" -o json | jq -r '.domain_name')
-          echo "url=https://$domain" >> "$GITHUB_OUTPUT"
+          # Domaines rattachés au conteneur s'ils ne le sont pas encore (leur DNS doit déjà pointer sur l'endpoint).
+          attached=$(scw container domain list container-id="$id" region="$REGION" -o json | jq -r '.[].hostname')
+          for host in $DOMAINS; do
+            grep -qx "$host" <<< "$attached" || scw container domain create container-id="$id" hostname="$host" region="$REGION" -o json > /dev/null
+          done
