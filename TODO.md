@@ -117,6 +117,10 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Familles de magie regroupées à la main.
   - Arcs de 1re apparition donnés de mémoire.
 
+### Collabs (`scripts/data/collabs.mjs`, `fetch-summonerswar.mjs`)
+- [ ] Listes écrites de mémoire : à faire relire. Arknights (Rainbow Six, Dungeon Meshi, Monster Hunter), Genshin (Aloy), HSR (Fate), HI3 (Evangelion, Genshin, Star Rail), WuWa (Cyberpunk: Edgerunners).
+- [ ] Summoners War : Ken (Street Fighter) et Altaïr (Assassin's Creed) absents de SWARFARM ? Une nouvelle collab = l'ajouter à `COLLABS`.
+
 ## Portraits
 
 - [ ] **Dragon Ball, une image par forme :**
