@@ -3,9 +3,10 @@ import Link from "next/link";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CharacterGame } from "@/components/character-game";
+import { BackLink } from "@/components/ui";
 import { Countdown } from "@/components/daily";
 import { games, getGame } from "@/games";
-import { featuredCharacters, localizeGame } from "@/lib/game";
+import { featuredCharacters, localize, localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]">) {
   const game = getGame((await params).game);
-  return { title: game?.title };
+  return { title: game?.title, description: game && localize(game.description, (await lang()) as Locale) };
 }
 
 // params est lu dans GameContent, sous Suspense : le reste de la page est partagé entre jeux (navigation instantanée).
@@ -23,12 +24,7 @@ export default async function GamePage({ params }: PageProps<"/[lang]/[game]">) 
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-8 pt-6">
-      <Link
-        href={`/${locale}/games`}
-        className="flex min-h-11 w-fit items-center text-sm font-semibold uppercase tracking-wide text-muted transition hover:text-text"
-      >
-        {dictionaries[locale].allGames}
-      </Link>
+      <BackLink href={`/${locale}/games`}>{dictionaries[locale].allGames}</BackLink>
       <Suspense fallback={<div aria-hidden className="h-52 bg-surface" />}>
         <GameContent params={params} locale={locale} />
       </Suspense>
@@ -42,7 +38,7 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
   const game = localizeGame(def, locale);
   const featured = featuredCharacters(def, locale);
   const t = dictionaries[locale];
-  const link = "flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-accent hover:text-text";
+  const link = "label flex min-h-11 items-center text-accent hover:text-text";
 
   return (
     <div style={{ "--accent": game.accent } as React.CSSProperties} className="flex flex-col gap-8">
@@ -63,9 +59,8 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
           ))}
         </div>
         <div className="relative flex flex-col gap-3 [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]">
-          <span className="text-sm font-bold uppercase tracking-widest text-accent">{t.characters(def.characters.length)}</span>
+          <span className="label text-accent">{t.characters(def.characters.length)}</span>
           <h1 className="headline text-6xl sm:text-7xl">{game.title}</h1>
-          <p className="max-w-md text-muted">{game.description}</p>
           <div className="mt-1 flex flex-wrap items-center gap-x-8 gap-y-1">
             <Countdown lang={locale} />
             <Link href={`/${locale}/${game.slug}/archive`} className={link}>

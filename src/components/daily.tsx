@@ -44,7 +44,7 @@ export const loadCollection = (slug: string, start: string, today: string) => ne
 export function Countdown({ lang }: { lang: Locale }) {
   const left = useSyncExternalStore(everySecond, () => secondsUntilNextPuzzle(), () => null);
   return (
-    <p className="flex items-baseline gap-2 text-sm font-semibold uppercase tracking-wide text-muted">
+    <p className="label flex items-baseline gap-2 text-muted">
       {dictionaries[lang].nextIn}
       <time className="headline text-2xl text-text tabular-nums" suppressHydrationWarning>
         {left === null
@@ -60,8 +60,9 @@ export function TodayStatus({ slug, lang }: { slug: string; lang: Locale }) {
   const t = dictionaries[lang];
   const today = useToday();
   const { guesses, won } = today ? loadPlay(slug, today) : EMPTY;
-  const status = !guesses.length ? t.todo : won ? `✓ ${t.solved(guesses.length)}` : t.started(guesses.length);
-  return <span className="text-xs font-semibold uppercase tracking-wide text-muted">{status}</span>;
+  // Rien tant que la partie n'est pas commencée : « à jouer » sur chaque carte, c'est du bruit.
+  if (!guesses.length) return null;
+  return <span className="label text-xs text-text">{won ? `✓ ${t.solved(guesses.length)}` : t.started(guesses.length)}</span>;
 }
 
 /** Parties, victoires, série en cours, meilleure série, essais moyens. */

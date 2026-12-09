@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
 import {
-  answerId,
   compare,
+  isDay,
   normalize,
   suggest,
   type Game,
@@ -22,9 +22,33 @@ export function CharacterGame({ game, lang }: { game: Game; lang: Locale }) {
   const today = useToday();
   const asked = useSearchParams().get("day");
   if (!today) return <div aria-hidden className="h-16 bg-surface" />;
-  // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (pas de triche sur demain).
-  const day = asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked >= game.schedule.start && asked < today ? asked : today;
-  return <Board key={day} game={game} lang={lang} day={day} today={today} />;
+  // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (l'API refuse aussi demain).
+  const day = asked && isDay(asked) && asked >= game.start && asked < today ? asked : today;
+  return <AnswerLoader key={day} game={game} lang={lang} day={day} today={today} />;
+}
+
+/** Demande au serveur le perso à trouver ce jour-là : le calendrier n'est jamais envoyé au navigateur. */
+function AnswerLoader({ game, lang, day, today }: { game: Game; lang: Locale; day: string; today: string }) {
+  const [answer, setAnswer] = useState<string | null>(); // undefined : en cours, null : échec
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/answer?game=${encodeURIComponent(game.slug)}&day=${day}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((j: { id?: unknown }) => live && setAnswer(game.characters.some((c) => c.id === j.id) ? (j.id as string) : null))
+      .catch(() => live && setAnswer(null));
+    return () => {
+      live = false;
+    };
+  }, [game, day]);
+  if (answer === undefined) return <div aria-hidden className="h-16 bg-surface" />;
+  if (answer === null) {
+    return (
+      <p role="alert" className="border-l-4 border-wrong bg-surface px-5 py-3">
+        {dictionaries[lang].loadError}
+      </p>
+    );
+  }
+  return <Board game={game} lang={lang} day={day} today={today} answerId={answer} />;
 }
 
 const VERDICT_STYLE: Record<Verdict, string> = {
@@ -82,13 +106,12 @@ function format(value: Value, unit: string | undefined, lang: Locale) {
   return value;
 }
 
-function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: string; today: string }) {
+function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale; day: string; today: string; answerId: string }) {
   const t = dictionaries[lang];
   const past = day !== today;
   const indexByName = useMemo(() => new Map(game.characters.map((c, i) => [normalize(c.name), i])), [game]);
   const indexById = useMemo(() => new Map(game.characters.map((c, i) => [c.id, i])), [game]);
-  // schedule.mjs --check garantit au build que chaque id du calendrier existe.
-  const answerIndex = indexById.get(answerId(game.schedule, day)!)!;
+  const answerIndex = indexById.get(answerId)!; // vérifié par AnswerLoader
   const answer = game.characters[answerIndex];
 
   const [guesses, setGuesses] = useState(() =>
@@ -160,8 +183,8 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
     <div className="flex flex-col gap-6">
       {past && (
         <p className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-accent bg-surface px-5 py-2 text-sm">
-          <span className="font-bold uppercase tracking-wide">{t.pastPuzzle(formatDay(day, lang))}</span>
-          <Link href={`/${lang}/${game.slug}`} className="flex min-h-11 items-center font-bold uppercase tracking-wide text-accent hover:text-text">
+          <span className="label">{t.pastPuzzle(formatDay(day, lang))}</span>
+          <Link href={`/${lang}/${game.slug}`} className="label flex min-h-11 items-center text-accent hover:text-text">
             {t.backToToday}
           </Link>
         </p>
@@ -176,13 +199,13 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
           <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
           <Link
             href={`/${lang}/${game.slug}/collection`}
-            className="flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-accent hover:text-text"
+            className="label flex min-h-11 items-center text-accent hover:text-text"
           >
-            {t.addedToCollection(loadCollection(game.slug, game.schedule.start, today).size, game.characters.length)} ▶
+            {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)} ▶
           </Link>
           <button
             onClick={share}
-            className="cut min-h-12 bg-accent px-8 font-bold uppercase tracking-wide text-ink transition hover:bg-text focus-visible:bg-text focus-visible:outline-none active:scale-95"
+            className="btn btn-accent"
           >
             {copied ? t.copied : t.share}
           </button>
@@ -198,11 +221,11 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
             />
           )}
           <div className="w-full max-w-md border-t border-line pt-4">
-            <Stats slug={game.slug} start={game.schedule.start} today={today} lang={lang} />
+            <Stats slug={game.slug} start={game.start} today={today} lang={lang} />
           </div>
           <div>
             {past ? (
-              <Link href={`/${lang}/${game.slug}/archive`} className="flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-accent hover:text-text">
+              <Link href={`/${lang}/${game.slug}/archive`} className="label flex min-h-11 items-center text-accent hover:text-text">
                 {t.archive} →
               </Link>
             ) : (
@@ -212,7 +235,7 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
         </section>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-2">
-          <label htmlFor="guess" className="text-sm font-bold uppercase tracking-wide text-muted">
+          <label htmlFor="guess" className="label text-muted">
             {t.typeName}
           </label>
           <div className="flex gap-2">
@@ -267,7 +290,7 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
                 </ul>
               )}
             </div>
-            <button className="cut h-14 bg-accent px-8 font-bold uppercase tracking-wide text-ink transition hover:bg-text focus-visible:bg-text focus-visible:outline-none active:scale-95">
+            <button className="btn btn-accent min-h-14">
               {t.submit}
             </button>
           </div>
@@ -298,11 +321,11 @@ function Board({ game, lang, day, today }: { game: Game; lang: Locale; day: stri
             <table className="w-full border-separate border-spacing-1.5 text-center text-sm">
               <thead>
                 <tr>
-                  <th scope="col" className="px-2 pb-1 text-left text-xs font-semibold uppercase tracking-wider text-muted">
+                  <th scope="col" className="label px-2 pb-1 text-left text-xs text-muted">
                     {t.name}
                   </th>
                   {game.attributes.map((a) => (
-                    <th key={a.key} scope="col" className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-muted">
+                    <th key={a.key} scope="col" className="label px-2 pb-1 text-xs text-muted">
                       {a.label}
                     </th>
                   ))}

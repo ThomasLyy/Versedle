@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const locale = await lang();
   if (!hasLocale(locale)) notFound();
   const t = dictionaries[locale];
-  const nav = "flex min-h-11 items-center text-sm font-bold uppercase tracking-wide text-muted transition hover:text-brand";
+  const nav = "label flex min-h-11 items-center text-muted transition hover:text-brand";
 
   return (
     <html lang={locale} className={`${shoulders.variable} ${barlow.variable} h-full antialiased`}>
@@ -72,7 +72,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
               GitHub
             </a>
           </nav>
-          <p className="text-xs leading-relaxed">{t.footer}</p>
+          <p className="text-xs">
+            {t.footer}{" "}
+            <Link href={`/${locale}/about`} className="underline underline-offset-2 hover:text-text">
+              {t.credits}
+            </Link>
+          </p>
         </footer>
       </body>
     </html>

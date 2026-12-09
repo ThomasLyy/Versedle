@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
+import { BackLink, PageHeader } from "@/components/ui";
 import { games, getGame } from "@/games";
 import { localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -37,18 +37,9 @@ async function ArchiveContent({ params, locale }: { params: PageProps<"/[lang]/[
 
   return (
     <div style={{ "--accent": game.accent } as React.CSSProperties} className="flex flex-col gap-6">
-      <Link
-        href={`/${locale}/${game.slug}`}
-        className="flex min-h-11 w-fit items-center text-sm font-semibold uppercase tracking-wide text-muted transition hover:text-text"
-      >
-        ← {game.title}
-      </Link>
-      <header className="flex flex-col gap-3 border-l-8 border-accent pl-5">
-        <span className="text-sm font-bold uppercase tracking-widest text-accent">{game.title}</span>
-        <h1 className="headline text-6xl">{t.archive}</h1>
-        <p className="text-muted">{t.archiveText}</p>
-      </header>
-      <Archive slug={game.slug} start={game.schedule.start} people={people} lang={locale} />
+      <BackLink href={`/${locale}/${game.slug}`}>{game.title}</BackLink>
+      <PageHeader eyebrow={game.title} title={t.archive} text={t.archiveText} bar />
+      <Archive slug={game.slug} start={game.start} people={people} lang={locale} />
     </div>
   );
 }

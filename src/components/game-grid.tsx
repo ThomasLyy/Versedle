@@ -30,7 +30,7 @@ export function GameGrid({ items, lang }: { items: Item[]; lang: Locale }) {
               type="button"
               aria-pressed={current === f.id}
               onClick={() => setCurrent(f.id)}
-              className="cut-sm flex min-h-10 items-center gap-2 bg-surface px-4 text-sm font-bold uppercase tracking-wide text-muted transition hover:text-text focus-visible:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-text aria-pressed:bg-brand aria-pressed:text-ink"
+              className="chip"
             >
               {t.categories[f.id]}
               <span className="tabular-nums opacity-60">{f.count}</span>

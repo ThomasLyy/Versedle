@@ -95,12 +95,12 @@ export function FeedbackForm({ lang, universes }: { lang: Locale; universes: str
   return (
     <form onSubmit={submit} className="flex flex-col gap-5">
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-bold uppercase tracking-wide">{t.kind}</legend>
+        <legend className="label mb-2">{t.kind}</legend>
         <div className="flex flex-wrap gap-2">
           {KINDS.map((k) => (
             <label
               key={k}
-              className="cut-sm flex min-h-10 cursor-pointer items-center bg-surface px-4 text-sm font-bold uppercase tracking-wide text-muted transition hover:text-text has-checked:bg-brand has-checked:text-ink has-focus-visible:text-text has-focus-visible:ring-2 has-focus-visible:ring-inset has-focus-visible:ring-text"
+              className="chip"
             >
               <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="sr-only" />
               {t.kinds[k]}
@@ -153,7 +153,7 @@ export function FeedbackForm({ lang, universes }: { lang: Locale; universes: str
       <div className="flex flex-col gap-3">
         <button
           type="submit"
-          className="cut flex min-h-12 w-fit items-center gap-2 bg-brand px-8 font-bold uppercase tracking-wide text-ink transition hover:bg-text focus-visible:bg-text focus-visible:outline-none active:scale-95"
+          className="btn btn-brand"
         >
           {t.submit}
           <span aria-hidden>↗</span>

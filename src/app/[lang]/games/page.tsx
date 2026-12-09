@@ -2,6 +2,7 @@ import Link from "next/link";
 import { lang } from "next/root-params";
 import { TodayStatus } from "@/components/daily";
 import { GameGrid } from "@/components/game-grid";
+import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
 import { featuredCharacters } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -17,10 +18,7 @@ export default async function GamesPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-12 pt-10 sm:pt-14">
-      <header className="flex flex-col gap-4">
-        <h1 className="headline text-6xl sm:text-7xl">{t.gamesTitle}</h1>
-        <p className="max-w-xl text-lg text-muted">{t.gamesText(games.length)}</p>
-      </header>
+      <PageHeader title={t.gamesTitle} text={t.gamesText(games.length)} />
       <GameGrid
         lang={locale}
         items={games.map((g, i) => {
@@ -47,12 +45,12 @@ export default async function GamesPage() {
                   />
                 )}
                 <div className="relative flex flex-col justify-between py-4 pl-8 pr-4 [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]">
-                  <span aria-hidden className="text-sm font-bold text-muted tabular-nums">
+                  <span aria-hidden className="label text-muted tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col gap-1">
                     <h2 className="headline text-4xl">{g.title}</h2>
-                    <span className="text-xs font-bold uppercase tracking-wide text-accent">{t.characters(g.characters.length)}</span>
+                    <span className="label text-xs text-accent">{t.characters(g.characters.length)}</span>
                     <TodayStatus slug={g.slug} lang={locale} />
                   </div>
                 </div>

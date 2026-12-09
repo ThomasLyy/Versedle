@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { BackLink, PageHeader } from "@/components/ui";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 import { changelog, pages, type Block, type InfoPage as Slug } from "@/lib/pages";
 
@@ -44,13 +44,8 @@ export function InfoPage({ slug, lang }: { slug: Slug; lang: Locale }) {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-5 pb-8 pt-6">
-      <Link href={`/${lang}`} className="flex min-h-11 w-fit items-center text-sm font-semibold uppercase tracking-wide text-muted transition hover:text-text">
-        {t.backHome}
-      </Link>
-      <header className="flex flex-col gap-4">
-        <h1 className="headline text-6xl sm:text-7xl">{page.title}</h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-muted">{page.intro}</p>
-      </header>
+      <BackLink href={`/${lang}`}>{t.home}</BackLink>
+      <PageHeader title={page.title} text={page.intro} />
       {sections.map((s) => (
         <section key={s.heading} className="flex flex-col gap-3 border-l-4 border-brand pl-5">
           <h2 className="headline text-3xl">{s.heading}</h2>

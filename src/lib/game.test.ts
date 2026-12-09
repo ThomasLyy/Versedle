@@ -8,6 +8,7 @@ import {
   localize,
   localizeGame,
   normalize,
+  isDay,
   playerStats,
   secondsUntilNextPuzzle,
   suggest,
@@ -67,6 +68,9 @@ test("localize / localizeGame", () => {
   assert.equal(game.description, "Desc EN");
   assert.equal(game.attributes[0].label, "Gender");
   assert.deepEqual(game.characters[0], { name: "Traveler", g: ["Female", "Male"], id: "Traveler" });
+  // Le calendrier ne part jamais au client : sinon les réponses des jours à venir seraient lisibles.
+  assert.equal("schedule" in game, false);
+  assert.equal(game.start, "2026-12-01");
 });
 
 test("secondsUntilNextPuzzle : compte jusqu'à minuit heure de Paris", () => {
@@ -117,6 +121,12 @@ test("playerStats : série du jour même, joués après coup comptés à part", 
   const st = playerStats("2026-12-01", "2026-12-05", (d) => log[d] ?? { guesses: [], won: false, late: false });
   // found : la collection, rattrapages compris, dans l'ordre des jours.
   assert.deepEqual(st, { played: 5, won: 4, streak: 2, best: 2, average: 7 / 4, found: ["A", "B", "C", "D"] });
+});
+
+test("isDay : seulement de vraies dates AAAA-MM-JJ", () => {
+  assert.equal(isDay("2026-12-05"), true);
+  assert.equal(isDay("2024-02-29"), true);
+  for (const s of ["2026-13-01", "2026-02-30", "2026-12-5", "2026-12-05x", "", "../../etc"]) assert.equal(isDay(s), false, s);
 });
 
 test("todayKey suit l'heure de Paris", () => {

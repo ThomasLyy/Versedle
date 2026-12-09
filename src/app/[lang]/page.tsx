@@ -28,7 +28,7 @@ export default async function Home() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-5 pb-12 pt-10 sm:pt-16">
       <section className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col gap-7">
-          <p className="cut-sm w-fit bg-brand px-3 py-1 text-sm font-bold uppercase tracking-wide text-ink">{t.heroTag(games.length)}</p>
+          <p className="label cut-sm w-fit bg-brand px-3 py-1 text-ink">{t.heroTag(games.length)}</p>
           <h1 className="headline text-7xl sm:text-8xl">
             {t.heroLines.map((line, i) => (
               <span key={line} className={`block ${i === t.heroLines.length - 1 ? "text-brand" : ""}`}>
@@ -38,12 +38,8 @@ export default async function Home() {
           </h1>
           <p className="max-w-md text-lg text-muted">{t.heroText}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link
-              href={`/${locale}/games`}
-              className="cut flex min-h-14 w-fit items-center gap-4 bg-text px-8 text-ink transition hover:bg-brand focus-visible:bg-brand focus-visible:outline-none"
-            >
-              <span className="headline text-2xl">{t.start}</span>
-              <span aria-hidden className="text-sm font-bold">▶</span>
+            <Link href={`/${locale}/games`} className="btn btn-brand">
+              {t.start} <span aria-hidden>▶</span>
             </Link>
             <Countdown lang={locale} />
           </div>
@@ -62,7 +58,7 @@ export default async function Home() {
             ))}
           </ul>
           {picked && (
-            <figcaption className="text-right text-sm font-bold uppercase tracking-widest text-brand">
+            <figcaption className="label text-right text-brand">
               {picked.name} · {picked.game}
             </figcaption>
           )}
@@ -79,19 +75,11 @@ export default async function Home() {
               <span aria-hidden className="headline text-4xl text-brand tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="text-lg font-bold uppercase">{s.title}</h3>
-              <p className="leading-relaxed text-muted">{s.text}</p>
+              <h3 className="label text-base">{s.title}</h3>
+              <p className="text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
-        <p className="flex flex-wrap gap-x-6 text-sm font-semibold">
-          <Link href={`/${locale}/how-to-play`} className="flex min-h-11 items-center underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">
-            {t.fullRules}
-          </Link>
-          <Link href={`/${locale}/about`} className="flex min-h-11 items-center underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">
-            {t.aboutLink}
-          </Link>
-        </p>
       </section>
 
       <section aria-labelledby="collection" className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
@@ -100,10 +88,7 @@ export default async function Home() {
             {t.collectionTeaser}
           </h2>
           <p className="max-w-md text-lg text-muted">{t.collectionText}</p>
-          <Link
-            href={`/${locale}/collection`}
-            className="cut flex min-h-12 w-fit items-center gap-3 bg-surface-2 px-7 font-bold uppercase transition hover:bg-brand hover:text-ink focus-visible:bg-brand focus-visible:text-ink focus-visible:outline-none"
-          >
+          <Link href={`/${locale}/collection`} className="btn btn-ghost">
             {t.collectionTitle} <span aria-hidden>▶</span>
           </Link>
         </div>

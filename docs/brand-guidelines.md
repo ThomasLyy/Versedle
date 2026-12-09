@@ -1,5 +1,7 @@
 # Charte Versedle
 
+Les tokens et composants sont détaillés dans [design-system.md](design-system.md).
+
 L'idée : **un écran de sélection de personnage** de jeu de combat ou de gacha. Le site doit ressembler à un jeu, pas à une app SaaS.
 
 ## Logo

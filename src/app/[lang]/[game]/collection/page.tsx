@@ -3,6 +3,7 @@ import Link from "next/link";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CollectionGrid } from "@/components/collection";
+import { BackLink, PageHeader } from "@/components/ui";
 import { games, getGame } from "@/games";
 import { localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -34,23 +35,19 @@ async function Content({ params, locale }: { params: PageProps<"/[lang]/[game]/c
   const t = dictionaries[locale];
   const game = localizeGame(def, locale);
   const people = game.characters.map(({ id, name, image }) => ({ id, name, image }));
-  const back = "flex min-h-11 items-center text-sm font-semibold uppercase tracking-wide text-muted transition hover:text-text";
+  // Ordre alphabétique, sauf Pokémon : ses données suivent déjà le Pokédex national (formes après leur espèce).
+  if (game.slug !== "pokemon") people.sort((a, b) => a.name.localeCompare(b.name, locale));
 
   return (
     <div style={{ "--accent": game.accent } as React.CSSProperties} className="flex flex-col gap-8">
-      <nav className="flex flex-wrap gap-x-6">
-        <Link href={`/${locale}/collection`} className={back}>
-          ← {t.collectionTitle}
+      <div className="flex flex-wrap items-center justify-between gap-x-6">
+        <BackLink href={`/${locale}/collection`}>{t.collectionTitle}</BackLink>
+        <Link href={`/${locale}/${game.slug}`} className="btn btn-accent">
+          {t.play} ▶
         </Link>
-        <Link href={`/${locale}/${game.slug}`} className={back}>
-          {game.title} ▶
-        </Link>
-      </nav>
-      <header className="flex flex-col gap-3 border-l-8 border-accent pl-5">
-        <span className="text-sm font-bold uppercase tracking-widest text-accent">{t.collectionTitle}</span>
-        <h1 className="headline text-6xl sm:text-7xl">{game.title}</h1>
-      </header>
-      <CollectionGrid slug={game.slug} start={game.schedule.start} people={people} lang={locale} />
+      </div>
+      <PageHeader eyebrow={t.collectionTitle} title={game.title} bar />
+      <CollectionGrid slug={game.slug} start={game.start} people={people} lang={locale} />
     </div>
   );
 }

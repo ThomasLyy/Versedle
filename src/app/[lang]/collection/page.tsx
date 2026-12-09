@@ -1,5 +1,6 @@
 import { lang } from "next/root-params";
 import { CollectionIndex } from "@/components/collection";
+import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
 import { featuredCharacters } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -23,10 +24,7 @@ export default async function CollectionPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-12 pt-10 sm:pt-14">
-      <header className="flex flex-col gap-4">
-        <h1 className="headline text-6xl sm:text-7xl">{t.collectionTitle}</h1>
-        <p className="max-w-xl text-lg text-muted">{t.collectionText}</p>
-      </header>
+      <PageHeader title={t.collectionTitle} text={t.collectionText} />
       <CollectionIndex universes={universes} lang={locale} />
     </main>
   );

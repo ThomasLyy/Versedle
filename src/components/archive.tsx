@@ -41,7 +41,7 @@ export function Archive({ slug, start, people, lang }: { slug: string; start: st
                     </span>
                   )}
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-sm font-bold uppercase">{formatDay(day, lang)}</span>
+                    <span className="label">{formatDay(day, lang)}</span>
                     <span className="truncate text-xs text-muted">
                       {answer
                         ? `${answer.name} · ${t.solved(guesses.length)}`
