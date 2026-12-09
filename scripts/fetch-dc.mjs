@@ -1,4 +1,5 @@
 // DC Comics : fiches et portraits depuis superhero-api (akabab, données de superherodb), comme Marvel.
+import { DC } from "./data/comics-powers.mjs";
 import { save } from "./lib.mjs";
 import { heroes, resize, sheets, teamList, teamMatcher } from "./superhero.mjs";
 
@@ -32,9 +33,7 @@ const teamsOf = teamMatcher([
   ["Crimebusters", "Watchmen"],
 ]);
 
-const sheet = sheets(all, FR);
-const dc = all.map((h) => {
-  const { name, gender, side, species, height, weight, hair, eyes, image } = sheet(h);
-  return { name, gender, side, species, teams: teamList(teamsOf(h)), height, weight, hair, eyes, image };
-});
+const sheet = sheets(all, FR, DC);
+// Persos sans catégorie de pouvoir (trop obscurs) retirés.
+const dc = all.filter((h) => sheet(h)).map((h) => ({ ...sheet(h), teams: teamList(teamsOf(h)) }));
 await save("dc", dc, { resize });

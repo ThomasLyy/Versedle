@@ -34,6 +34,18 @@ const REGION = {
   bilgewater: l("Bilgewater", "Bilgewater"), "shadow-isles": l("Îles obscures", "Shadow Isles"), void: l("Néant", "Void"),
   "mount-targon": l("Mont Targon", "Mount Targon"), "bandle-city": l("Bandle", "Bandle City"), unaffiliated: l("Runeterra", "Runeterra"),
 };
+// Meraki ne donne qu'une région ; comme loldle, on ajoute à la main celles où le lore ancre aussi le champion.
+const EXTRA_REGIONS = {
+  Heimerdinger: ["bandle-city"], Corki: ["piltover"], Ziggs: ["bandle-city"], Kennen: ["bandle-city"], Poppy: ["bandle-city"], Vex: ["bandle-city"],
+  Gnar: ["bandle-city"], Vi: ["zaun"], Seraphine: ["zaun"], Viktor: ["piltover"], Mel: ["piltover"], Samira: ["shurima"], Cassiopeia: ["shurima"],
+  "Kai'Sa": ["shurima"], Malzahar: ["shurima"], Kassadin: ["shurima"], Riven: ["ionia"], Sylas: ["freljord"], Mordekaiser: ["shadow-isles"],
+  Kayn: ["noxus"], Udyr: ["ionia"],
+};
+function regions(name, faction) {
+  const list = [...new Set([faction, ...(EXTRA_REGIONS[name] ?? [])])].map((r) => REGION[r]);
+  if (list.includes(undefined)) throw new Error(`Région inconnue pour ${name}`);
+  return l(list.map((r) => r.fr ?? r), list.map((r) => r.en ?? r));
+}
 const POSITION = { TOP: "Top", JUNGLE: "Jungle", MIDDLE: "Mid", BOTTOM: "Bot", SUPPORT: "Support" };
 const RESOURCE = {
   MANA: "Mana", ENERGY: ["Énergie", "Energy"], NONE: ["Aucune", "None"], FURY: ["Fureur", "Fury"], HEALTH: ["PV", "Health"],
@@ -99,7 +111,7 @@ const characters = Object.entries(en).flatMap(([id, e]) => {
     species: species(e.name),
     range: m.attackType === "MELEE" ? l("Mêlée", "Melee") : l("Distance", "Ranged"),
     resource: both(RESOURCE[m.resource]),
-    region: REGION[m.faction],
+    region: regions(e.name, m.faction),
     release: Number(m.releaseDate.slice(0, 4)),
     image: `https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${e.image.full}`,
   }];

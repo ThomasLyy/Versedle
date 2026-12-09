@@ -1,4 +1,5 @@
 // Fiches communes aux univers comics (Marvel, X-Men, DC) : superhero-api (akabab, données de superherodb).
+import { POWER_NAMES } from "./data/comics-powers.mjs";
 import { get, l } from "./lib.mjs";
 
 const API = "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api";
@@ -27,30 +28,6 @@ const SPECIES = {
   Symbiote: ["Symbiote", "Symbiote"], Atlantean: ["Atlante", "Atlantean"], Animal: ["Animal", "Animal"], Gorilla: ["Animal", "Animal"],
 };
 
-const COLORS = {
-  black: ["Noir", "Black"], brown: ["Brun", "Brown"], brownn: ["Brun", "Brown"], bown: ["Brun", "Brown"], white: ["Blanc", "White"],
-  blond: ["Blond", "Blond"], "strawberry blond": ["Blond vénitien", "Strawberry blond"], auburn: ["Auburn", "Auburn"], red: ["Roux / rouge", "Red"],
-  purple: ["Violet", "Purple"], violet: ["Violet", "Purple"], indigo: ["Violet", "Purple"], magenta: ["Rose", "Pink"], pink: ["Rose", "Pink"],
-  orange: ["Orange", "Orange"], blue: ["Bleu", "Blue"], green: ["Vert", "Green"], grey: ["Gris", "Grey"], silver: ["Argent", "Silver"],
-  yellow: ["Jaune", "Yellow"], gold: ["Doré", "Gold"], amber: ["Ambre", "Amber"], hazel: ["Noisette", "Hazel"],
-  "no hair": ["Aucun", "None"],
-};
-// « red / orange », « yellow (without irises) » : on garde la première couleur.
-function color(raw) {
-  const key = raw.toLowerCase().split(/\s*[/(]/)[0].trim();
-  if (key === "-" || key === "") return UNKNOWN;
-  const c = COLORS[key];
-  if (!c) throw new Error(`Couleur inconnue : ${raw}`);
-  return l(c[0], c[1]);
-}
-
-/** "203 cm" / "30.5 meters" → cm ; "441 kg" / "9 tons" → kg ; 0 = inconnu. */
-function measure(raw, unit) {
-  const [n, u] = raw.split(" ");
-  const v = Number(n.replace(",", "")) * ({ meters: 100, tons: 1000 }[u] ?? 1);
-  return v > 0 ? Math.round(v) : unit === "cm" ? UNKNOWN_F : UNKNOWN;
-}
-
 /** Équipes [texte cherché, fr, en?] reconnues dans le texte d'affiliation (y compris les anciennes : « formerly … »). */
 export const teamMatcher = (list) => {
   const teams = list.map(([match, fr, en = fr]) => ({ match, fr, en }));
@@ -58,22 +35,24 @@ export const teamMatcher = (list) => {
 };
 export const teamList = (teams) => (teams.length ? l(teams.map((t) => t.fr), teams.map((t) => t.en)) : l(["Aucune"], ["None"]));
 
-/** Fiche de base ; `FR` traduit les noms connus, un nom porté par plusieurs persos reçoit l'identité civile entre parenthèses. */
-export function sheets(all, FR) {
+/**
+ * Fiche de base ; `FR` traduit les noms connus, un nom porté par plusieurs persos reçoit l'identité civile entre parenthèses.
+ * `POWERS` (scripts/data/comics-powers.mjs) donne les catégories de pouvoir : un perso absent renvoie null et sort du jeu.
+ */
+export function sheets(all, FR, POWERS) {
   const counts = all.reduce((a, h) => ((a[h.name] = (a[h.name] ?? 0) + 1), a), {});
   return (h) => {
     const race = h.appearance.race;
     if (race && !SPECIES[race]) throw new Error(`Espèce inconnue : ${race} (${h.name})`);
     const nameEn = counts[h.name] > 1 ? `${h.name} (${h.biography.fullName})` : h.name;
+    const codes = POWERS[nameEn];
+    if (!codes) return null;
     return {
       name: l(FR[h.name] ? nameEn.replace(h.name, FR[h.name]) : nameEn, nameEn),
       gender: { Male: l("Homme", "Male"), Female: l("Femme", "Female") }[h.appearance.gender] ?? UNKNOWN,
       side: { good: l("Héros", "Hero"), bad: l("Vilain", "Villain"), neutral: l("Neutre", "Neutral") }[h.biography.alignment] ?? UNKNOWN,
       species: race ? l(...SPECIES[race]) : UNKNOWN_F,
-      height: measure(h.appearance.height[1], "cm"),
-      weight: measure(h.appearance.weight[1], "kg"),
-      hair: color(h.appearance.hairColor),
-      eyes: color(h.appearance.eyeColor),
+      powers: l([...codes].map((c) => POWER_NAMES[c][0]), [...codes].map((c) => POWER_NAMES[c][1])),
       image: h.images.md,
     };
   };

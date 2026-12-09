@@ -1,5 +1,6 @@
 // Marvel (comics) et X-Men : fiches et portraits depuis superhero-api (akabab, données de superherodb).
 // Deux univers à partir de la même source : tout Marvel, et le sous-ensemble mutant.
+import { MARVEL } from "./data/comics-powers.mjs";
 import { save } from "./lib.mjs";
 import { heroes, resize, sheets, teamList, teamMatcher } from "./superhero.mjs";
 
@@ -43,21 +44,20 @@ const teamsOf = teamMatcher([
 ]);
 const MUTANT_TEAMS = new Set(["X-Men", "X-Force", "X-Factor", "New Mutants", "Excalibur", "Brotherhood", "Hellfire Club", "Marauders", "Morlocks", "Horsemen", "Acolytes"]);
 
-const sheet = sheets(all, FR);
+const sheet = sheets(all, FR, MARVEL);
 
-const marvel = all.map((h) => {
-  const { name, gender, side, species, height, weight, hair, eyes, image } = sheet(h);
-  return { name, gender, side, species, teams: teamList(teamsOf(h)), height, weight, hair, eyes, image };
-});
+// Persos sans catégorie de pouvoir (trop obscurs) retirés.
+const known = all.filter((h) => sheet(h));
+const marvel = known.map((h) => ({ ...sheet(h), teams: teamList(teamsOf(h)) }));
 
 // X-Men : mutants, et membres dont la première équipe citée est une équipe mutante.
 const firstTeam = (h) =>
   teamsOf(h).sort((a, b) => h.connections.groupAffiliation.indexOf(a.match) - h.connections.groupAffiliation.indexOf(b.match))[0];
-const mutants = all.filter((h) => h.appearance.race?.startsWith("Mutant") || MUTANT_TEAMS.has(firstTeam(h)?.match));
+const mutants = known.filter((h) => h.appearance.race?.startsWith("Mutant") || MUTANT_TEAMS.has(firstTeam(h)?.match));
 const xmen = mutants.map((h) => {
-  const { name, gender, side, height, hair, eyes, image } = sheet(h);
+  const { name, gender, side, powers, image } = sheet(h);
   const teams = teamsOf(h).filter((t) => MUTANT_TEAMS.has(t.match));
-  return { name, gender, side, teams: teamList(teams), height, hair, eyes, image };
+  return { name, gender, side, powers, teams: teamList(teams), image };
 });
 
 await save("marvel", marvel, { resize });

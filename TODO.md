@@ -65,17 +65,18 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
 ### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
-- [ ] Espèce « Inconnue » pour 95 persos sur 290, équipes « Aucune » pour un tiers : compléter à la main (table de corrections dans le script) ou remplacer ces colonnes.
+- [ ] Pouvoirs écrits à la main (`scripts/data/comics-powers.mjs`, 1 ou 2 catégories par perso) : faire relire. Les persos absents de la liste sont retirés (19 Marvel trop obscurs, 3 DC).
+- [ ] Espèce souvent « Inconnue » dans la source : compléter à la main ou retirer l'indice.
+- [ ] Équipes « Aucune » pour un tiers des persos.
 - [ ] Pas d'indice « 1re apparition » : l'année manque pour un tiers des persos dans la source.
-- [ ] Noms français : seuls les plus connus sont traduits (`FR` dans le script).
-- [ ] DC : espèce « Inconnue » pour 40 persos sur 164, équipes « Aucune » pour 49. Mêmes indices que Marvel : à revoir avec la discussion sur Marvel.
-- [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste (84 persos).
+- [ ] Noms français : seuls les plus connus sont traduits (`FR` dans les scripts).
+- [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste.
 
 ### League of Legends (`scripts/fetch-lol.mjs`)
 - [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
 - [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
 - [ ] Espèce écrite à la main (`SPECIES` dans le script, une ou deux valeurs par champion) : faire relire par un joueur.
-- [ ] Région unique : loldle accepte plusieurs régions par champion, la source n'en donne qu'une.
+- [ ] 2e région ajoutée à la main pour 21 champions (`EXTRA_REGIONS`) : compléter avec la liste de loldle.
 
 ### Valorant (`scripts/fetch-valorant.mjs`)
 - [ ] Genre, pays et année de sortie écrits à la main (`AGENTS`) : chaque nouvel agent fait échouer le script tant qu'il n'y est pas.
