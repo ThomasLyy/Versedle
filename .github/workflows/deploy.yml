@@ -67,9 +67,9 @@ jobs:
               memory-limit-bytes=1GB mvcpu-limit=560 privacy=public https-connections-only=true \
               -o json | jq -r '.id')
           else
-            scw container container update "$id" region="$REGION" image="$IMAGE" -o json > /dev/null
+            # La création déploie déjà ; seule une mise à jour demande un redéploiement.
+            scw container container update "$id" region="$REGION" image="$IMAGE" redeploy=true -o json > /dev/null
           fi
-          scw container container redeploy "$id" region="$REGION" -o json > /dev/null
           sleep 10
           for _ in $(seq 60); do
             status=$(scw container container get "$id" region="$REGION" -o json | jq -r '.status')
