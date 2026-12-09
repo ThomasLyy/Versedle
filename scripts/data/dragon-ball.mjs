@@ -6,7 +6,13 @@
 // Les films (Cooler) sont rangés dans la saga de leur époque.
 // Portraits des formes : illustrations de Dragon Ball Sparking! Zero (wiki Dragon Ball), sinon AniList.
 export const franchise = "Dragon Ball";
-export const columns = ["name", "gender", "race", "affiliation", "universe", "age", "stage", "arc"];
+export const columns = ["name", "gender", "race", "affiliation", "family", "universe", "age", "stage", "arc"];
+// Famille de sang ou par alliance : départage Goku / Vegeta, Goten / Trunks, Raditz / Nappa (mêmes autres indices).
+const FAMILY = {
+  "Son Goku": "Son", "Son Gohan": "Son", "Son Goten": "Son", Chichi: "Son", Gyumao: "Son", Raditz: "Son", Baddack: "Son",
+  Pan: ["Son", "Satan"], Vegeta: "Brief", Trunks: "Brief", "Trunks du futur": "Brief", Bulma: "Brief",
+  "Mr. Satan": "Satan", Videl: "Satan", Freezer: "Clan de Freezer", Cooler: "Clan de Freezer", "Roi Cold": "Clan de Freezer",
+};
 export const arcs = [
   ["Z : Saga Saiyan", "Z: Saiyan Saga"],
   ["Z : Saga Freezer", "Z: Frieza Saga"],
@@ -33,7 +39,7 @@ export const EN = {
   "Armée de Cooler": "Cooler's Armored Squadron", "Ruban Rouge": "Red Ribbon Army", "Armée de Babidi": "Babidi's Army",
   "Gang de Pilaf": "Pilaf Gang", "Clan de Piccolo Daimaô": "Demon King Piccolo's clan", "Indépendant": "Independent",
   "Machines mutantes": "Machine Mutants", "Dragons maléfiques": "Shadow Dragons",
-  Tous: "All",
+  Tous: "All", Aucune: "None", "Clan de Freezer": "Frieza's clan",
 };
 export const ANILIST = { "Mr. Satan": "Mister Satan", "Super 17": "Super 17", "Dr. Myuu": "Myuu" };
 /** Portrait imposé (nom anglais → fichier du wiki IMAGE_WIKI) : chaque forme a le sien, AniList n'en a qu'un par perso. */
@@ -56,7 +62,7 @@ function add(fr, en, gender, race, affiliation, universe, forms) {
     const nameEn = formFr ? `${en} (${formEn})` : en;
     if (nameEn !== nameFr) EN[nameFr] = nameEn;
     if (image) IMAGES[nameEn] = image;
-    rows.push([nameFr, gender, race, affiliation, universe, age, stage ?? i + 1, arc]);
+    rows.push([nameFr, gender, race, affiliation, FAMILY[fr] ?? "Aucune", universe, age, stage ?? i + 1, arc]);
   });
 }
 const one = (fr, en, gender, race, affiliation, universe, arc, age, image) =>

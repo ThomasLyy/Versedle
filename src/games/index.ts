@@ -164,6 +164,7 @@ const all: GameDef[] = [
       exact("gender", "Genre", "Gender"),
       exact("race", "Race", "Race"),
       exact("affiliation", "Affiliation", "Affiliation"),
+      exact("family", "Famille", "Family"),
       exact("universe", "Univers", "Universe"),
       { key: "age", label: { fr: "Âge", en: "Age" }, kind: "ordered" },
       { key: "stage", label: { fr: "Stade de transformation", en: "Transformation stage" }, kind: "ordered" },
