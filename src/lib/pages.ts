@@ -255,7 +255,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Hébergement",
           body: [
-            "Comme pour tout site web, l'hébergeur peut conserver des journaux techniques (adresse IP, page demandée, date) pour assurer la sécurité et le bon fonctionnement du service. Nous ne les utilisons pas pour te suivre.",
+            "Le site est hébergé en France, à Paris, par Scaleway. Comme pour tout site web, l'hébergeur peut conserver des journaux techniques (adresse IP, page demandée, date) pour assurer la sécurité et le bon fonctionnement du service. Nous ne les utilisons pas pour te suivre.",
           ],
         },
         {
@@ -281,7 +281,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Hosting",
           body: [
-            "As with any website, the host may keep technical logs (IP address, requested page, date) for security and to keep the service running. We don't use them to track you.",
+            "The site is hosted in Paris, France, by Scaleway. As with any website, the host may keep technical logs (IP address, requested page, date) for security and to keep the service running. We don't use them to track you.",
           ],
         },
         {

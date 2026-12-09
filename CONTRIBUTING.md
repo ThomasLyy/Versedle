@@ -55,7 +55,7 @@ L'accueil, le filtre par catégorie et les pages de jeu s'adaptent seuls.
 
 ```
 feat/xxx ─┐
-fix/xxx  ─┼─ PR ─▶ dev ─ PR ─▶ main ─▶ production (Vercel)
+fix/xxx  ─┼─ PR ─▶ dev ─ PR ─▶ main ─▶ production (Scaleway)
 docs/xxx ─┘
 ```
 
@@ -63,12 +63,18 @@ docs/xxx ─┘
 - **`dev` est la branche d'intégration.** Les branches de travail en partent et y reviennent par PR. Une PR `dev → main` part en production.
 - **Préfixes des branches de travail :** `feat/` pour une fonctionnalité, `fix/` pour un bug, `data/` pour une fiche ou un univers, `docs/` pour la documentation, `chore/` pour la maintenance.
 - **CI** (`.github/workflows/ci.yml`) : lint, types, tests et build, à chaque push sur une branche et sur chaque PR. Une PR ne peut être fusionnée que si la CI est verte.
-- **CD** : Vercel est relié au dépôt. Chaque merge sur `main` met la production à jour. Les autres branches et les PR reçoivent une URL de prévisualisation, que Vercel poste dans la PR.
+- **CD** (`.github/workflows/deploy.yml`) : à chaque merge sur `main`, la CI est rejouée, puis une image Docker du site (`Dockerfile`, serveur Next autonome) est poussée dans le registre Scaleway et mise en production sur Scaleway Serverless Containers (Paris). Le conteneur est créé au premier déploiement ; il s'éteint sans visite et monte à 2 instances au plus.
 
 ### Mise en place (une seule fois)
 
-1. **Vercel :** importer le dépôt (Add New → Project). Framework : Next.js. Laisser le dossier racine et les commandes par défaut. Aucune variable d'environnement.
-2. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
+1. **Scaleway** (console, région Paris `fr-par`) :
+   - Container Registry : créer un namespace **public** (gratuit jusqu'à 75 Go ; l'image ne contient aucun secret).
+   - Serverless Containers : rien à faire. Le premier déploiement crée le namespace et le conteneur `versedle`.
+   - IAM : créer une clé d'API pour le projet, et noter l'ID du projet et celui de l'organisation.
+2. **GitHub** (Settings → Secrets and variables → Actions) :
+   - secrets : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre).
+   - Tout passe en secret : les logs des Actions sont publics sur un dépôt public, et seuls les secrets y sont masqués. Aucune valeur Scaleway ne doit apparaître dans le dépôt.
+3. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
    - exiger une pull request ;
    - exiger le statut `check` ;
    - bloquer les force push et la suppression.

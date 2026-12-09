@@ -1,0 +1,81 @@
+name: Deploy
+
+# Chaque merge sur main : CI complète, puis image Docker poussée sur Scaleway et mise en production.
+# Réglages à créer dans GitHub (Settings → Secrets and variables → Actions), voir CONTRIBUTING.md :
+# - secrets : SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID, SCW_DEFAULT_ORGANIZATION_ID, SCW_REGISTRY_NAMESPACE
+# Tout en secrets, jamais en variables : les logs sont publics, seuls les secrets y sont masqués.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Jamais deux mises en production en même temps, et on ne coupe pas celle en cours.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  REGION: fr-par
+  CONTAINER: versedle
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: CLI Scaleway
+        uses: scaleway/action-scw@v0
+        with:
+          save-config: true
+          access-key: ${{ secrets.SCW_ACCESS_KEY }}
+          secret-key: ${{ secrets.SCW_SECRET_KEY }}
+          default-project-id: ${{ secrets.SCW_DEFAULT_PROJECT_ID }}
+          default-organization-id: ${{ secrets.SCW_DEFAULT_ORGANIZATION_ID }}
+
+      # Une image par commit, dans le registre privé Scaleway.
+      - name: Image Docker
+        run: |
+          image="rg.$REGION.scw.cloud/${{ secrets.SCW_REGISTRY_NAMESPACE }}/versedle:${{ github.sha }}"
+          scw registry login region="$REGION"
+          docker build -t "$image" .
+          docker push "$image"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+
+      # Crée le conteneur au premier déploiement, sinon lui donne la nouvelle image, puis attend qu'il réponde.
+      # 0 instance sans visite (rien n'est facturé), 2 au plus pour plafonner la facture.
+      - id: deploy
+        name: Mise en production
+        run: |
+          # La console ne crée plus de namespace seul : on le crée au premier déploiement.
+          ns=$(scw container namespace list name="$CONTAINER" region="$REGION" -o json | jq -r --arg n "$CONTAINER" 'map(select(.name == $n))[0].id // empty')
+          if [ -z "$ns" ]; then
+            ns=$(scw container namespace create name="$CONTAINER" region="$REGION" --wait -o json | jq -r '.id')
+          fi
+          id=$(scw container container list namespace-id="$ns" name="$CONTAINER" region="$REGION" -o json | jq -r '.[0].id // empty')
+          if [ -z "$id" ]; then
+            id=$(scw container container create namespace-id="$ns" name="$CONTAINER" region="$REGION" \
+              image="$IMAGE" port=8080 min-scale=0 max-scale=2 \
+              memory-limit-bytes=536870912 mvcpu-limit=500 privacy=public https-connections-only=true \
+              -o json | jq -r '.id')
+          else
+            scw container container update "$id" region="$REGION" image="$IMAGE" -o json > /dev/null
+          fi
+          scw container container redeploy "$id" region="$REGION" -o json > /dev/null
+          sleep 10
+          for _ in $(seq 60); do
+            status=$(scw container container get "$id" region="$REGION" -o json | jq -r '.status')
+            [ "$status" = ready ] && break
+            [ "$status" = error ] && { scw container container get "$id" region="$REGION"; exit 1; }
+            sleep 5
+          done
+          [ "$status" = ready ] || { echo "Conteneur pas prêt après 5 min (statut : $status)"; exit 1; }
+          domain=$(scw container container get "$id" region="$REGION" -o json | jq -r '.domain_name')
+          echo "url=https://$domain" >> "$GITHUB_OUTPUT"
