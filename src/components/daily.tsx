@@ -30,8 +30,21 @@ export function loadPlay(slug: string, day: string): Play {
   }
 }
 
+// Next garde les pages visitées montées mais cachées (cacheComponents) : sans ce signal, l'historique ou la collection
+// réaffichés après une partie gagnée ailleurs montreraient encore l'état d'avant.
+let playsVersion = 0;
+const playsListeners = new Set<() => void>();
+const onPlays = (listener: () => void) => {
+  playsListeners.add(listener);
+  return () => void playsListeners.delete(listener);
+};
+/** À appeler dans tout composant qui lit les parties : il se redessine quand l'une d'elles change. */
+export const usePlays = () => useSyncExternalStore(onPlays, () => playsVersion, () => 0);
+
 export function savePlay(slug: string, day: string, play: Play) {
   localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+  playsVersion++;
+  playsListeners.forEach((listener) => listener());
 }
 
 export const loadStats = (slug: string, start: string, today: string) =>
@@ -59,6 +72,7 @@ export function Countdown({ lang }: { lang: Locale }) {
 export function TodayStatus({ slug, lang }: { slug: string; lang: Locale }) {
   const t = dictionaries[lang];
   const today = useToday();
+  usePlays();
   const { guesses, won } = today ? loadPlay(slug, today) : EMPTY;
   // Rien tant que la partie n'est pas commencée : « à jouer » sur chaque carte, c'est du bruit.
   if (!guesses.length) return null;
@@ -68,6 +82,7 @@ export function TodayStatus({ slug, lang }: { slug: string; lang: Locale }) {
 /** Parties, victoires, série en cours, meilleure série, essais moyens. */
 export function Stats({ slug, start, today, lang }: { slug: string; start: string; today: string; lang: Locale }) {
   const t = dictionaries[lang];
+  usePlays();
   const s = loadStats(slug, start, today);
   const items = [
     [s.played, t.stats.played],
