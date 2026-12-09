@@ -62,8 +62,8 @@ docs/xxx ─┘
 - **`main` est la production.** On n'y pousse jamais directement : tout passe par une pull request, et un merge sur `main` déploie le site.
 - **`dev` est la branche d'intégration.** Les branches de travail en partent et y reviennent par PR. Une PR `dev → main` part en production.
 - **Préfixes des branches de travail :** `feat/` pour une fonctionnalité, `fix/` pour un bug, `data/` pour une fiche ou un univers, `docs/` pour la documentation, `chore/` pour la maintenance.
-- **CI** (`.github/workflows/ci.yml`) : lint, types, tests et build, à chaque push sur une branche et sur chaque PR. Une PR ne peut être fusionnée que si la CI est verte.
-- **CD** (`.github/workflows/deploy.yml`) : à chaque merge sur `main`, la CI est rejouée, puis une image Docker du site (`Dockerfile`, serveur Next autonome) est poussée dans le registre Scaleway et mise en production sur Scaleway Serverless Containers (Paris). Le conteneur est créé au premier déploiement ; il s'éteint sans visite et monte à 2 instances au plus.
+- **CI** (`.github/workflows/ci.yml`) : lint, types, tests et build, sur chaque PR. Une PR ne peut être fusionnée que si la CI est verte et la branche à jour.
+- **CD** (`.github/workflows/deploy.yml`) : à chaque merge sur `main` (code déjà vérifié par la CI de la PR), une image Docker du site (`Dockerfile`, serveur Next autonome) est poussée dans le registre Scaleway et mise en production sur Scaleway Serverless Containers (Paris). Le conteneur est créé au premier déploiement ; il s'éteint sans visite et monte à 2 instances au plus. Seules les 5 dernières images sont gardées dans le registre.
 
 ### Mise en place (une seule fois)
 
