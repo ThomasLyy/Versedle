@@ -148,6 +148,11 @@ export function dailyShuffle<T>(list: T[], day: string): T[] {
 /** "AAAA-MM-JJ" et date réelle : refuse "2026-13-45" ou "2026-02-30", que la regex seule laisserait passer. */
 export const isDay = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
 
+/** Jour dont la réponse peut être donnée : depuis le lancement jusqu'à aujourd'hui, avec 5 min d'avance tolérées
+ * (une horloge de joueur un peu en avance demande le nouveau jour avant le serveur, juste avant minuit). */
+export const isPlayable = (day: string, start: string, now = new Date()) =>
+  isDay(day) && day >= start && day <= todayKey(new Date(now.getTime() + 5 * 60_000));
+
 const DAY = 86_400_000;
 /** Jours de `from` à `day` ("YYYY-MM-DD"), négatif si `day` est avant. */
 export const daysBetween = (from: string, day: string) => Math.round((Date.parse(day) - Date.parse(from)) / DAY);
