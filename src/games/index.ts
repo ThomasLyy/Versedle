@@ -5,14 +5,10 @@ import azurlane from "./azurlane/characters.json";
 import azurlaneSchedule from "./azurlane/schedule.json";
 import bleach from "./bleach/characters.json";
 import bleachSchedule from "./bleach/schedule.json";
-import dokkan from "./dokkan/characters.json";
-import dokkanSchedule from "./dokkan/schedule.json";
 import dragonBall from "./dragon-ball/characters.json";
 import dragonBallSchedule from "./dragon-ball/schedule.json";
 import fairyTail from "./fairy-tail/characters.json";
 import fairyTailSchedule from "./fairy-tail/schedule.json";
-import ffbe from "./ffbe/characters.json";
-import ffbeSchedule from "./ffbe/schedule.json";
 import fgo from "./fgo/characters.json";
 import fgoSchedule from "./fgo/schedule.json";
 import genshin from "./genshin/characters.json";
@@ -37,8 +33,6 @@ import pgr from "./pgr/characters.json";
 import pgrSchedule from "./pgr/schedule.json";
 import pokemon from "./pokemon/characters.json";
 import pokemonSchedule from "./pokemon/schedule.json";
-import raid from "./raid/characters.json";
-import raidSchedule from "./raid/schedule.json";
 import summonerswar from "./summonerswar/characters.json";
 import summonerswarSchedule from "./summonerswar/schedule.json";
 import umamusume from "./umamusume/characters.json";
@@ -66,9 +60,9 @@ const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "or
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Jeux prêts mais retirés du site : trop de portraits manquants (Dokkan, Nikke, FFBE, Raid) ou à remplacer (Bleach).
+// Univers prêts mais retirés du site : trop de portraits manquants (Nikke) ou à remplacer (Bleach).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["dokkan", "bleach", "nikke", "ffbe", "raid"]);
+const HIDDEN = new Set(["bleach", "nikke"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
@@ -162,7 +156,7 @@ const all: GameDef[] = [
       { key: "stage", label: { fr: "Stade de transformation", en: "Transformation stage" }, kind: "ordered" },
       { key: "arc", label: { fr: "1re apparition", en: "Debut" }, kind: "ordered" },
     ],
-    characters: dragonBall as GameDef["characters"], // Kami, Shu et Super C-17 sans portrait, cf. dokkan
+    characters: dragonBall as GameDef["characters"], // Kami, Shu et Super C-17 sans portrait : TypeScript déduit `image?: undefined`
     schedule: dragonBallSchedule,
   },
   {
@@ -249,28 +243,6 @@ const all: GameDef[] = [
     ],
     characters: bleach,
     schedule: bleachSchedule,
-  },
-  {
-    slug: "dokkan",
-    categories: ["video-game", "gacha"],
-    accent: "#ffa94d",
-    featured: ["Goku", "Vegeta", "Frieza", "Cell", "Broly"],
-    title: "Dragon Ball (Dokkan Battle)",
-    description: {
-      fr: "Trouve le personnage Dragon Ball du jour d'après ses cartes Dokkan Battle : séries, types, rareté.",
-      en: "Find today's Dragon Ball character from their Dokkan Battle cards: series, types, rarity.",
-    },
-    attributes: [
-      exact("series", "Séries", "Series"),
-      exact("types", "Types", "Types"),
-      exact("classes", "Classes", "Classes"),
-      exact("maxRarity", "Rareté max", "Max rarity"),
-      { key: "cards", label: { fr: "Nombre de cartes", en: "Cards" }, kind: "ordered" },
-      exact("fest", "Dokkan Fest", "Dokkan Fest"),
-    ],
-    // Persos sans portrait : TypeScript déduit `image?: undefined`, alors que la clé est juste absente du JSON.
-    characters: dokkan as GameDef["characters"],
-    schedule: dokkanSchedule,
   },
   {
     slug: "genshin",
@@ -502,42 +474,6 @@ const all: GameDef[] = [
     ],
     characters: hi3,
     schedule: hi3Schedule,
-  },
-  {
-    slug: "ffbe",
-    categories: ["video-game", "gacha"],
-    accent: "#7aa7ff",
-    featured: ["Rain", "Lasswell", "Fina", "Cloud", "Noctis"],
-    title: "Final Fantasy Brave Exvius",
-    description: find("l'unité", "unit"),
-    attributes: [
-      exact("origin", "Jeu d'origine", "Origin"),
-      GENDER,
-      exact("race", "Race", "Race"),
-      exact("baseRarity", "Rareté de base", "Base rarity"),
-      exact("maxRarity", "Rareté max", "Max rarity"),
-      ROLE,
-      exact("availability", "Disponibilité", "Availability"),
-    ],
-    characters: ffbe as GameDef["characters"], // portraits partiels, cf. pgr
-    schedule: ffbeSchedule,
-  },
-  {
-    slug: "raid",
-    categories: ["video-game", "gacha"],
-    accent: "#ff9a6b",
-    featured: ["Arbiter", "Kael", "Siphi the Lost Bride", "Duchess Lilitu", "Lord Shazar"],
-    title: "Raid: Shadow Legends",
-    description: find("le champion", "champion"),
-    attributes: [
-      FACTION,
-      exact("alliance", "Alliance", "Alliance"),
-      exact("affinity", "Affinité", "Affinity"),
-      ROLE,
-      exact("rarity", "Rareté", "Rarity"),
-    ],
-    characters: raid as GameDef["characters"], // portraits partiels, cf. pgr
-    schedule: raidSchedule,
   },
 ];
 

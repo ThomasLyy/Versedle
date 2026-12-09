@@ -21,7 +21,7 @@ L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (
 | Jeu vidéo | Pokémon et tous les gachas |
 | Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
 
-D'autres univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) en attendant leurs portraits : Bleach, Dokkan Battle, Nikke, FFBE et Raid.
+Deux univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) : Bleach (à refaire) et Nikke (portraits manquants).
 
 **Fonctionnalités :**
 - énigmes des jours passés rejouables ;
