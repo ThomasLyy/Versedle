@@ -1,0 +1,78 @@
+# Characterdle
+
+> Nom provisoire : voir `TODO.md`. Il n'est défini qu'à un seul endroit, `src/lib/site.ts`.
+
+**Un personnage à deviner chaque jour, dans chaque univers.** Jeux vidéo, anime, manga, gachas… et bientôt films et séries.
+
+Le principe s'inspire de Wordle. Tu proposes un personnage et chaque essai révèle une ligne d'indices qui le compare au personnage du jour :
+
+- vert : exact ;
+- orange : en partie ;
+- gris : inconnu ;
+- flèches : plus haut ou plus bas.
+
+L'énigme est la même pour tout le monde et change à minuit (heure de Paris). Pas de compte : la progression reste dans le navigateur.
+
+## Univers
+
+L'accueil les classe par ordre alphabétique et peut les filtrer par catégorie.
+
+| Catégorie | Univers |
+| --- | --- |
+| Anime / Manga | Dragon Ball Z · GT · Super, Fairy Tail, JoJo's Bizarre Adventure, My Hero Academia, Naruto, One Piece, Pokémon |
+| Jeu vidéo | Pokémon et tous les gachas |
+| Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
+
+D'autres univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) en attendant leurs portraits : Bleach, Dokkan Battle, Nikke, FFBE et Raid.
+
+**Fonctionnalités :**
+- énigmes des jours passés rejouables ;
+- statistiques et série de victoires par univers ;
+- partage sans divulgâcher ;
+- site en français et en anglais.
+- pages d'information : comment jouer, nouveautés, à propos, support, confidentialité, conditions.
+
+## Démarrer
+
+Prérequis : Node 22.18 ou plus récent.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test
+npm run lint
+npm run build    # vérifie aussi les calendriers
+```
+
+## Organisation
+
+| Chemin | Rôle |
+| --- | --- |
+| `src/games/index.ts` | Définition de chaque univers : catégories, indices, couleur, persos vedettes |
+| `src/games/<slug>/characters.json` | Fiches des personnages (générées, commitées) |
+| `src/games/<slug>/schedule.json` | Calendrier des réponses, tiré d'avance |
+| `public/characters/<slug>/` | Portraits (160 px, webp) |
+| `scripts/fetch-<slug>.mjs` | Téléchargement des données d'un univers depuis sa source |
+| `scripts/data/<slug>.mjs` | Univers écrits à la main (un perso par ligne) ; portraits récupérés par `scripts/fetch-curated.mjs` |
+| `src/lib/game.ts` | Moteur : comparaison des indices, calendrier, traductions |
+| `src/lib/pages.ts` | Textes des pages d'information et journal des nouveautés |
+| `src/lib/site.ts` | Nom et liens du site |
+
+**Données :**
+- `npm run data:<slug>` met à jour les fiches et les portraits d'un univers, puis prolonge son calendrier.
+- Les réponses sont tirées d'avance, et chaque personnage passe une fois par cycle.
+- Les jours passés ne changent jamais : un personnage ajouté n'apparaît que dans la suite.
+- Le build échoue s'il reste moins de 60 jours de calendrier.
+
+**Sources :**
+- PokeAPI et AniList.
+- Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS.
+- Les wikis Fandom, le wiki miHoYo et JoJo Wiki.
+
+## Contribuer
+
+Pour ajouter un univers, corriger une fiche ou proposer une idée, voir [CONTRIBUTING.md](CONTRIBUTING.md). La suite est décrite dans [ROADMAP.md](ROADMAP.md), le travail en cours dans [TODO.md](TODO.md).
+
+## Mentions
+
+Fan site non officiel et non commercial, sans lien avec les éditeurs, studios et auteurs cités. Personnages, noms et images © leurs ayants droit respectifs.
