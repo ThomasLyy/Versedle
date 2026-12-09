@@ -81,7 +81,8 @@ body {
   color: var(--color-ink);
 }
 @utility btn-accent {
-  background-color: var(--color-accent);
+  /* var(--accent) et non --color-accent : celle-ci est figée à la racine (jaune), pas sur la couleur posée par la page. */
+  background-color: var(--accent);
   color: var(--color-ink);
 }
 @utility btn-ghost {
