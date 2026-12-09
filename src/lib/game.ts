@@ -177,24 +177,28 @@ export function answerId(schedule: Schedule, day: string): string | undefined {
   return schedule.days[i % schedule.days.length];
 }
 
-/** Partie d'un jour : ids essayés dans l'ordre, trouvée ou non, jouée après coup (depuis l'historique) ou non. */
-export type Play = { guesses: string[]; won: boolean; late: boolean };
+/** Partie d'un jour : ids essayés dans l'ordre, trouvée ou non, jouée après coup (depuis l'historique) ou non.
+ * revealed : id de la réponse, si le joueur l'a fait révéler ; kept : il a choisi de la garder dans sa collection. */
+export type Play = { guesses: string[]; won: boolean; late: boolean; revealed?: string; kept?: boolean };
+
+/** Essais avant de proposer « Révéler la réponse ». */
+export const REVEAL_AFTER = 5;
 
 /** Bilan du joueur du jour `start` à `today` ; `load(day)` donne sa partie de ce jour-là. */
 export function playerStats(start: string, today: string, load: (day: string) => Play) {
   let played = 0, won = 0, total = 0, streak = 0, best = 0;
   const found: string[] = []; // collection : le dernier essai d'une partie gagnée est la réponse
   for (let day = start; day <= today; day = addDays(day, 1)) {
-    const { guesses, won: solved, late } = load(day);
+    const { guesses, won: solved, late, revealed, kept } = load(day);
     if (guesses.length) played++;
     if (solved) {
       won++;
       total += guesses.length;
       found.push(guesses.at(-1)!);
-    }
-    // Série : énigmes trouvées le jour même ; celle d'aujourd'hui, pas encore trouvée, ne la casse pas.
+    } else if (revealed && kept) found.push(revealed);
+    // Série : énigmes trouvées le jour même ; celle d'aujourd'hui, pas encore trouvée (ni révélée), ne la casse pas.
     if (solved && !late) best = Math.max(best, ++streak);
-    else if (day !== today) streak = 0;
+    else if (day !== today || revealed) streak = 0;
   }
   return { played, won, streak, best, average: won ? total / won : 0, found };
 }
