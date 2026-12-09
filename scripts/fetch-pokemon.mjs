@@ -26,6 +26,13 @@ const EGG_GROUPS = {
 const NONE = l("Aucun", "None");
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 
+const generations = new Map();
+/** Génération d'un groupe de versions (x-y → 6), une requête par groupe. */
+const generationOf = (url) => {
+  if (!generations.has(url)) generations.set(url, get(url).then((v) => ROMAN[v.generation.name.split("-")[1]]));
+  return generations.get(url);
+};
+
 const { results } = await get(`${API}/pokemon-species?limit=2000`);
 console.log(`${results.length} espèces, téléchargement…`);
 
@@ -47,9 +54,12 @@ const species = await pool(results, 12, async ({ url }) => {
   const variety = async (pokemonUrl, name) => {
     const p = await get(pokemonUrl);
     const types = p.types.sort((a, b) => a.slot - b.slot).map((t) => l(...TYPES[t.type.name]));
+    // Une forme (Méga, régionale) compte dans la génération de son jeu d'apparition : Méga-Altaria = 6, pas 3.
+    const form = name ? null : await get(p.forms[0].url);
     return {
       ...base,
-      name: name ?? named((await get(p.forms[0].url)).names, p.name),
+      ...(form && { generation: await generationOf(form.version_group.url) }),
+      name: name ?? named(form.names, p.name),
       type1: types[0],
       type2: types[1] ?? NONE,
       height: p.height / 10, // dm -> m
@@ -58,7 +68,7 @@ const species = await pool(results, 12, async ({ url }) => {
       image: p.sprites.other?.home?.front_default ?? p.sprites.other?.["official-artwork"]?.front_default ?? p.sprites.front_default,
     };
   };
-  // Méga-Évolutions et formes régionales : même espèce (génération, couleur, stade), types et gabarit propres.
+  // Méga-Évolutions et formes régionales : même espèce (couleur, stade), types, gabarit et génération propres.
   // Régionales : sans les Pokémon Dominants (totem) ni le Mode Transe ; Darumacho de Galar garde sa forme normale,
   // Tauros de Paldea ses trois races.
   const forms = s.varieties.filter(
