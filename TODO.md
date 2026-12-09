@@ -64,6 +64,16 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 ### Pokémon
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
+### Marvel et X-Men (`scripts/fetch-marvel.mjs`, source superhero-api)
+- [ ] Espèce « Inconnue » pour 95 persos sur 290, équipes « Aucune » pour un tiers : compléter à la main (table de corrections dans le script) ou remplacer ces colonnes.
+- [ ] Pas d'indice « 1re apparition » : l'année manque pour un tiers des persos dans la source.
+- [ ] Noms français : seuls les plus connus sont traduits (`FR` dans le script).
+- [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste (84 persos).
+
+### League of Legends (`scripts/fetch-lol.mjs`)
+- [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
+- [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
+
 ### Univers récents : à faire confirmer par des connaisseurs
 Catégories et valeurs posées sans relecture. Pour chacun, valider les catégories, puis relire `scripts/data/<slug>.mjs` ligne par ligne.
 

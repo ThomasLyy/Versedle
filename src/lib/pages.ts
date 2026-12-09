@@ -18,14 +18,14 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
     items: {
       fr: [
         "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).",
-        "Univers jeu vidéo, anime / manga et gacha, avec un filtre par catégorie et une recherche.",
+        "Univers jeu vidéo, anime / manga, gacha et comics, avec un filtre par catégorie et une recherche.",
         "Énigmes précédentes rejouables, statistiques et série de victoires par univers.",
         "Partage du résultat sans dévoiler la réponse.",
         "Site en français et en anglais.",
       ],
       en: [
         "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time).",
-        "Video game, anime / manga and gacha universes, with a category filter and a search bar.",
+        "Video game, anime / manga, gacha and comics universes, with a category filter and a search bar.",
         "Replayable past puzzles, stats and win streak for each universe.",
         "Share your result without spoiling the answer.",
         "Site available in French and English.",
@@ -136,7 +136,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
@@ -160,7 +160,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },
@@ -183,7 +183,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Signaler un problème ou proposer une idée",
           body: [
-            `Ouvre un ticket sur GitHub : ${issuesUrl}. Indique l'univers, la date de l'énigme et ce que tu attendais. Une capture d'écran aide beaucoup.`,
+            `Le plus simple : le formulaire « Signaler ou proposer » (lien en bas de page), qui prépare le ticket pour toi. Sinon, ouvre directement un ticket sur GitHub : ${issuesUrl}. Indique l'univers, la date de l'énigme et ce que tu attendais. Une capture d'écran aide beaucoup.`,
           ],
         },
         {
@@ -208,7 +208,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Report a problem or suggest an idea",
           body: [
-            `Open an issue on GitHub: ${issuesUrl}. Mention the universe, the puzzle date and what you expected. A screenshot helps a lot.`,
+            `The easiest way: the "Report or suggest" form (link at the bottom of the page), which prepares the issue for you. Or open an issue directly on GitHub: ${issuesUrl}. Mention the universe, the puzzle date and what you expected. A screenshot helps a lot.`,
           ],
         },
         {

@@ -21,6 +21,10 @@ import hsr from "./hsr/characters.json";
 import hsrSchedule from "./hsr/schedule.json";
 import jojo from "./jojo/characters.json";
 import jojoSchedule from "./jojo/schedule.json";
+import lol from "./lol/characters.json";
+import lolSchedule from "./lol/schedule.json";
+import marvel from "./marvel/characters.json";
+import marvelSchedule from "./marvel/schedule.json";
 import mha from "./my-hero-academia/characters.json";
 import mhaSchedule from "./my-hero-academia/schedule.json";
 import naruto from "./naruto/characters.json";
@@ -39,6 +43,8 @@ import umamusume from "./umamusume/characters.json";
 import umamusumeSchedule from "./umamusume/schedule.json";
 import wuwa from "./wuwa/characters.json";
 import wuwaSchedule from "./wuwa/schedule.json";
+import xmen from "./x-men/characters.json";
+import xmenSchedule from "./x-men/schedule.json";
 import zzz from "./zzz/characters.json";
 import zzzSchedule from "./zzz/schedule.json";
 
@@ -53,7 +59,6 @@ const FACTION = { key: "faction", label: { fr: "Faction", en: "Faction" }, kind:
 const PATCH = { key: "patch", label: { fr: "Patch", en: "Patch" }, kind: "ordered" } as const;
 const PLAYABLE = { fr: "Trouve le personnage jouable du jour.", en: "Find today's playable character." };
 const CLASS = { key: "class", label: { fr: "Classe", en: "Class" }, kind: "exact" } as const;
-const ROLE = { key: "role", label: { fr: "Rôle", en: "Role" }, kind: "exact" } as const;
 const TYPE = { key: "type", label: { fr: "Type", en: "Type" }, kind: "exact" } as const;
 const RANK = { key: "rank", label: { fr: "Rang", en: "Rank" }, kind: "exact" } as const;
 const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "ordered", unit: "cm" } as const;
@@ -474,6 +479,70 @@ const all: GameDef[] = [
     ],
     characters: hi3,
     schedule: hi3Schedule,
+  },
+  {
+    slug: "lol",
+    categories: ["video-game"],
+    accent: "#c8aa6e",
+    featured: ["Ahri", "Jinx", "Yasuo", "Lee Sin", "Lux"],
+    title: "League of Legends",
+    description: find("le champion", "champion"),
+    attributes: [
+      GENDER,
+      exact("positions", "Postes", "Positions"),
+      CLASS,
+      exact("range", "Portée", "Range"),
+      exact("resource", "Ressource", "Resource"),
+      exact("region", "Région", "Region"),
+      { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" },
+    ],
+    characters: lol,
+    schedule: lolSchedule,
+  },
+  // Marvel et X-Men : même source (superhero-api), espèce et équipes souvent absentes (TODO.md).
+  {
+    slug: "marvel",
+    categories: ["comics"],
+    accent: "#ff5f5f",
+    featured: ["Spider-Man", "Iron Man", "Captain America", "Thor", "Hulk"],
+    title: "Marvel",
+    description: {
+      fr: "Trouve le héros (ou le vilain) Marvel du jour parmi près de 300 personnages des comics.",
+      en: "Find today's Marvel hero (or villain) among nearly 300 comic book characters.",
+    },
+    attributes: [
+      GENDER,
+      exact("side", "Camp", "Side"),
+      exact("species", "Espèce", "Species"),
+      exact("teams", "Équipes", "Teams"),
+      HEIGHT,
+      { key: "weight", label: { fr: "Poids", en: "Weight" }, kind: "ordered", unit: "kg" },
+      exact("hair", "Cheveux", "Hair"),
+      exact("eyes", "Yeux", "Eyes"),
+    ],
+    characters: marvel,
+    schedule: marvelSchedule,
+  },
+  {
+    slug: "x-men",
+    categories: ["comics"],
+    accent: "#ffd23f",
+    featured: ["Wolverine", "Storm", "Cyclops", "Magneto", "Professor X"],
+    title: "X-Men",
+    description: {
+      fr: "Trouve le mutant du jour : X-Men, Confrérie, Club des Damnés et compagnie.",
+      en: "Find today's mutant: X-Men, Brotherhood, Hellfire Club and more.",
+    },
+    attributes: [
+      GENDER,
+      exact("side", "Camp", "Side"),
+      exact("teams", "Équipes mutantes", "Mutant teams"),
+      HEIGHT,
+      exact("hair", "Cheveux", "Hair"),
+      exact("eyes", "Yeux", "Eyes"),
+    ],
+    characters: xmen,
+    schedule: xmenSchedule,
   },
 ];
 

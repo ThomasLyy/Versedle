@@ -1,0 +1,18 @@
+name: Changer les indices d'un univers / Change a universe's clues
+description: Ajouter, retirer ou modifier une colonne d'indices. / Add, remove or change a clue column.
+labels: [indices]
+body:
+  - type: input
+    id: universe
+    attributes:
+      label: Univers / Universe
+      placeholder: Naruto
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Changement proposé / Suggested change
+      description: Quelle colonne, et pourquoi elle aiderait (ou gênerait) à raisonner. / Which column, and why it would help (or hurt) reasoning.
+    validations:
+      required: true

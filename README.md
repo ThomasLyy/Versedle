@@ -18,7 +18,8 @@ L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (
 | Catégorie | Univers |
 | --- | --- |
 | Anime / Manga | Dragon Ball Z · GT · Super, Fairy Tail, JoJo's Bizarre Adventure, My Hero Academia, Naruto, One Piece, Pokémon |
-| Jeu vidéo | Pokémon et tous les gachas |
+| Jeu vidéo | League of Legends, Pokémon et tous les gachas |
+| Comics | Marvel, X-Men |
 | Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
 
 Deux univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) : Bleach (à refaire) et Nikke (portraits manquants).
@@ -28,7 +29,8 @@ Deux univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) : Bl
 - statistiques et série de victoires par univers ;
 - partage sans divulgâcher ;
 - site en français et en anglais.
-- pages d'information : comment jouer, nouveautés, à propos, support, confidentialité, conditions.
+- pages d'information : comment jouer, nouveautés, à propos, support, confidentialité, conditions ;
+- formulaire « Signaler ou proposer » qui ouvre un ticket GitHub pré-rempli (`/feedback`).
 
 ## Démarrer
 
@@ -63,7 +65,7 @@ npm run build    # vérifie aussi les calendriers
 - Le build échoue s'il reste moins de 60 jours de calendrier.
 
 **Sources :**
-- PokeAPI et AniList.
+- PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, superhero-api.
 - Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS.
 - Les wikis Fandom, le wiki miHoYo et JoJo Wiki.
 

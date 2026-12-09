@@ -46,9 +46,13 @@ export const dictionaries = {
     attempts: (n: number) => plural(n, "essai"),
     legend: { correct: "Juste", partial: "En partie", wrong: "Faux", unknown: "Inconnu", arrows: "Plus haut / plus bas" },
     footer:
-      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn). Données : PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki.",
+      "Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, Riot Games). Données : PokeAPI, AniList, Data Dragon, Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, wikis Fandom, wiki miHoYo et JoJo Wiki. " +
+      SITE.name +
+      " n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc.",
     allGames: "← Tous les jeux",
     backHome: "← Accueil",
+    feedbackTitle: "Signaler ou proposer",
+    feedbackText: "Une fiche erronée, un bug, un univers à ajouter, des indices à revoir ou une idée : remplis ce formulaire, il ouvre un ticket sur le dépôt du projet.",
     gamesNav: "Jeux",
     gamesTitle: "Choisis ton univers",
     gamesText: (n: number) => `Une énigme par jour dans chacun des ${n} univers. Filtre par catégorie ou cherche ton préféré.`,
@@ -57,7 +61,7 @@ export const dictionaries = {
     searchPlaceholder: "Naruto, Genshin…",
     noResults: "Aucun univers ne correspond.",
     filter: "Filtrer par catégorie",
-    categories: { all: "Tout", "video-game": "Jeu vidéo", "anime-manga": "Anime / Manga", gacha: "Gacha" },
+    categories: { all: "Tout", "video-game": "Jeu vidéo", "anime-manga": "Anime / Manga", gacha: "Gacha", comics: "Comics" },
     typeName: "Tape un nom :",
     submit: "Valider",
     unknown: "Personnage inconnu.",
@@ -108,9 +112,13 @@ export const dictionaries = {
     attempts: (n: number) => plural(n, "guess", "guesses"),
     legend: { correct: "Right", partial: "Partly", wrong: "Wrong", unknown: "Unknown", arrows: "Higher / lower" },
     footer:
-      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn). Data: PokeAPI, AniList, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki.",
+      "Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Marvel, Riot Games). Data: PokeAPI, AniList, Data Dragon, Meraki Analytics, superhero-api, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, miHoYo wiki and JoJo Wiki. " +
+      SITE.name +
+      " isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
     allGames: "← All games",
     backHome: "← Home",
+    feedbackTitle: "Report or suggest",
+    feedbackText: "A wrong character sheet, a bug, a universe to add, clues to rethink or an idea: fill in this form, it opens an issue on the project repository.",
     gamesNav: "Games",
     gamesTitle: "Pick your universe",
     gamesText: (n: number) => `One puzzle a day in each of the ${n} universes. Filter by category or search for your favorite.`,
@@ -119,7 +127,7 @@ export const dictionaries = {
     searchPlaceholder: "Naruto, Genshin…",
     noResults: "No universe matches.",
     filter: "Filter by category",
-    categories: { all: "All", "video-game": "Video games", "anime-manga": "Anime / Manga", gacha: "Gacha" },
+    categories: { all: "All", "video-game": "Video games", "anime-manga": "Anime / Manga", gacha: "Gacha", comics: "Comics" },
     typeName: "Type a name:",
     submit: "Guess",
     unknown: "Unknown character.",
