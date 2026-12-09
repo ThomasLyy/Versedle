@@ -54,6 +54,7 @@ jobs:
       - id: deploy
         name: Mise en production
         run: |
+          set -o pipefail
           # La console ne crée plus de namespace seul : on le crée au premier déploiement.
           ns=$(scw container namespace list name="$CONTAINER" region="$REGION" -o json | jq -r --arg n "$CONTAINER" 'map(select(.name == $n))[0].id // empty')
           if [ -z "$ns" ]; then
@@ -63,7 +64,7 @@ jobs:
           if [ -z "$id" ]; then
             id=$(scw container container create namespace-id="$ns" name="$CONTAINER" region="$REGION" \
               image="$IMAGE" port=8080 min-scale=0 max-scale=2 \
-              memory-limit-bytes=536870912 mvcpu-limit=500 privacy=public https-connections-only=true \
+              memory-limit-bytes=1GB mvcpu-limit=560 privacy=public https-connections-only=true \
               -o json | jq -r '.id')
           else
             scw container container update "$id" region="$REGION" image="$IMAGE" -o json > /dev/null
