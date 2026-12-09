@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Avatar } from "@/components/character-game";
-import { loadPlay, Stats, useToday } from "@/components/daily";
+import { loadPlay, Stats, usePlays, useToday } from "@/components/daily";
 import { addDays, type Value } from "@/lib/game";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
@@ -12,6 +12,7 @@ type Person = { id: string; name: string; image?: Value };
 export function Archive({ slug, start, people, lang }: { slug: string; start: string; people: Person[]; lang: Locale }) {
   const t = dictionaries[lang];
   const today = useToday();
+  usePlays();
   if (!today) return <div aria-hidden className="h-40 bg-surface" />;
   const byId = new Map(people.map((p) => [p.id, p]));
   const days: string[] = [];
