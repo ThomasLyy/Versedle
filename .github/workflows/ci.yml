@@ -1,9 +1,16 @@
 name: CI
 
+# Toutes les branches de travail (dev, feat/*, fix/*…) et les pull requests.
+# main n'est pas listée ici : deploy.yml rappelle ce workflow avant de déployer.
 on:
   push:
-    branches: [main]
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
@@ -16,5 +23,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npx tsc --noEmit
       - run: npm test
       - run: npm run build

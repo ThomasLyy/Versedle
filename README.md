@@ -1,6 +1,4 @@
-# Characterdle
-
-> Nom provisoire : voir `TODO.md`. Il n'est défini qu'à un seul endroit, `src/lib/site.ts`.
+# Versedle
 
 **Un personnage à deviner chaque jour, dans chaque univers.** Jeux vidéo, anime, manga, gachas… et bientôt films et séries.
 
@@ -15,7 +13,7 @@ L'énigme est la même pour tout le monde et change à minuit (heure de Paris). 
 
 ## Univers
 
-L'accueil les classe par ordre alphabétique et peut les filtrer par catégorie.
+L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (`/games`), triée par ordre alphabétique, avec un filtre par catégorie et une recherche.
 
 | Catégorie | Univers |
 | --- | --- |
@@ -71,8 +69,10 @@ npm run build    # vérifie aussi les calendriers
 
 ## Contribuer
 
-Pour ajouter un univers, corriger une fiche ou proposer une idée, voir [CONTRIBUTING.md](CONTRIBUTING.md). La suite est décrite dans [ROADMAP.md](ROADMAP.md), le travail en cours dans [TODO.md](TODO.md).
+Le flux de travail : branches `feat/`, `fix/`… → PR vers `dev` → PR vers `main`. Un merge sur `main` déploie la production sur Vercel après la CI. Pour ajouter un univers, corriger une fiche ou proposer une idée, voir [CONTRIBUTING.md](CONTRIBUTING.md). La suite est décrite dans [ROADMAP.md](ROADMAP.md), le travail en cours dans [TODO.md](TODO.md).
 
 ## Mentions
 
 Fan site non officiel et non commercial, sans lien avec les éditeurs, studios et auteurs cités. Personnages, noms et images © leurs ayants droit respectifs.
+
+Code sous licence [MIT](LICENSE). La licence ne couvre ni les personnages ni les images.

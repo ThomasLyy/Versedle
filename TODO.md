@@ -4,21 +4,17 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 
 ## Identité
 
-- [ ] **Choisir le nom définitif** : Whodle ou Versedle (« Characterdle » est déjà pris par un autre jeu). Avant de trancher, vérifier :
-  - le nom de domaine (.com, .gg, .app) ;
-  - les marques (INPI, EUIPO) ;
-  - l'absence d'homonyme dans Google.
-
-  Ensuite :
-  - changer `SITE` dans `src/lib/site.ts`, `name` dans `package.json` et le titre du README ;
-  - renommer le dépôt GitHub (les anciennes URL redirigent).
+- [ ] **Nom Versedle** : réserver le nom de domaine (.com, .gg, .app) et vérifier les marques (INPI, EUIPO) avant la mise en ligne.
 - [ ] Logo et favicon (l'icône actuelle est la favicon par défaut de Next.js). Image de partage (Open Graph) par univers.
-- [ ] Licence : choisir celle du code (MIT ?) et ajouter `LICENSE`. Les conditions d'utilisation y renvoient déjà. Les images restent aux ayants droit.
 
 ## Avant la mise en ligne
 
 - [ ] Date de la 1re énigme : `START = "2026-12-01"` dans `scripts/schedule.mjs`, l'historique remonte jusque-là. Pour la changer, supprimer les `src/games/*/schedule.json` puis lancer `npm run schedule`. Possible seulement tant que le site n'est pas en ligne : ensuite, les jours passés sont figés.
-- [ ] Hébergement et domaine (Vercel ou autre). Mettre à jour la page Confidentialité si l'hébergeur ajoute de la mesure d'audience.
+- [ ] **Mettre en place la CD**, en suivant CONTRIBUTING.md (« Mise en place ») :
+  - créer le projet Vercel ;
+  - ajouter les 3 secrets GitHub ;
+  - brancher le domaine.
+  Mettre à jour la page Confidentialité si l'hébergeur ajoute de la mesure d'audience.
 - [ ] SEO :
   - `metadataBase`, `sitemap.xml`, `robots.txt` ;
   - `alternates` hreflang fr/en et URL canoniques ;

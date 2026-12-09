@@ -1,0 +1,38 @@
+name: Deploy
+
+# Chaque merge sur main : CI complète, puis mise en production sur Vercel.
+# Secrets à créer dans GitHub (Settings → Secrets and variables → Actions) :
+# VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID (voir CONTRIBUTING.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Jamais deux mises en production en même temps, et on ne coupe pas celle en cours.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npx vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: npx vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - id: deploy
+        run: echo "url=$(npx vercel@latest deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})" >> "$GITHUB_OUTPUT"
