@@ -1,0 +1,16 @@
+name: Bug
+description: Quelque chose ne marche pas. / Something is broken.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Que s'est-il passé ? / What happened?
+      description: Univers, date de l'énigme, ce que tu attendais. Une capture aide beaucoup. / Universe, puzzle date, what you expected. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Navigateur et appareil / Browser and device
+      placeholder: Chrome 140, Android

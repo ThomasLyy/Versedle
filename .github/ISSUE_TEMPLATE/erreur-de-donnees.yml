@@ -1,0 +1,29 @@
+name: Erreur dans une fiche / Wrong character data
+description: Une valeur fausse ou un portrait incorrect. / A wrong value or portrait.
+labels: [données]
+body:
+  - type: input
+    id: universe
+    attributes:
+      label: Univers / Universe
+      placeholder: One Piece
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Personnage / Character
+      placeholder: Roronoa Zoro
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Valeur actuelle → valeur attendue / Current → expected
+      placeholder: "Taille : 178 cm → 181 cm"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (lien) / Source (link)

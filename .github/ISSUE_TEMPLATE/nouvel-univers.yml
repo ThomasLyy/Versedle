@@ -1,0 +1,29 @@
+name: Proposer un univers / Suggest a universe
+description: Un jeu, un anime, une série… à ajouter. / A game, anime, series… to add.
+labels: [univers]
+body:
+  - type: input
+    id: universe
+    attributes:
+      label: Univers / Universe
+      placeholder: Star Wars
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Catégorie / Category
+      options: [Jeu vidéo / Video game, Anime / Manga, Gacha, Film / Série, Autre / Other]
+    validations:
+      required: true
+  - type: textarea
+    id: clues
+    attributes:
+      label: Indices proposés / Suggested clues
+      description: 5 à 8 caractéristiques qui permettent de raisonner. / 5 to 8 traits to reason with.
+      placeholder: "Espèce, affiliation, planète d'origine, 1re apparition…"
+  - type: input
+    id: source
+    attributes:
+      label: Source de données / Data source
+      description: API, wiki ou base de données qui liste les personnages. / API, wiki or database listing the characters.
