@@ -71,13 +71,17 @@ docs/xxx ─┘
    - Container Registry : créer un namespace **public** (gratuit jusqu'à 75 Go ; l'image ne contient aucun secret).
    - Serverless Containers : rien à faire. Le premier déploiement crée le namespace et le conteneur `versedle`.
    - IAM : créer une clé d'API pour le projet, et noter l'ID du projet et celui de l'organisation.
-2. **GitHub** (Settings → Secrets and variables → Actions) :
-   - secrets : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre).
+   - Domaine `versedle.net` (Domains and DNS) : un `ALIAS` sur la racine et un `CNAME` sur `www`, tous deux vers l'endpoint du conteneur (affiché dans la console après le 1er déploiement). Le déploiement suivant rattache les deux domaines au conteneur ; `www` redirige vers la racine (`next.config.ts`).
+2. **GitHub, environnement `production`** (Settings → Environments → production) :
+   - « Deployment branches » : `main` seulement ;
+   - secrets d'environnement : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre). Seul le déploiement depuis `main` peut les lire, pas la CI des autres branches.
    - Tout passe en secret : les logs des Actions sont publics sur un dépôt public, et seuls les secrets y sont masqués. Aucune valeur Scaleway ne doit apparaître dans le dépôt.
-3. **Règles de branche GitHub** (Settings → Rules → Rulesets), pour `main` et `dev` :
-   - exiger une pull request ;
-   - exiger le statut `check` ;
-   - bloquer les force push et la suppression.
+3. **Règles de branche GitHub** (Settings → Rules → Rulesets), une pour `main`, une pour `dev`, sans exception :
+   - exiger une pull request, avec les conversations résolues ;
+   - exiger le statut `check`, sur une branche à jour ;
+   - bloquer les force push et la suppression ;
+   - méthode de merge : **squash** vers `dev` (un commit par changement), **merge commit** de `dev` vers `main` (sinon les deux branches divergent).
+4. **Réglages du dépôt** : suppression auto des branches après merge ; Advanced Security → secret scanning et push protection (un push contenant une clé est refusé).
 
 ### Calendrier des énigmes
 

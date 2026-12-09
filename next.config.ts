@@ -21,6 +21,17 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Une seule adresse publique : www.versedle.net renvoie vers versedle.net.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.versedle.net" }],
+        destination: "https://versedle.net/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -4,7 +4,7 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 
 ## Identité
 
-- [ ] **Nom Versedle** : réserver le nom de domaine (.com, .gg, .app) et vérifier les marques (INPI, EUIPO) avant la mise en ligne.
+- [ ] **Nom Versedle** : domaine `versedle.net` pris chez Scaleway ; vérifier les marques (INPI, EUIPO) avant la mise en ligne.
 - [ ] Logo et favicon (l'icône actuelle est la favicon par défaut de Next.js). Image de partage (Open Graph) par univers.
 
 ## Avant la mise en ligne

@@ -19,6 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await lang();
   return {
+    metadataBase: new URL(SITE.url),
     title: { default: SITE.name, template: `%s · ${SITE.name}` },
     description: hasLocale(locale) ? dictionaries[locale].tagline : undefined,
   };
