@@ -29,9 +29,11 @@ const SPECIES = {
 };
 
 /** Équipes [texte cherché, fr, en?] reconnues dans le texte d'affiliation (y compris les anciennes : « formerly … »). */
-export const teamMatcher = (list) => {
+export const teamMatcher = (list, extra = {}) => {
   const teams = list.map(([match, fr, en = fr]) => ({ match, fr, en }));
-  return (h) => teams.filter((t) => h.connections.groupAffiliation.includes(t.match));
+  for (const m of Object.values(extra).flat())
+    if (!teams.some((t) => t.match === m)) throw new Error(`Équipe inconnue : ${m}`);
+  return (h) => teams.filter((t) => h.connections.groupAffiliation.includes(t.match) || extra[h.name]?.includes(t.match));
 };
 export const teamList = (teams) => (teams.length ? l(teams.map((t) => t.fr), teams.map((t) => t.en)) : l(["Aucune"], ["None"]));
 

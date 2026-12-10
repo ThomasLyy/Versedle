@@ -375,11 +375,14 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
               </li>
             </ul>
           </div>
-          <div className="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-color:var(--color-surface-2)_transparent] [scrollbar-width:thin]">
-            <table className="w-full border-separate border-spacing-1.5 text-center text-sm">
+          {/* relative : sinon les sr-only (absolute) des cellules sortent du défilement et élargissent la page sur mobile. */}
+          <div className="relative -mx-5 overflow-x-auto px-5 pb-2 [scrollbar-color:var(--color-surface-2)_transparent] [scrollbar-width:thin]">
+            {/* Écarts en bordures (4 px de chaque côté) et pas en border-spacing : deux cases voisines partagent le même bord,
+                l'écart reste de 8 px même quand les colonnes ont des largeurs fractionnaires. */}
+            <table className="w-full border-separate border-spacing-0 text-center text-sm">
               <thead>
                 <tr>
-                  <th scope="col" className="label px-2 pb-1 text-left text-xs text-muted">
+                  <th scope="col" className="label border-x-4 border-transparent pb-1 pl-3 pr-2 text-left text-xs text-muted">
                     {t.name}
                   </th>
                   {game.attributes.map((a) => (
@@ -397,8 +400,8 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
                     <tr key={index}>
                       <th
                         scope="row"
-                        className={`min-w-40 border-l-4 px-2 py-2 text-left font-bold ${
-                          index === answerIndex ? "border-accent bg-accent/15" : "border-transparent bg-surface"
+                        className={`min-w-40 border-4 border-ink bg-clip-padding px-2 py-2 pl-3 text-left font-bold ${
+                          index === answerIndex ? "bg-accent/15 shadow-[inset_4px_0_0_var(--accent)]" : "bg-surface"
                         }`}
                       >
                         <span className="flex items-center gap-3 pr-2">
@@ -412,7 +415,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
                         return (
                           <td
                             key={a.key}
-                            className={`h-16 min-w-20 px-2 py-1.5 font-semibold leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
+                            className={`h-[4.5rem] min-w-20 border-4 border-ink bg-clip-padding px-2 py-1.5 font-semibold leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
                             style={{ "--i": i } as React.CSSProperties}
                           >
                             {format(c[a.key], a.unit, lang)}
