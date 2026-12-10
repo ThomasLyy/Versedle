@@ -44,11 +44,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={locale} className={`${shoulders.variable} ${barlow.variable} h-full antialiased`}>
       {/* Des extensions (antivirus…) injectent des attributs sur <body> avant React. */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
-        <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 pt-4">
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-4 sm:gap-4">
           <Link href={`/${locale}`} aria-label={SITE.name} className="flex min-h-11 items-center">
             <Wordmark />
           </Link>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 sm:gap-5">
             <Link href={`/${locale}/games`} className={nav}>
               {t.gamesNav}
             </Link>

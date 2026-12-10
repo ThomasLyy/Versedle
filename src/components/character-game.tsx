@@ -375,7 +375,8 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
               </li>
             </ul>
           </div>
-          <div className="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-color:var(--color-surface-2)_transparent] [scrollbar-width:thin]">
+          {/* relative : sinon les sr-only (absolute) des cellules sortent du défilement et élargissent la page sur mobile. */}
+          <div className="relative -mx-5 overflow-x-auto px-5 pb-2 [scrollbar-color:var(--color-surface-2)_transparent] [scrollbar-width:thin]">
             <table className="w-full border-separate border-spacing-1.5 text-center text-sm">
               <thead>
                 <tr>
