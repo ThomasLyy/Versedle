@@ -10,6 +10,8 @@ export type Attribute = {
   // ordered : nombres ou chaînes triables ("2024-03", "2.10"), avec indice ↑/↓.
   kind: "exact" | "ordered";
   unit?: string;
+  // Valeur juste, mais dans cet autre indice de la réponse → « en partie » (type 1 de la proposition = type 2 de la réponse).
+  partialWith?: string;
 };
 
 /** Calendrier des réponses (scripts/schedule.mjs) : days[0] tombe le jour `start`. Ids = noms anglais. */
@@ -89,6 +91,7 @@ export function compare(attr: Attribute, guess: Record<string, Value>, answer: R
     return common ? "partial" : "wrong";
   }
   if (g === a) return "correct";
+  if (attr.partialWith && g === answer[attr.partialWith]) return "partial";
   // Une valeur hors échelle (« Nukenin » face à « 3 · Jônin ») n'a ni plus ni moins : simplement faux.
   if (attr.kind === "ordered" && orderable(a) && orderable(g)) return order(a, g) > 0 ? "higher" : "lower";
   return "wrong";

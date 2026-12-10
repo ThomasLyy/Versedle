@@ -92,8 +92,8 @@ const all: GameDef[] = [
       en: "Find today's Pokémon among all 1025 from 9 generations, plus Mega Evolutions and regional forms.",
     },
     attributes: [
-      { key: "type1", label: { fr: "Type 1", en: "Type 1" }, kind: "exact" },
-      { key: "type2", label: { fr: "Type 2", en: "Type 2" }, kind: "exact" },
+      { key: "type1", label: { fr: "Type 1", en: "Type 1" }, kind: "exact", partialWith: "type2" },
+      { key: "type2", label: { fr: "Type 2", en: "Type 2" }, kind: "exact", partialWith: "type1" },
       { key: "generation", label: { fr: "Génération", en: "Generation" }, kind: "ordered" },
       { key: "color", label: { fr: "Couleur", en: "Color" }, kind: "exact" },
       { key: "eggGroups", label: { fr: "Groupes d'œufs", en: "Egg groups" }, kind: "exact" },
