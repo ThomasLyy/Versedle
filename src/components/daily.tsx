@@ -60,10 +60,10 @@ export const loadStats = (slug: string, start: string, today: string) =>
 export const loadCollection = (slug: string, start: string, today: string) => new Set(loadStats(slug, start, today).found);
 
 /** « 04:12:09 » avant minuit à Paris ; rien côté serveur. */
-export function Countdown({ lang }: { lang: Locale }) {
+export function Countdown({ lang, stacked = false }: { lang: Locale; stacked?: boolean }) {
   const left = useSyncExternalStore(everySecond, () => secondsUntilNextPuzzle(), () => null);
   return (
-    <p className="label flex items-baseline gap-2 text-muted">
+    <p className={`label flex text-muted ${stacked ? "flex-col gap-0.5" : "items-baseline gap-2"}`}>
       {dictionaries[lang].nextIn}
       <time className="headline text-2xl text-text tabular-nums" suppressHydrationWarning>
         {left === null

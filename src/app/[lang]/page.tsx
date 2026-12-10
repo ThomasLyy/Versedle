@@ -34,7 +34,8 @@ export default async function Home() {
             <Link href={`/${locale}/games`} className="btn btn-brand">
               {t.start} <span aria-hidden>▶</span>
             </Link>
-            <Countdown lang={locale} />
+            {/* Libellé au-dessus : sur une ligne, le compte à rebours ne tient pas à côté du bouton et passe seul en dessous. */}
+            <Countdown lang={locale} stacked />
           </div>
         </div>
         <SelectScreen pool={pool} lang={locale} />
