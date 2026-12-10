@@ -2,6 +2,7 @@
 // Deux univers à partir de la même source : tout Marvel, et le sous-ensemble mutant.
 import { MARVEL } from "./data/comics-powers.mjs";
 import { MARVEL_SPECIES } from "./data/comics-species.mjs";
+import { MARVEL_TEAMS } from "./data/comics-teams.mjs";
 import { save } from "./lib.mjs";
 import { heroes, resize, sheets, teamList, teamMatcher } from "./superhero.mjs";
 
@@ -42,7 +43,7 @@ const teamsOf = teamMatcher([
   ["Defenders", "Défenseurs", "Defenders"], ["S.H.I.E.L.D.", "S.H.I.E.L.D."], ["Hydra", "Hydra"], ["Thunderbolts", "Thunderbolts"],
   ["Inhumans", "Inhumains", "Inhumans"], ["Sinister Six", "Les Six Sinistres", "Sinister Six"], ["Masters of Evil", "Maîtres du mal", "Masters of Evil"],
   ["Illuminati", "Illuminati"],
-]);
+], MARVEL_TEAMS);
 const MUTANT_TEAMS = new Set(["X-Men", "X-Force", "X-Factor", "New Mutants", "Excalibur", "Brotherhood", "Hellfire Club", "Marauders", "Morlocks", "Horsemen", "Acolytes"]);
 
 const sheet = sheets(all, FR, MARVEL, MARVEL_SPECIES);
