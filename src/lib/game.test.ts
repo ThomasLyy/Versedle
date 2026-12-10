@@ -25,6 +25,17 @@ const num: Attribute = { key: "h", label: "Taille", kind: "ordered" };
 const exact: Attribute = { key: "t", label: "Type", kind: "exact" };
 const a = { name: "A", h: 2, t: "Feu" };
 
+test("compare : partialWith, le type 1 proposé est le type 2 de la réponse", () => {
+  const t1: Attribute = { key: "t1", label: "Type 1", kind: "exact", partialWith: "t2" };
+  const t2: Attribute = { key: "t2", label: "Type 2", kind: "exact", partialWith: "t1" };
+  const answer = { name: "A", t1: "Eau", t2: "Vol" };
+  assert.equal(compare(t1, { name: "B", t1: "Vol", t2: "Aucun" }, answer), "partial");
+  assert.equal(compare(t2, { name: "B", t1: "Plante", t2: "Eau" }, answer), "partial");
+  assert.equal(compare(t1, { name: "B", t1: "Eau", t2: "Aucun" }, answer), "correct");
+  assert.equal(compare(t2, { name: "B", t1: "Eau", t2: "Aucun" }, answer), "wrong");
+  assert.equal(compare(t1, { name: "B", t1: "Feu", t2: "Aucun" }, answer), "wrong");
+});
+
 test("compare", () => {
   assert.equal(compare(num, { name: "B", h: 1, t: "Eau" }, a), "higher");
   assert.equal(compare(num, { name: "B", h: 3, t: "Eau" }, a), "lower");
