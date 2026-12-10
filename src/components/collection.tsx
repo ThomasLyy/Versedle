@@ -25,7 +25,7 @@ export function CollectionIndex({ universes, lang }: { universes: Universe[]; la
   if (!today) return <Placeholder className="h-96" />;
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {universes.map((u) => {
         const n = loadCollection(u.slug, u.start, today).size;
         return (
