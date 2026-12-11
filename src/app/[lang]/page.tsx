@@ -3,7 +3,7 @@ import { lang } from "next/root-params";
 import { Countdown } from "@/components/daily";
 import { SelectScreen, type Face } from "@/components/select-screen";
 import { games } from "@/games";
-import { featuredCharacters } from "@/lib/game";
+import { featuredCharacters, localize } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
 // Tout est calculé depuis `games` : ajouter ou retirer un jeu ne demande rien ici.
@@ -13,7 +13,7 @@ export default async function Home() {
   const locale = (await lang()) as Locale; // validé par le layout
   const t = dictionaries[locale];
   // Tous les persos vedettes : l'écran de sélection en tire 18 par jour.
-  const pool: Face[] = games.flatMap((g) => featuredCharacters(g, locale).map((f) => ({ ...f, accent: g.accent, game: g.title, slug: g.slug })));
+  const pool: Face[] = games.flatMap((g) => featuredCharacters(g, locale).map((f) => ({ ...f, accent: g.accent, game: localize(g.title, locale), slug: g.slug })));
   // Aperçu de la collection : le 1er perso vedette de quelques univers.
   const faces = games.flatMap((g) => featuredCharacters(g, locale).slice(0, 1));
 

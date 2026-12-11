@@ -4,7 +4,7 @@ import { TodayStatus } from "@/components/daily";
 import { GameGrid } from "@/components/game-grid";
 import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
-import { featuredCharacters } from "@/lib/game";
+import { featuredCharacters, localize } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata() {
@@ -25,7 +25,7 @@ export default async function GamesPage() {
           const face = featuredCharacters(g, locale)[0];
           return {
             slug: g.slug,
-            title: g.title,
+            title: localize(g.title, locale),
             categories: g.categories,
             card: (
               // Panneau d'écran de sélection : tranche à la couleur du jeu, portrait à droite.
@@ -49,7 +49,7 @@ export default async function GamesPage() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col gap-1">
-                    <h2 className="headline text-4xl">{g.title}</h2>
+                    <h2 className="headline text-4xl">{localize(g.title, locale)}</h2>
                     <span className="label text-xs text-accent">{t.characters(g.characters.length)}</span>
                     <TodayStatus slug={g.slug} lang={locale} />
                   </div>

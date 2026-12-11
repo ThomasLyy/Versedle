@@ -15,7 +15,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]">) {
   const game = getGame((await params).game);
-  return { title: game?.title, description: game && localize(game.description, (await lang()) as Locale) };
+  const locale = (await lang()) as Locale;
+  return { title: game && localize(game.title, locale), description: game && localize(game.description, locale) };
 }
 
 // params est lu dans GameContent, sous Suspense : le reste de la page est partagé entre jeux (navigation instantanée).
