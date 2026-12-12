@@ -5,13 +5,21 @@ import { issuesUrl, SITE } from "./site";
 export type Block = string | { list: string[] };
 export type InfoContent = { title: string; intro: string; sections: { heading: string; body: Block[] }[] };
 
-export const infoPages = ["how-to-play", "about", "updates", "support", "privacy", "terms"] as const;
+export const infoPages = ["how-to-play", "about", "updates", "support", "privacy", "terms", "copyright"] as const;
 export type InfoPage = (typeof infoPages)[number];
 
 const N = SITE.name;
 
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
+  {
+    date: "2026-12-11",
+    title: { fr: "Réclamation", en: "Copyright claims" },
+    items: {
+      fr: ["Nouvelle page Réclamation pour les ayants droit."],
+      en: ["New Copyright claims page for rights holders."],
+    },
+  },
   {
     date: "2026-12-01",
     title: { fr: "Lancement", en: "Launch" },
@@ -138,13 +146,13 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
         {
           heading: "Crédits",
-          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
+          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
         },
         {
           heading: "Open source",
@@ -166,13 +174,13 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },
         {
           heading: "Credits",
-          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
+          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
         },
         {
           heading: "Open source",
@@ -204,11 +212,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
               "L'énigme n'a pas changé ? Elle change à minuit, heure de Paris : recharge la page.",
             ] },
           ],
-        },
-        {
-          heading: "Ayants droit",
-          body: ["Si tu représentes un ayant droit et souhaites qu'un contenu soit retiré, ouvre un ticket : il sera traité en priorité."],
-        },
+        }
       ],
     },
     en: {
@@ -229,28 +233,33 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
               "Puzzle didn't change? It changes at midnight, Paris time: reload the page.",
             ] },
           ],
-        },
-        {
-          heading: "Rights holders",
-          body: ["If you represent a rights holder and want content removed, open an issue: it will be handled first."],
-        },
+        }
       ],
     },
   },
   privacy: {
     fr: {
       title: "Confidentialité",
-      intro: `${N} ne demande ni compte, ni e-mail, ni aucune donnée personnelle.`,
+      intro: `${N} ne demande ni compte ni e-mail, et ne mesure sa fréquentation qu'avec ton accord.`,
       sections: [
         {
           heading: "Ce qui est enregistré",
           body: [
-            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à nos serveurs. Ton choix sur les cookies y est aussi gardé, pendant 6 mois. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
           ],
         },
         {
           heading: "Cookies et mesure d'audience",
-          body: ["Aucun cookie publicitaire, aucun traceur, aucun outil de mesure d'audience."],
+          body: [
+            "Aucun cookie publicitaire. Si tu l'acceptes, et seulement dans ce cas, nous utilisons Google Analytics 4 pour savoir combien de personnes jouent et à quels univers :",
+            { list: [
+              "Ce qui est mesuré : pages vues, provenance de la visite, type d'appareil et de navigateur, pays ou ville approximatifs, parties commencées, trouvées, révélées ou partagées, avec l'univers et le nombre d'essais.",
+              "Cookies déposés : _ga et _ga_…, un identifiant aléatoire gardé 13 mois au plus.",
+              "Destinataire : Google, qui peut traiter ces données hors de l'Union européenne, notamment aux États-Unis. Les fonctions publicitaires sont désactivées.",
+              "Si tu refuses : rien n'est chargé ni envoyé à Google, et le jeu fonctionne pareil.",
+            ] },
+            "Tu peux changer d'avis à tout moment avec le lien « Cookies » en bas de page. Refuser arrête la mesure et efface ces cookies.",
+          ],
         },
         {
           heading: "Hébergement",
@@ -266,17 +275,26 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
     },
     en: {
       title: "Privacy",
-      intro: `${N} asks for no account, no email and no personal data.`,
+      intro: `${N} asks for no account and no email, and only measures its traffic with your consent.`,
       sections: [
         {
           heading: "What is stored",
           body: [
-            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
+            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to our servers. Your cookie choice is kept there too, for 6 months. You can erase them at any time by clearing the site's data in your browser.",
           ],
         },
         {
           heading: "Cookies and analytics",
-          body: ["No advertising cookies, no trackers, no analytics."],
+          body: [
+            "No advertising cookies. If you accept, and only then, we use Google Analytics 4 to know how many people play and which universes they pick:",
+            { list: [
+              "What is measured: page views, where the visit came from, device and browser type, approximate country or city, games started, found, revealed or shared, with the universe and the number of guesses.",
+              "Cookies set: _ga and _ga_…, a random identifier kept for 13 months at most.",
+              "Recipient: Google, which may process this data outside the European Union, including in the United States. Advertising features are turned off.",
+              "If you refuse: nothing is loaded from or sent to Google, and the game works the same.",
+            ] },
+            "You can change your mind at any time with the \"Cookies\" link at the bottom of the page. Refusing stops the measurement and deletes these cookies.",
+          ],
         },
         {
           heading: "Hosting",
@@ -305,7 +323,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Propriété intellectuelle",
           body: [
-            "Fan site non officiel, sans lien avec les éditeurs, studios et auteurs cités. Les noms, personnages et images appartiennent à leurs ayants droit respectifs et sont utilisés à titre non commercial, pour un usage de fan. Sur simple demande d'un ayant droit (page Support), le contenu concerné est retiré.",
+            "Fan site non officiel, sans lien avec les éditeurs, studios et auteurs cités. Les noms, personnages et images appartiennent à leurs ayants droit respectifs et sont utilisés à titre non commercial, pour un usage de fan. Sur simple demande d'un ayant droit (page Réclamation), le contenu concerné est retiré.",
             `Le code source de ${N} est publié sur GitHub sous licence MIT. Elle ne couvre que le code, pas les personnages ni les images.`,
           ],
         },
@@ -332,7 +350,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Intellectual property",
           body: [
-            "Unofficial fan site, not affiliated with the publishers, studios and authors mentioned. Names, characters and images belong to their respective owners and are used non-commercially, as fan use. On request from a rights holder (Support page), the content concerned is removed.",
+            "Unofficial fan site, not affiliated with the publishers, studios and authors mentioned. Names, characters and images belong to their respective owners and are used non-commercially, as fan use. On request from a rights holder (Copyright claims page), the content concerned is removed.",
             `${N}'s source code is published on GitHub under the MIT license. It covers the code only, not the characters or images.`,
           ],
         },
@@ -343,6 +361,56 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Changes",
           body: ["These terms may be updated; the online version applies."],
+        },
+      ],
+    },
+  },
+  copyright: {
+    fr: {
+      title: "Réclamation",
+      intro: `Tu représentes un ayant droit et un contenu de ${N} te pose problème ? Il sera retiré.`,
+      sections: [
+        {
+          heading: "Notre démarche",
+          body: [
+            `${N} est un fan site non officiel, gratuit, sans publicité et sans but commercial. Les noms, personnages et images appartiennent à leurs ayants droit respectifs ; ils ne sont utilisés que pour faire vivre le jeu.`,
+          ],
+        },
+        {
+          heading: "Faire une réclamation",
+          body: [
+            `Ouvre un ticket sur GitHub : ${issuesUrl}, avec le titre « Réclamation ». Indique :`,
+            { list: [
+              "l'ayant droit que tu représentes ;",
+              "le contenu concerné (univers, personnage, image) ou son adresse sur le site ;",
+              "ce que tu demandes : retrait d'une image, d'un personnage ou d'un univers entier.",
+            ] },
+            "Les réclamations sont traitées en priorité : le contenu est retiré dès la demande vérifiée, sans discussion.",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "Copyright claims",
+      intro: `Do you represent a rights holder with a concern about content on ${N}? It will be removed.`,
+      sections: [
+        {
+          heading: "Our approach",
+          body: [
+            `${N} is an unofficial fan site: free, ad-free and non-commercial. Names, characters and images belong to their respective owners; they are used only to make the game work.`,
+          ],
+        },
+        {
+          heading: "Filing a claim",
+          body: [
+            `Open an issue on GitHub: ${issuesUrl}, titled "Copyright claim". Include:`,
+            { list: [
+              "the rights holder you represent;",
+              "the content concerned (universe, character, image) or its address on the site;",
+              "what you request: removal of an image, a character or a whole universe.",
+            ] },
+            "Claims are handled first: the content is removed as soon as the request is verified, no questions asked.",
+          ],
         },
       ],
     },

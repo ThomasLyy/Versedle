@@ -23,7 +23,7 @@ export type Category = (typeof categories)[number];
 
 export type GameDef = {
   slug: string;
-  title: string;
+  title: Localized<string>;
   categories: Category[];
   /** Couleur d'accent de la page du jeu (texte foncé dessus : rester clair). */
   accent: string;
@@ -56,7 +56,7 @@ export function localize<T extends Value>(v: Localized<T>, lang: Locale): T {
 export function localizeGame(def: GameDef, lang: Locale): Game {
   return {
     slug: def.slug,
-    title: def.title,
+    title: localize(def.title, lang),
     accent: def.accent,
     description: localize(def.description, lang),
     attributes: def.attributes.map((a) => ({ ...a, label: localize(a.label, lang) })),

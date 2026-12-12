@@ -1,14 +1,16 @@
 import type { NextConfig } from "next";
 
 // Pages prérendues : pas de nonce possible, d'où 'unsafe-inline' pour les scripts d'hydratation de Next.
-// Rien d'externe n'est chargé (polices et portraits servis par le site), donc tout le reste se limite à 'self'.
+// Polices et portraits sont servis par le site : tout se limite à 'self', sauf Google Analytics quand il est configuré.
+// Domaines : https://developers.google.com/tag-platform/security/guides/csp
+const ga = (hosts: string) => (process.env.NEXT_PUBLIC_GA_ID ? ` ${hosts}` : "");
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}${ga("https://*.googletagmanager.com")}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `img-src 'self' data:${ga("https://*.google-analytics.com https://*.googletagmanager.com")}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${ga("https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com")}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -8,6 +8,7 @@ import { Countdown } from "@/components/daily";
 import { games, getGame } from "@/games";
 import { featuredCharacters, localize, localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export function generateStaticParams() {
   return games.map((g) => ({ game: g.slug }));
@@ -15,7 +16,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]">) {
   const game = getGame((await params).game);
-  return { title: game?.title, description: game && localize(game.description, (await lang()) as Locale) };
+  const locale = (await lang()) as Locale;
+  if (!game) return {};
+  return {
+    title: dictionaries[locale].gameTitle(localize(game.title, locale)),
+    description: localize(game.description, locale),
+    alternates: alternates(locale, `/${game.slug}`),
+  };
 }
 
 // params est lu dans GameContent, sous Suspense : le reste de la page est partagé entre jeux (navigation instantanée).

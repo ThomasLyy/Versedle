@@ -5,16 +5,13 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 ## Identité
 
 - [ ] **Nom Versedle** : domaine `versedle.net` pris chez Scaleway ; vérifier les marques (INPI, EUIPO) avant la mise en ligne.
-- [ ] Logo et favicon (l'icône actuelle est la favicon par défaut de Next.js). Image de partage (Open Graph) par univers.
+- [ ] Logo et favicon (l'icône actuelle est la favicon par défaut de Next.js).
 
 ## Avant la mise en ligne
 
 - [ ] Date de la 1re énigme : `START = "2026-12-01"` dans `scripts/schedule.mjs`, l'historique remonte jusque-là. Pour la changer, supprimer les `src/games/*/schedule.json` puis lancer `npm run schedule`. Possible seulement tant que le site n'est pas en ligne : ensuite, les jours passés sont figés.
-- [ ] SEO :
-  - `sitemap.xml`, `robots.txt` ;
-  - `alternates` hreflang fr/en et URL canoniques ;
-  - données structurées (JSON-LD `WebSite`) ;
-  - titres des pages univers orientés recherche (« Naruto : devine le personnage du jour »).
+- [ ] Google Search Console : valider le domaine (enregistrement DNS TXT) et envoyer `https://versedle.net/sitemap.xml`.
+- [ ] Google Analytics : créer la propriété GA4, ajouter le secret GitHub `GA_ID` (CONTRIBUTING.md), puis déclarer les dimensions personnalisées `universe` et `attempts`.
 - [ ] Jouer une partie complète sur chaque univers sur mobile : jour même, puis un jour passé via l'historique. Vérifier stats, série et partage.
 - [ ] Les valeurs « Inconnu / Unknown » donnent une case neutre au lieu de verte. Vérifier que c'est voulu partout :
   - Arknights: genre, race, nation;
@@ -127,4 +124,4 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Les 47 fichiers sont choisis (`IMAGES` dans `dragon-ball.mjs`), mais le wiki répond 403 aux téléchargements par script.
   - En attendant, les portraits viennent d'AniList : Trunks et Trunks du futur ont le même, toutes les formes d'un perso aussi.
   - Kami, Shu et Super C-17 n'ont pas de portrait.
-- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214). Bleach est à remplacer ou à supprimer.
+- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214) et tous ceux de Terre du Milieu (`npm run data:middle-earth`) ; à sa sortie, l'annoncer dans `changelog` (`src/lib/pages.ts`). Bleach est à remplacer ou à supprimer.

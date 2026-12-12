@@ -27,6 +27,8 @@ import lol from "./lol/characters.json" with { type: "json" };
 import lolSchedule from "./lol/schedule.json" with { type: "json" };
 import marvel from "./marvel/characters.json" with { type: "json" };
 import marvelSchedule from "./marvel/schedule.json" with { type: "json" };
+import middleEarth from "./middle-earth/characters.json" with { type: "json" };
+import middleEarthSchedule from "./middle-earth/schedule.json" with { type: "json" };
 import mha from "./my-hero-academia/characters.json" with { type: "json" };
 import mhaSchedule from "./my-hero-academia/schedule.json" with { type: "json" };
 import naruto from "./naruto/characters.json" with { type: "json" };
@@ -75,9 +77,9 @@ const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "or
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Univers prêts mais retirés du site : trop de portraits manquants (Nikke) ou à remplacer (Bleach).
+// Univers prêts mais retirés du site : trop de portraits manquants (Nikke, Terre du Milieu) ou à remplacer (Bleach).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["bleach", "nikke"]);
+const HIDDEN = new Set(["bleach", "middle-earth", "nikke"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
@@ -633,12 +635,37 @@ const all: GameDef[] = [
     characters: starWars,
     schedule: starWarsSchedule,
   },
+  // Terre du Milieu : les 6 films de Peter Jackson, persos écrits à la main (scripts/data/middle-earth.mjs), portraits des wikis Fandom.
+  {
+    slug: "middle-earth",
+    categories: ["film-series"],
+    accent: "#c9a227",
+    featured: ["Gandalf", "Frodo Baggins", "Aragorn", "Gollum", "The Balrog"],
+    title: { fr: "Terre du Milieu", en: "Middle-earth" },
+    description: {
+      fr: "Trouve le personnage du jour de la Terre du Milieu : la trilogie du Hobbit et celle du Seigneur des Anneaux.",
+      en: "Find today's Middle-earth character: The Hobbit and The Lord of the Rings film trilogies.",
+    },
+    attributes: [
+      GENDER,
+      exact("race", "Race", "Race"),
+      exact("affiliations", "Affiliations", "Affiliations"),
+      exact("family", "Famille", "Family"),
+      exact("weapons", "Armes", "Weapons"),
+      { key: "born", label: { fr: "Né au", en: "Born in" }, kind: "ordered" },
+      { key: "debut", label: { fr: "1re apparition", en: "First appearance" }, kind: "ordered" },
+    ],
+    characters: middleEarth,
+    schedule: middleEarthSchedule,
+  },
 ];
 
 /** Tous les univers, masqués compris : le calendrier (scripts/schedule.mjs) en a besoin pour écarter les jumeaux. */
 export const allGames = all;
 
+// Pas de localize() ici : les scripts Node chargent ce fichier sans l'alias « @/ ».
+const frTitle = (g: GameDef) => (typeof g.title === "string" ? g.title : g.title.fr);
 // Ordre alphabétique partout (accueil, filtres) : l'ordre du tableau ci-dessus n'a pas d'importance.
-export const games = all.filter((g) => !HIDDEN.has(g.slug)).sort((x, y) => x.title.localeCompare(y.title, "fr"));
+export const games = all.filter((g) => !HIDDEN.has(g.slug)).sort((x, y) => frTitle(x).localeCompare(frTitle(y), "fr"));
 
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);

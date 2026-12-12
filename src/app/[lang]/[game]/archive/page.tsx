@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Archive } from "@/components/archive";
 import { BackLink, PageHeader } from "@/components/ui";
 import { games, getGame } from "@/games";
-import { localizeGame } from "@/lib/game";
+import { localize, localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export function generateStaticParams() {
   return games.map((g) => ({ game: g.slug }));
@@ -13,8 +14,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]/archive">) {
   const game = getGame((await params).game);
-  const t = dictionaries[(await lang()) as Locale];
-  return { title: game ? `${t.archive} · ${game.title}` : undefined };
+  const locale = (await lang()) as Locale;
+  if (!game) return {};
+  const t = dictionaries[locale];
+  const title = localize(game.title, locale);
+  return { title: `${t.archive} · ${title}`, description: t.archiveDescription(title), alternates: alternates(locale, `/${game.slug}/archive`) };
 }
 
 export default async function ArchivePage({ params }: PageProps<"/[lang]/[game]/archive">) {
