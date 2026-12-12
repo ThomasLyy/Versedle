@@ -2,17 +2,48 @@
 
 Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée. La vision à plus long terme est dans `ROADMAP.md`.
 
+## Où on en est (12 décembre 2026)
+
+- Le site est en ligne sur `https://versedle.net` (Scaleway, déployé à chaque merge sur `main`).
+- Le SEO est en production : sitemap, robots, hreflang, images de partage, données structurées.
+- Google Analytics est codé mais **inactif** : sans le secret `GA_ID`, il n'y a ni bandeau ni mesure.
+- Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Terre du Milieu, Nikke, Bleach.
+
+Pour reprendre : d'abord « Analytics et référencement », puis « À vérifier en ligne ».
+
+## Analytics et référencement
+
+À faire dans l'ordre, sauf la Search Console, qui peut se faire tout de suite.
+
+- [ ] **Search Console :** ajouter la propriété « Domaine » `versedle.net`, la valider par un enregistrement DNS TXT chez Scaleway, puis envoyer `https://versedle.net/sitemap.xml`.
+- [ ] **Relire la page Confidentialité** (`src/lib/pages.ts`) avant d'activer la mesure. Elle parle déjà de GA4 et du lien « Cookies », et n'a pas été relue par un juriste.
+- [ ] **GA4, propriété :** la créer pour `https://versedle.net`, avec les « mesures améliorées » activées.
+- [ ] **GA4, dimensions personnalisées** (portée événement) : `universe` et `attempts`. Événements envoyés : `puzzle_start`, `puzzle_win`, `puzzle_reveal`, `puzzle_share`.
+- [ ] **GitHub :** Settings → Environments → `production`, ajouter le secret `GA_ID` (`G-…`).
+- [ ] **Relancer le déploiement :** Actions → Deploy → Run workflow, sur `main`. L'identifiant est lu au build, le secret seul ne suffit pas.
+- [ ] **Contrôler la mesure :** accepter le bandeau, jouer une partie, vérifier le rapport « Temps réel » de GA4. Vérifier aussi qu'un refus n'envoie rien.
+
+## À vérifier en ligne
+
+- [ ] Bandeau cookies sur mobile (pas encore testé ; demande `GA_ID`).
+- [ ] Aperçu de partage d'un lien sur Discord, X et WhatsApp : accueil et un univers.
+- [ ] Jouer une partie complète sur chaque univers sur mobile : jour même, puis un jour passé via l'historique. Vérifier stats, série et partage.
+
 ## Identité
 
-- [ ] **Nom Versedle** : domaine `versedle.net` pris chez Scaleway ; vérifier les marques (INPI, EUIPO) avant la mise en ligne.
-- [ ] Logo et favicon (l'icône actuelle est la favicon par défaut de Next.js).
+- [ ] **Nom Versedle** : vérifier les marques (INPI, EUIPO). À faire vite, le site est déjà en ligne.
+- [ ] Logo : la favicon « V » (`src/app/icon.svg`) est en place ; décider si elle sert de logo ou s'il en faut un autre.
 
-## Avant la mise en ligne
+## Univers masqués à sortir
 
-- [ ] Date de la 1re énigme : `START = "2026-12-01"` dans `scripts/schedule.mjs`, l'historique remonte jusque-là. Pour la changer, supprimer les `src/games/*/schedule.json` puis lancer `npm run schedule`. Possible seulement tant que le site n'est pas en ligne : ensuite, les jours passés sont figés.
-- [ ] Google Search Console : valider le domaine (enregistrement DNS TXT) et envoyer `https://versedle.net/sitemap.xml`.
-- [ ] Google Analytics : créer la propriété GA4, ajouter le secret GitHub `GA_ID` (CONTRIBUTING.md), puis déclarer les dimensions personnalisées `universe` et `attempts`.
-- [ ] Jouer une partie complète sur chaque univers sur mobile : jour même, puis un jour passé via l'historique. Vérifier stats, série et partage.
+Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer dans `changelog` (`src/lib/pages.ts`).
+
+- [ ] **Terre du Milieu** (`middle-earth`) : aucun portrait. Lancer `npm run data:middle-earth`.
+- [ ] **Nikke** : 118 portraits sur 214.
+- [ ] **Bleach** : à remplacer ou à supprimer.
+
+## Règles du jeu à trancher
+
 - [ ] Les valeurs « Inconnu / Unknown » donnent une case neutre au lieu de verte. Vérifier que c'est voulu partout :
   - Arknights: genre, race, nation;
   - FGO: genre;
@@ -124,4 +155,3 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Les 47 fichiers sont choisis (`IMAGES` dans `dragon-ball.mjs`), mais le wiki répond 403 aux téléchargements par script.
   - En attendant, les portraits viennent d'AniList : Trunks et Trunks du futur ont le même, toutes les formes d'un perso aussi.
   - Kami, Shu et Super C-17 n'ont pas de portrait.
-- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214) et tous ceux de Terre du Milieu (`npm run data:middle-earth`) ; à sa sortie, l'annoncer dans `changelog` (`src/lib/pages.ts`). Bleach est à remplacer ou à supprimer.
