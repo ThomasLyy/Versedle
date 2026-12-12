@@ -4,10 +4,12 @@ import { BackLink, PageHeader } from "@/components/ui";
 import { games } from "@/games";
 import { localize } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const t = dictionaries[(await lang()) as Locale];
-  return { title: t.feedbackTitle, description: t.feedbackText };
+  const locale = (await lang()) as Locale;
+  const t = dictionaries[locale];
+  return { title: t.feedbackTitle, description: t.feedbackText, alternates: alternates(locale, "/feedback") };
 }
 
 export default async function FeedbackPage() {

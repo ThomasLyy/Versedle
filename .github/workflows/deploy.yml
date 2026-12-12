@@ -3,6 +3,7 @@ name: Deploy
 # Chaque merge sur main (déjà vérifié par la CI de sa PR) : image Docker poussée sur Scaleway et mise en production.
 # Réglages à créer dans GitHub (Settings → Secrets and variables → Actions), voir CONTRIBUTING.md :
 # - secrets : SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID, SCW_DEFAULT_ORGANIZATION_ID, SCW_REGISTRY_NAMESPACE
+# - secret facultatif : GA_ID (identifiant Google Analytics « G-… » ; absent : pas de mesure d'audience ni de bandeau)
 # Tout en secrets, jamais en variables : les logs sont publics, seuls les secrets y sont masqués.
 on:
   push:
@@ -42,7 +43,7 @@ jobs:
         run: |
           image="rg.$REGION.scw.cloud/${{ secrets.SCW_REGISTRY_NAMESPACE }}/versedle:${{ github.sha }}"
           scw registry login region="$REGION"
-          docker build -t "$image" .
+          docker build --build-arg NEXT_PUBLIC_GA_ID="${{ secrets.GA_ID }}" -t "$image" .
           docker push "$image"
           echo "IMAGE=$image" >> "$GITHUB_ENV"
 

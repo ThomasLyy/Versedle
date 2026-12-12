@@ -6,10 +6,12 @@ import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
 import { featuredCharacters, localize } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const t = dictionaries[(await lang()) as Locale];
-  return { title: t.gamesTitle, description: t.gamesText(games.length) };
+  const locale = (await lang()) as Locale;
+  const t = dictionaries[locale];
+  return { title: t.gamesTitle, description: t.gamesText(games.length), alternates: alternates(locale, "/games") };
 }
 
 export default async function GamesPage() {

@@ -240,17 +240,26 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
   privacy: {
     fr: {
       title: "Confidentialité",
-      intro: `${N} ne demande ni compte, ni e-mail, ni aucune donnée personnelle.`,
+      intro: `${N} ne demande ni compte ni e-mail, et ne mesure sa fréquentation qu'avec ton accord.`,
       sections: [
         {
           heading: "Ce qui est enregistré",
           body: [
-            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à un serveur. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à nos serveurs. Ton choix sur les cookies y est aussi gardé, pendant 6 mois. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
           ],
         },
         {
           heading: "Cookies et mesure d'audience",
-          body: ["Aucun cookie publicitaire, aucun traceur, aucun outil de mesure d'audience."],
+          body: [
+            "Aucun cookie publicitaire. Si tu l'acceptes, et seulement dans ce cas, nous utilisons Google Analytics 4 pour savoir combien de personnes jouent et à quels univers :",
+            { list: [
+              "Ce qui est mesuré : pages vues, provenance de la visite, type d'appareil et de navigateur, pays ou ville approximatifs, parties commencées, trouvées, révélées ou partagées, avec l'univers et le nombre d'essais.",
+              "Cookies déposés : _ga et _ga_…, un identifiant aléatoire gardé 13 mois au plus.",
+              "Destinataire : Google, qui peut traiter ces données hors de l'Union européenne, notamment aux États-Unis. Les fonctions publicitaires sont désactivées.",
+              "Si tu refuses : rien n'est chargé ni envoyé à Google, et le jeu fonctionne pareil.",
+            ] },
+            "Tu peux changer d'avis à tout moment avec le lien « Cookies » en bas de page. Refuser arrête la mesure et efface ces cookies.",
+          ],
         },
         {
           heading: "Hébergement",
@@ -266,17 +275,26 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
     },
     en: {
       title: "Privacy",
-      intro: `${N} asks for no account, no email and no personal data.`,
+      intro: `${N} asks for no account and no email, and only measures its traffic with your consent.`,
       sections: [
         {
           heading: "What is stored",
           body: [
-            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to a server. You can erase them at any time by clearing the site's data in your browser.",
+            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to our servers. Your cookie choice is kept there too, for 6 months. You can erase them at any time by clearing the site's data in your browser.",
           ],
         },
         {
           heading: "Cookies and analytics",
-          body: ["No advertising cookies, no trackers, no analytics."],
+          body: [
+            "No advertising cookies. If you accept, and only then, we use Google Analytics 4 to know how many people play and which universes they pick:",
+            { list: [
+              "What is measured: page views, where the visit came from, device and browser type, approximate country or city, games started, found, revealed or shared, with the universe and the number of guesses.",
+              "Cookies set: _ga and _ga_…, a random identifier kept for 13 months at most.",
+              "Recipient: Google, which may process this data outside the European Union, including in the United States. Advertising features are turned off.",
+              "If you refuse: nothing is loaded from or sent to Google, and the game works the same.",
+            ] },
+            "You can change your mind at any time with the \"Cookies\" link at the bottom of the page. Refusing stops the measurement and deletes these cookies.",
+          ],
         },
         {
           heading: "Hosting",

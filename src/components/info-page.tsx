@@ -1,6 +1,7 @@
 import { BackLink, PageHeader } from "@/components/ui";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 import { changelog, pages, type Block, type InfoPage as Slug } from "@/lib/pages";
+import { alternates } from "@/lib/seo";
 
 /** Texte avec ses URL rendues cliquables. */
 function Text({ children }: { children: string }) {
@@ -60,5 +61,5 @@ export function InfoPage({ slug, lang }: { slug: Slug; lang: Locale }) {
 
 export function infoMetadata(slug: Slug, lang: Locale) {
   const page = pages[slug][lang];
-  return { title: page.title, description: page.intro };
+  return { title: page.title, description: page.intro, alternates: alternates(lang, `/${slug}`) };
 }

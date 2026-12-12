@@ -7,6 +7,7 @@ import { BackLink, PageHeader } from "@/components/ui";
 import { games, getGame } from "@/games";
 import { localize, localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export function generateStaticParams() {
   return games.map((g) => ({ game: g.slug }));
@@ -15,7 +16,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]/collection">) {
   const game = getGame((await params).game);
   const locale = (await lang()) as Locale;
-  return { title: game ? `${dictionaries[locale].collectionTitle} · ${localize(game.title, locale)}` : undefined };
+  if (!game) return {};
+  const t = dictionaries[locale];
+  const title = localize(game.title, locale);
+  return { title: `${t.collectionTitle} · ${title}`, description: t.collectionDescription(title), alternates: alternates(locale, `/${game.slug}/collection`) };
 }
 
 export default async function GameCollectionPage({ params }: PageProps<"/[lang]/[game]/collection">) {

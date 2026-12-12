@@ -15,6 +15,7 @@ import {
   type Value,
   type Verdict,
 } from "@/lib/game";
+import { track } from "@/lib/analytics";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
 /** Énigme du jour, ou d'un jour passé avec ?day=AAAA-MM-JJ (depuis l'historique). */
@@ -144,6 +145,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
   function reveal() {
     setRevealed(true);
     persist(guesses, { revealed: answerId });
+    track("puzzle_reveal", game.slug, guesses.length);
   }
 
   function keep(choice: boolean) {
@@ -162,6 +164,8 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
     setGuesses(next);
     setFresh(index);
     persist(next);
+    if (next.length === 1) track("puzzle_start", game.slug, 1);
+    if (index === answerIndex) track("puzzle_win", game.slug, next.length);
     setInput("");
     setError("");
     setActiveIndex(0);
@@ -185,6 +189,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
   }
 
   async function share() {
+    track("puzzle_share", game.slug, guesses.length);
     const rows = guesses.map((i) =>
       game.attributes.map((a) => VERDICT_EMOJI[compare(a, game.characters[i], answer)]).join(""),
     );
