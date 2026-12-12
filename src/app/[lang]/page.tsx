@@ -1,24 +1,42 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { lang } from "next/root-params";
 import { Countdown } from "@/components/daily";
 import { SelectScreen, type Face } from "@/components/select-screen";
 import { games } from "@/games";
-import { featuredCharacters } from "@/lib/game";
+import { featuredCharacters, localize } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 // Tout est calculé depuis `games` : ajouter ou retirer un jeu ne demande rien ici.
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await lang()) as Locale;
+  const t = dictionaries[locale];
+  return { title: { absolute: `${SITE.name} · ${t.homeTitle}` }, description: t.homeDescription(games.length), alternates: alternates(locale) };
+}
 
 /** Accueil : un écran de sélection de personnage, le bouton mène à la liste des univers (/games). */
 export default async function Home() {
   const locale = (await lang()) as Locale; // validé par le layout
   const t = dictionaries[locale];
   // Tous les persos vedettes : l'écran de sélection en tire 18 par jour.
-  const pool: Face[] = games.flatMap((g) => featuredCharacters(g, locale).map((f) => ({ ...f, accent: g.accent, game: g.title, slug: g.slug })));
+  const pool: Face[] = games.flatMap((g) => featuredCharacters(g, locale).map((f) => ({ ...f, accent: g.accent, game: localize(g.title, locale), slug: g.slug })));
   // Aperçu de la collection : le 1er perso vedette de quelques univers.
   const faces = games.flatMap((g) => featuredCharacters(g, locale).slice(0, 1));
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: `${SITE.url}/${locale}`,
+    description: t.homeDescription(games.length),
+    inLanguage: locale,
+  };
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-5 pb-12 pt-10 sm:pt-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col gap-7">
           <p className="label cut-sm w-fit bg-brand px-3 py-1 text-ink">{t.heroTag(games.length)}</p>

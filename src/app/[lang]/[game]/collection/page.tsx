@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { CollectionGrid } from "@/components/collection";
 import { BackLink, PageHeader } from "@/components/ui";
 import { games, getGame } from "@/games";
-import { localizeGame } from "@/lib/game";
+import { localize, localizeGame } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export function generateStaticParams() {
   return games.map((g) => ({ game: g.slug }));
@@ -14,8 +15,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[game]/collection">) {
   const game = getGame((await params).game);
-  const t = dictionaries[(await lang()) as Locale];
-  return { title: game ? `${t.collectionTitle} · ${game.title}` : undefined };
+  const locale = (await lang()) as Locale;
+  if (!game) return {};
+  const t = dictionaries[locale];
+  const title = localize(game.title, locale);
+  return { title: `${t.collectionTitle} · ${title}`, description: t.collectionDescription(title), alternates: alternates(locale, `/${game.slug}/collection`) };
 }
 
 export default async function GameCollectionPage({ params }: PageProps<"/[lang]/[game]/collection">) {

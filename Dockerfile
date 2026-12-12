@@ -5,7 +5,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+# Identifiant Google Analytics, inscrit dans les pages au build (donc public). Vide : pas de mesure d'audience.
+ARG NEXT_PUBLIC_GA_ID=""
+ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
 RUN npm run build
 
 FROM node:24-alpine

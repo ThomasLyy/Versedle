@@ -2,12 +2,14 @@ import { lang } from "next/root-params";
 import { CollectionIndex } from "@/components/collection";
 import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
-import { featuredCharacters } from "@/lib/game";
+import { featuredCharacters, localize } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata() {
-  const t = dictionaries[(await lang()) as Locale];
-  return { title: t.collectionTitle, description: t.collectionText };
+  const locale = (await lang()) as Locale;
+  const t = dictionaries[locale];
+  return { title: t.collectionTitle, description: t.collectionText, alternates: alternates(locale, "/collection") };
 }
 
 export default async function CollectionPage() {
@@ -15,7 +17,7 @@ export default async function CollectionPage() {
   const t = dictionaries[locale];
   const universes = games.map((g) => ({
     slug: g.slug,
-    title: g.title,
+    title: localize(g.title, locale),
     accent: g.accent,
     start: g.schedule.start,
     total: g.characters.length,

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Barlow, Big_Shoulders } from "next/font/google";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
+import { CookieBanner, CookieSettings } from "@/components/cookie-banner";
 import { LangSwitch } from "@/components/lang-switch";
 import { dictionaries, hasLocale, locales } from "@/lib/i18n";
 import { infoPages, pages } from "@/lib/pages";
@@ -22,6 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE.url),
     title: { default: SITE.name, template: `%s · ${SITE.name}` },
     description: hasLocale(locale) ? dictionaries[locale].tagline : undefined,
+    // Hérité par toutes les pages : leur titre et leur description y sont repris, l'image vient de opengraph-image.tsx.
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      locale: locale === "fr" ? "fr_FR" : "en_US",
+      alternateLocale: locale === "fr" ? "en_US" : "fr_FR",
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -72,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <a href={SITE.repo} className="flex min-h-11 items-center transition hover:text-text">
               GitHub
             </a>
+            <CookieSettings lang={locale} />
           </nav>
           <p className="text-xs">
             {t.footer}{" "}
@@ -80,6 +90,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             </Link>
           </p>
         </footer>
+        <CookieBanner lang={locale} />
       </body>
     </html>
   );

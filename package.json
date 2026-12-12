@@ -37,6 +37,7 @@
     "data:pgr": "node scripts/fetch-pgr.mjs",
     "data:pokemon": "node scripts/fetch-pokemon.mjs",
     "data:star-wars": "node scripts/fetch-star-wars.mjs",
+    "data:middle-earth": "node scripts/fetch-middle-earth.mjs",
     "data:summonerswar": "node scripts/fetch-summonerswar.mjs",
     "data:umamusume": "node scripts/fetch-umamusume.mjs",
     "data:valorant": "node scripts/fetch-valorant.mjs",

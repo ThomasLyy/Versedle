@@ -74,7 +74,8 @@ docs/xxx ─┘
    - Domaine `versedle.net` (Domains and DNS) : un `ALIAS` sur la racine et un `CNAME` sur `www`, tous deux vers l'endpoint du conteneur (affiché dans la console après le 1er déploiement). Le déploiement suivant rattache les deux domaines au conteneur ; `www` redirige vers la racine (`next.config.ts`).
 2. **GitHub, environnement `production`** (Settings → Environments → production) :
    - « Deployment branches » : `main` seulement ;
-   - secrets d'environnement : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre). Seul le déploiement depuis `main` peut les lire, pas la CI des autres branches.
+   - secrets d'environnement : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre). Seul le déploiement depuis `main` peut les lire, pas la CI des autres branches ;
+   - secret facultatif `GA_ID` : identifiant de mesure Google Analytics (`G-…`). Sans lui, ni bandeau cookies ni mesure d'audience. Pour essayer en local : `NEXT_PUBLIC_GA_ID=G-TEST npm run dev` ;
    - Tout passe en secret : les logs des Actions sont publics sur un dépôt public, et seuls les secrets y sont masqués. Aucune valeur Scaleway ne doit apparaître dans le dépôt.
 3. **Règles de branche GitHub** (Settings → Rules → Rulesets), une pour `main`, une pour `dev`, sans exception :
    - exiger une pull request, avec les conversations résolues ;
