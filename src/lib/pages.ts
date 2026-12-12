@@ -14,10 +14,10 @@ const N = SITE.name;
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
     date: "2026-12-11",
-    title: { fr: "Terre du Milieu", en: "Middle-earth" },
+    title: { fr: "Réclamation", en: "Copyright claims" },
     items: {
-      fr: ["Nouvel univers : les persos des trilogies du Hobbit et du Seigneur des Anneaux, du Balrog à Bombur.", "Nouvelle page Réclamation pour les ayants droit."],
-      en: ["New universe: characters from The Hobbit and The Lord of the Rings film trilogies, from the Balrog to Bombur.", "New Copyright claims page for rights holders."],
+      fr: ["Nouvelle page Réclamation pour les ayants droit."],
+      en: ["New Copyright claims page for rights holders."],
     },
   },
   {

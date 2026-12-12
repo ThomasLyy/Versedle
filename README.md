@@ -23,7 +23,7 @@ L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (
 | Films & séries | Star Wars |
 | Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
 
-Deux univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) : Bleach (à refaire) et Nikke (portraits manquants).
+Trois univers sont prêts mais masqués (`HIDDEN` dans `src/games/index.ts`) : Bleach (à refaire), Nikke et Terre du Milieu (portraits manquants).
 
 **Fonctionnalités :**
 - énigmes des jours passés rejouables ;

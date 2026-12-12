@@ -124,4 +124,4 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Les 47 fichiers sont choisis (`IMAGES` dans `dragon-ball.mjs`), mais le wiki répond 403 aux téléchargements par script.
   - En attendant, les portraits viennent d'AniList : Trunks et Trunks du futur ont le même, toutes les formes d'un perso aussi.
   - Kami, Shu et Super C-17 n'ont pas de portrait.
-- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214). Bleach est à remplacer ou à supprimer.
+- [ ] Univers masqués (`HIDDEN`) : il manque des portraits à Nikke (118/214) et tous ceux de Terre du Milieu (`npm run data:middle-earth`) ; à sa sortie, l'annoncer dans `changelog` (`src/lib/pages.ts`). Bleach est à remplacer ou à supprimer.

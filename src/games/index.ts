@@ -77,9 +77,9 @@ const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "or
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Univers prêts mais retirés du site : trop de portraits manquants (Nikke) ou à remplacer (Bleach).
+// Univers prêts mais retirés du site : trop de portraits manquants (Nikke, Terre du Milieu) ou à remplacer (Bleach).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["bleach", "nikke"]);
+const HIDDEN = new Set(["bleach", "middle-earth", "nikke"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [

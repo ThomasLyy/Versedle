@@ -7,7 +7,7 @@ Où va le projet. Les tâches concrètes du moment sont dans `TODO.md`. Rien ici
 - Nom, domaine, logo.
 - Mise en ligne, SEO technique : sitemap, hreflang, Open Graph, données structurées.
 - Relecture des univers récents par des connaisseurs.
-- Portraits manquants, pour sortir Nikke, encore masqué.
+- Portraits manquants, pour sortir Nikke et Terre du Milieu, encore masqués.
 
 ## 2. Nouveaux modes de jeu
 
