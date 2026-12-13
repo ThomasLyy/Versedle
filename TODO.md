@@ -155,3 +155,23 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Les 47 fichiers sont choisis (`IMAGES` dans `dragon-ball.mjs`), mais le wiki répond 403 aux téléchargements par script.
   - En attendant, les portraits viennent d'AniList : Trunks et Trunks du futur ont le même, toutes les formes d'un perso aussi.
   - Kami, Shu et Super C-17 n'ont pas de portrait.
+- [ ] **Punishing: Gray Raven :** 1 sur 86, BLACK★ROCK SHOOTER.
+
+### Illustrations manquantes des univers envisagés
+
+Relevé du 13 décembre 2026 : rosters des wikis Fandom comparés par nom aux portraits d'AniList, images non contrôlées à l'œil.
+
+- [ ] **Apex Legends**, univers abandonné pour l'instant, 24 portraits trouvés sur 28. Il manque Rampart, Seer, Newcastle et Vantage.
+  - Images : vignettes des guides de cosplay d'EA (https://www.ea.com/games/apex-legends/community-resources).
+  - Avant de le reprendre : lire la politique de contenu d'EA (https://help.ea.com/en/articles/security-and-rules/ea-content-policy/), qui autorise les sites de fans mais interdit les « fan games ».
+- [ ] **Tekken**, 34 portraits trouvés. Il manque :
+  - combattants (38) : Armor King, Armor King II, Azucena, Bryan Fury, Christie Monteiro, Claudio Serafino, Devil Jin, Eddy Gordo, Eliza, Fahkumram, Forest Law, Gigas, Jack, Jinpachi Mishima, Josie Rizal, Katarina Alves, King (le premier), Kuma (le premier), Kunimitsu, Kunimitsu II, Lars Alexandersson, Lidia Sobieska, Lucky Chloe, Master Raven, Miary Zo, Miguel Caballero Rojo, Prototype Jack, Raven, Reina, Robert Richards (Bob), Roger, Roger Jr., Sergei Dragunov, Shaheen, Tiger Jackson, True Ogre, Victor Chevalier, Zafina ;
+  - formes, boss et persos secondaires (11) : Alex, Angel, Angel Jin, Azazel, Combot, Crow, Devil Kazumi, Devil Kazuya, Gon, Miharu Hirano, Violet ;
+  - invités (6) : Akuma, Clive Rosfield, Geese Howard, Negan, Noctis, Yujiro Hanma.
+- [ ] **Street Fighter**, 31 portraits trouvés. Il manque :
+  - combattants (54) : A.K.I., Abel, Abigail, Akira, Alex, Arjun, Cody, Decapre, Eagle, Ed, El Fuerte, Elena, F.A.N.G, Falke, G, Gen, Gill, Guy, Hakan, Hugo, Ibuki, Ingrid, Jamie, JP, Juli, Juni, Kimberly, Kolin, Laura, Lily, Lucia, Luke, Maki, Makoto, Manon, Marisa, Menat, Necalli, Necro, Oro, Q, R. Mika, Rashid, Remy, Rolento, Rufus, Sean, Sodom, T. Hawk, Twelve, Urien, Yang, Yun, Zeku ;
+  - formes alternatives (5) : Evil Ryu, Kage, Oni, Shin Akuma, Violent Ken ;
+  - persos du premier jeu (5) : Geki, Joe, Lee, Mike, Retsu.
+- [ ] **SoulCalibur**, 3 portraits trouvés (Kilik, Maxi, Xianghua). Il manque :
+  - persos principaux (17) : Amy, Astaroth, Cervantes, Inferno, Ivy, Mitsurugi, Nightmare, Raphael, Seong Mi-na, Siegfried, Sophitia, Taki, Talim, Tira, Voldo, Yoshimitsu, Zasalamel ;
+  - les persos d'un seul ou de quelques épisodes et les invités : roster à établir.

@@ -24,7 +24,7 @@ Chaque univers garde son mode classique (les indices). Les autres modes s'ajoute
 Le filtre de l'accueil accepte de nouvelles catégories sans toucher à la page (`categories` dans `src/lib/game.ts`).
 
 - **Films et séries :** MCU (Marvel au cinéma), Le Seigneur des anneaux, Game of Thrones. Harry Potter écarté : pas de source de portraits assez complète.
-- **Jeux vidéo :** Zelda, Final Fantasy, Street Fighter, Smash Bros.
+- **Jeux vidéo :** Zelda, Final Fantasy, Smash Bros, Tekken, Street Fighter, SoulCalibur. Pour ces trois jeux de combat, fiches disponibles sur les wikis Fandom, mais pas encore de source d'images autorisée.
 - **Anime / Manga :** One Punch Man, Demon Slayer, Jujutsu Kaisen, Hunter × Hunter, Attack on Titan, Bleach (à refaire).
 - **Comics, dessins animés :** Avatar, Disney.
 
