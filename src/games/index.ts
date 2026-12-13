@@ -7,6 +7,8 @@ import bleach from "./bleach/characters.json" with { type: "json" };
 import bleachSchedule from "./bleach/schedule.json" with { type: "json" };
 import dc from "./dc/characters.json" with { type: "json" };
 import dcSchedule from "./dc/schedule.json" with { type: "json" };
+import dota2 from "./dota2/characters.json" with { type: "json" };
+import dota2Schedule from "./dota2/schedule.json" with { type: "json" };
 import dragonBall from "./dragon-ball/characters.json" with { type: "json" };
 import dragonBallSchedule from "./dragon-ball/schedule.json" with { type: "json" };
 import fairyTail from "./fairy-tail/characters.json" with { type: "json" };
@@ -516,6 +518,25 @@ const all: GameDef[] = [
     ],
     characters: lol,
     schedule: lolSchedule,
+  },
+  {
+    slug: "dota2",
+    categories: ["video-game"],
+    accent: "#ff6b4a",
+    featured: ["Pudge", "Juggernaut", "Invoker", "Crystal Maiden", "Phantom Assassin"],
+    title: "Dota 2",
+    description: find("le héros", "hero"),
+    attributes: [
+      GENDER,
+      exact("attribute", "Attribut", "Attribute"),
+      exact("attack", "Attaque", "Attack"),
+      exact("roles", "Rôles", "Roles"),
+      { key: "complexity", label: { fr: "Complexité", en: "Complexity" }, kind: "ordered" },
+      { key: "speed", label: { fr: "Vitesse", en: "Move speed" }, kind: "ordered" },
+      { key: "legs", label: { fr: "Jambes", en: "Legs" }, kind: "ordered" },
+    ],
+    characters: dota2,
+    schedule: dota2Schedule,
   },
   {
     slug: "valorant",
