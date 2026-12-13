@@ -26,6 +26,7 @@
     "data:fgo": "node scripts/fetch-fgo.mjs",
     "data:genshin": "node scripts/fetch-genshin.mjs",
     "data:gfl": "node scripts/fetch-gfl.mjs",
+    "data:guilty-gear": "node scripts/fetch-curated.mjs guilty-gear",
     "data:hi3": "node scripts/fetch-hi3.mjs",
     "data:hsr": "node scripts/fetch-hsr.mjs",
     "data:jojo": "node scripts/fetch-curated.mjs jojo",

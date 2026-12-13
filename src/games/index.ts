@@ -21,6 +21,8 @@ import genshin from "./genshin/characters.json" with { type: "json" };
 import genshinSchedule from "./genshin/schedule.json" with { type: "json" };
 import gfl from "./gfl/characters.json" with { type: "json" };
 import gflSchedule from "./gfl/schedule.json" with { type: "json" };
+import guiltyGear from "./guilty-gear/characters.json" with { type: "json" };
+import guiltyGearSchedule from "./guilty-gear/schedule.json" with { type: "json" };
 import hi3 from "./hi3/characters.json" with { type: "json" };
 import hi3Schedule from "./hi3/schedule.json" with { type: "json" };
 import hsr from "./hsr/characters.json" with { type: "json" };
@@ -560,6 +562,24 @@ const all: GameDef[] = [
     ],
     characters: dota2,
     schedule: dota2Schedule,
+  },
+  {
+    slug: "guilty-gear",
+    categories: ["video-game"],
+    accent: "#ff5c5c",
+    featured: ["Sol Badguy", "Ky Kiske", "Bridget", "May", "Ramlethal Valentine"],
+    title: "Guilty Gear",
+    description: find("le personnage", "character"),
+    attributes: [
+      GENDER,
+      exact("race", "Race", "Race"),
+      exact("origin", "Origine", "Origin"),
+      HEIGHT,
+      exact("affiliation", "Affiliation", "Affiliation"),
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: guiltyGear,
+    schedule: guiltyGearSchedule,
   },
   {
     slug: "valorant",
