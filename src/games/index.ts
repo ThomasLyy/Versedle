@@ -1,4 +1,6 @@
 import type { GameDef } from "@/lib/game";
+import animalCrossing from "./animal-crossing/characters.json" with { type: "json" };
+import animalCrossingSchedule from "./animal-crossing/schedule.json" with { type: "json" };
 import arknights from "./arknights/characters.json" with { type: "json" };
 import arknightsSchedule from "./arknights/schedule.json" with { type: "json" };
 import azurlane from "./azurlane/characters.json" with { type: "json" };
@@ -518,6 +520,27 @@ const all: GameDef[] = [
     ],
     characters: lol,
     schedule: lolSchedule,
+  },
+  {
+    slug: "animal-crossing",
+    categories: ["video-game"],
+    accent: "#7ed6a5",
+    featured: ["Raymond", "Marshal", "Ankha", "Judy", "Stitches"],
+    title: "Animal Crossing",
+    description: {
+      fr: "Trouve le villageois du jour parmi ceux d'Animal Crossing: New Horizons.",
+      en: "Find today's villager from Animal Crossing: New Horizons.",
+    },
+    attributes: [
+      exact("species", "Espèce", "Species"),
+      exact("personality", "Personnalité", "Personality"),
+      GENDER,
+      exact("color", "Couleur dominante", "Main color"),
+      exact("hobby", "Hobby", "Hobby"),
+      { key: "birthday", label: { fr: "Anniversaire", en: "Birthday" }, kind: "ordered" },
+    ],
+    characters: animalCrossing,
+    schedule: animalCrossingSchedule,
   },
   {
     slug: "dota2",

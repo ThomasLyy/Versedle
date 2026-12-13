@@ -15,6 +15,7 @@
     "lint": "eslint",
     "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
     "schedule": "node scripts/schedule.mjs",
+    "data:animal-crossing": "node scripts/fetch-animal-crossing.mjs",
     "data:arknights": "node scripts/fetch-arknights.mjs",
     "data:azurlane": "node scripts/fetch-azurlane.mjs",
     "data:bleach": "node scripts/fetch-curated.mjs bleach",

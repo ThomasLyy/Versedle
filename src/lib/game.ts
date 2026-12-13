@@ -103,6 +103,14 @@ const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" 
 const order = (a: string | number, b: string | number) =>
   typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), undefined, { numeric: true });
 
+/** Anniversaire « MM-JJ » (triable) écrit dans la langue : « 9 mars » / « March 9 ». Toute autre valeur est rendue telle quelle. */
+export function formatBirthday(value: string, lang: Locale): string {
+  if (!/^\d{2}-\d{2}$/.test(value)) return value;
+  // 2000 : année bissextile, le 29 février existe.
+  const text = new Date(`2000-${value}T00:00:00Z`).toLocaleDateString(lang, { day: "numeric", month: "long", timeZone: "UTC" });
+  return lang === "fr" ? text.replace(/^1 /, "1er ") : text; // Intl écrit « 1 octobre »
+}
+
 /** Ids (noms anglais) des persos qui ont exactement les mêmes indices qu'un autre : le joueur ne pourrait pas les départager,
  * donc ils ne sont jamais la réponse du jour (scripts/schedule.mjs). Ils restent devinables. */
 export function twinIds(attributes: Attribute[], characters: GameDef["characters"]): Set<string> {

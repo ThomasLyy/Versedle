@@ -114,6 +114,10 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Genre déduit des pronoms de la biographie : relire. « Aucun » pour Puck, Jakiro, Io, Phoenix et Arc Warden. Bex & Bogg (un duo) est classé « Féminin ».
 - [ ] Portraits un peu coupés : Lina, Death Prophet.
 
+### Animal Crossing (`scripts/fetch-animal-crossing.mjs`)
+- [ ] 4 villageois de la mise à jour 3.0 absents, faute de portrait : Mineru, Tulin, Cece et Viché.
+- [ ] Couleur dominante classée à l'œil (`scripts/data/animal-crossing.mjs`) : faire relire, surtout les bicolores et les teintes limites (ambre, turquoise, crème).
+
 ### Overwatch (`scripts/fetch-overwatch.mjs`)
 - [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
 - [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
