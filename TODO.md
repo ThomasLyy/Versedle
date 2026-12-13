@@ -115,6 +115,11 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Traductions françaises des rôles faites à la main : reprendre celles du jeu.
 - [ ] Portraits un peu coupés : Lina, Death Prophet.
 
+### Animal Crossing (`scripts/fetch-animal-crossing.mjs`)
+- [ ] Villageois de la mise à jour 2.0 et de la collab Sanrio absents de la source.
+- [ ] Personnalités et loisirs traduits à la main : reprendre les termes du jeu.
+- [ ] 15 paires de villageois ont les mêmes indices : elles ne sont jamais la réponse du jour.
+
 ### Overwatch (`scripts/fetch-overwatch.mjs`)
 - [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
 - [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
