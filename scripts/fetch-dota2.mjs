@@ -9,11 +9,8 @@ const PORTRAITS = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota
 const ATTRIBUTE = [l("Force", "Strength"), l("Agilité", "Agility"), l("Intelligence", "Intelligence"), l("Universel", "Universal")];
 const ATTACK = { 1: l("Mêlée", "Melee"), 2: l("Distance", "Ranged") };
 // Ordre de role_levels dans les données de Valve.
-// shortcut: traductions françaises des rôles faites à la main ; reprendre celles du jeu si elles diffèrent.
-const ROLES = [
-  ["Carry", "Carry"], ["Soutien", "Support"], ["Nuker", "Nuker"], ["Contrôle", "Disabler"], ["Jungle", "Jungler"],
-  ["Résistant", "Durable"], ["Fuite", "Escape"], ["Pousseur", "Pusher"], ["Initiateur", "Initiator"],
-];
+// En anglais dans les deux langues, comme dans la version française du jeu (DOTA_HeroRole_* de dota_french.txt).
+const ROLES = ["Carry", "Support", "Nuker", "Disabler", "Jungler", "Durable", "Escape", "Pusher", "Initiator"];
 const GENDER = { M: l("Homme", "Male"), F: l("Femme", "Female"), N: l("Aucun", "None") };
 // Biographie au neutre (« it »), ou qui parle surtout d'un autre personnage.
 const GENDER_OVERRIDE = {
@@ -36,13 +33,12 @@ const heroes = await pool(list, 4, async ({ id }) => {
   if (!g) throw new Error(`Genre ambigu pour ${name} : l'ajouter à GENDER_OVERRIDE`);
   // Rôles marqués (2 ou 3 sur 3) ; à défaut, tous ceux du héros. Sinon presque tous les héros se recoupent.
   const min = h.role_levels.some((v) => v > 1) ? 2 : 1;
-  const roles = ROLES.filter((_, i) => h.role_levels[i] >= min);
   return {
     name,
     gender: GENDER[g],
     attribute: ATTRIBUTE[h.primary_attr],
     attack: ATTACK[h.attack_capability],
-    roles: l(roles.map((r) => r[0]), roles.map((r) => r[1])),
+    roles: ROLES.filter((_, i) => h.role_levels[i] >= min),
     complexity: h.complexity,
     speed: h.movement_speed,
     legs: constants[id]?.legs,

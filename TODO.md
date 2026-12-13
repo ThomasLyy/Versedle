@@ -112,7 +112,6 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 
 ### Dota 2 (`scripts/fetch-dota2.mjs`)
 - [ ] Genre déduit des pronoms de la biographie : relire. « Aucun » pour Puck, Jakiro, Io, Phoenix et Arc Warden. Bex & Bogg (un duo) est classé « Féminin ».
-- [ ] Traductions françaises des rôles faites à la main : reprendre celles du jeu.
 - [ ] Portraits un peu coupés : Lina, Death Prophet.
 
 ### Animal Crossing (`scripts/fetch-animal-crossing.mjs`)
