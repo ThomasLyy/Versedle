@@ -66,7 +66,7 @@ npm run build    # vérifie aussi les calendriers
 - Le build échoue s'il reste moins de 60 jours de calendrier.
 
 **Sources :**
-- PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank.
+- PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank.
 - Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS.
 - Les wikis Fandom, le wiki miHoYo et JoJo Wiki.
 

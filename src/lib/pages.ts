@@ -13,6 +13,14 @@ const N = SITE.name;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
+    date: "2026-12-13",
+    title: { fr: "Dota 2, Animal Crossing et Guilty Gear", en: "Dota 2, Animal Crossing and Guilty Gear" },
+    items: {
+      fr: ["Nouvel univers : Dota 2, avec ses 128 héros.", "Nouvel univers : Animal Crossing, avec 413 villageois de New Horizons.", "Nouvel univers : Guilty Gear, avec 44 personnages."],
+      en: ["New universe: Dota 2, with all 128 heroes.", "New universe: Animal Crossing, with 413 villagers from New Horizons.", "New universe: Guilty Gear, with 44 characters."],
+    },
+  },
+  {
     date: "2026-12-11",
     title: { fr: "Réclamation", en: "Copyright claims" },
     items: {
@@ -146,7 +154,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
@@ -174,7 +182,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },

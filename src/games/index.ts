@@ -1,4 +1,6 @@
 import type { GameDef } from "@/lib/game";
+import animalCrossing from "./animal-crossing/characters.json" with { type: "json" };
+import animalCrossingSchedule from "./animal-crossing/schedule.json" with { type: "json" };
 import arknights from "./arknights/characters.json" with { type: "json" };
 import arknightsSchedule from "./arknights/schedule.json" with { type: "json" };
 import azurlane from "./azurlane/characters.json" with { type: "json" };
@@ -7,6 +9,8 @@ import bleach from "./bleach/characters.json" with { type: "json" };
 import bleachSchedule from "./bleach/schedule.json" with { type: "json" };
 import dc from "./dc/characters.json" with { type: "json" };
 import dcSchedule from "./dc/schedule.json" with { type: "json" };
+import dota2 from "./dota2/characters.json" with { type: "json" };
+import dota2Schedule from "./dota2/schedule.json" with { type: "json" };
 import dragonBall from "./dragon-ball/characters.json" with { type: "json" };
 import dragonBallSchedule from "./dragon-ball/schedule.json" with { type: "json" };
 import fairyTail from "./fairy-tail/characters.json" with { type: "json" };
@@ -17,6 +21,8 @@ import genshin from "./genshin/characters.json" with { type: "json" };
 import genshinSchedule from "./genshin/schedule.json" with { type: "json" };
 import gfl from "./gfl/characters.json" with { type: "json" };
 import gflSchedule from "./gfl/schedule.json" with { type: "json" };
+import guiltyGear from "./guilty-gear/characters.json" with { type: "json" };
+import guiltyGearSchedule from "./guilty-gear/schedule.json" with { type: "json" };
 import hi3 from "./hi3/characters.json" with { type: "json" };
 import hi3Schedule from "./hi3/schedule.json" with { type: "json" };
 import hsr from "./hsr/characters.json" with { type: "json" };
@@ -516,6 +522,64 @@ const all: GameDef[] = [
     ],
     characters: lol,
     schedule: lolSchedule,
+  },
+  {
+    slug: "animal-crossing",
+    categories: ["video-game"],
+    accent: "#7ed6a5",
+    featured: ["Raymond", "Marshal", "Ankha", "Judy", "Stitches"],
+    title: "Animal Crossing",
+    description: {
+      fr: "Trouve le villageois du jour parmi ceux d'Animal Crossing: New Horizons.",
+      en: "Find today's villager from Animal Crossing: New Horizons.",
+    },
+    attributes: [
+      exact("species", "Espèce", "Species"),
+      exact("personality", "Personnalité", "Personality"),
+      GENDER,
+      exact("color", "Couleur dominante", "Main color"),
+      exact("hobby", "Hobby", "Hobby"),
+      { key: "birthday", label: { fr: "Anniversaire", en: "Birthday" }, kind: "ordered" },
+    ],
+    characters: animalCrossing,
+    schedule: animalCrossingSchedule,
+  },
+  {
+    slug: "dota2",
+    categories: ["video-game"],
+    accent: "#ff6b4a",
+    featured: ["Pudge", "Juggernaut", "Invoker", "Crystal Maiden", "Phantom Assassin"],
+    title: "Dota 2",
+    description: find("le héros", "hero"),
+    attributes: [
+      GENDER,
+      exact("attribute", "Attribut", "Attribute"),
+      exact("attack", "Attaque", "Attack"),
+      exact("roles", "Rôles", "Roles"),
+      { key: "complexity", label: { fr: "Complexité", en: "Complexity" }, kind: "ordered" },
+      { key: "speed", label: { fr: "Vitesse", en: "Move speed" }, kind: "ordered" },
+      { key: "legs", label: { fr: "Jambes", en: "Legs" }, kind: "ordered" },
+    ],
+    characters: dota2,
+    schedule: dota2Schedule,
+  },
+  {
+    slug: "guilty-gear",
+    categories: ["video-game"],
+    accent: "#ff5c5c",
+    featured: ["Sol Badguy", "Ky Kiske", "Bridget", "May", "Ramlethal Valentine"],
+    title: "Guilty Gear",
+    description: find("le personnage", "character"),
+    attributes: [
+      GENDER,
+      exact("race", "Race", "Race"),
+      exact("origin", "Origine", "Origin"),
+      HEIGHT,
+      exact("affiliation", "Affiliation", "Affiliation"),
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: guiltyGear,
+    schedule: guiltyGearSchedule,
   },
   {
     slug: "valorant",

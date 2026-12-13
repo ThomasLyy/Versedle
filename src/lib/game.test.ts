@@ -4,6 +4,7 @@ import {
   addDays,
   answerId,
   compare,
+  formatBirthday,
   daysBetween,
   localize,
   localizeGame,
@@ -45,11 +46,21 @@ test("compare", () => {
   const date: Attribute = { key: "d", label: "Sortie", kind: "ordered" };
   assert.equal(compare(date, { name: "B", d: "2020-09" }, { name: "A", d: "2024-03" }), "higher");
   assert.equal(compare(date, { name: "B", d: "2025-01" }, { name: "A", d: "2024-12" }), "lower");
+  // Anniversaire « MM-JJ » : comparé par mois puis par jour.
+  assert.equal(compare(date, { name: "B", d: "03-09" }, { name: "A", d: "03-10" }), "higher");
+  assert.equal(compare(date, { name: "B", d: "12-01" }, { name: "A", d: "02-29" }), "lower");
   const patch: Attribute = { key: "p", label: "Patch", kind: "ordered" };
   assert.equal(compare(patch, { name: "B", p: "2.9" }, { name: "A", p: "2.10" }), "higher");
   assert.equal(compare(patch, { name: "B", p: "5.8" }, { name: "A", p: "6.0 (Luna I)" }), "higher");
   assert.equal(compare(patch, { name: "B", p: "7.0" }, { name: "A", p: "6.7 (Luna VIII)" }), "lower");
   assert.equal(compare(patch, { name: "B", p: "6.1 (Luna II)" }, { name: "A", p: "6.0 (Luna I)" }), "lower");
+});
+
+test("formatBirthday", () => {
+  assert.equal(formatBirthday("03-09", "fr"), "9 mars");
+  assert.equal(formatBirthday("10-01", "fr"), "1er octobre");
+  assert.equal(formatBirthday("02-29", "en"), "February 29");
+  assert.equal(formatBirthday("2024-03", "fr"), "2024-03");
 });
 
 test("compare : listes (genre « les deux », factions multiples)", () => {

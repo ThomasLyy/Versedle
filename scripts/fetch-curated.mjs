@@ -5,7 +5,7 @@ import { anilist, l, mediawiki, save } from "./lib.mjs";
 
 const slug = process.argv[2];
 const { franchise, columns, arcs, EN, rows, ANILIST = {}, IMAGES = {}, IMAGE_WIKI } = await import(`./data/${slug}.mjs`);
-// Portraits imposés : fichiers d'un wiki, changés en URL directe.
+// Portraits imposés : fichiers d'un wiki, changés en URL directe ; ou [URL, gauche, haut, côté] avec le carré à garder.
 const forced = IMAGE_WIKI ? await mediawiki(IMAGE_WIKI).fileUrls(Object.values(IMAGES)) : new Map();
 const lost = Object.values(IMAGES).filter((f) => !forced.has(f));
 if (IMAGE_WIKI) assert.equal(lost.length, 0, `fichiers absents du wiki : ${lost.join(", ")}`);
@@ -33,6 +33,7 @@ for (let page = 1, more = true; more; page++) {
 const missing = [];
 for (const c of characters) {
   const name = typeof c.name === "string" ? c.name : c.name.en;
+  if (Array.isArray(IMAGES[name])) { [c.image, ...c.crop] = IMAGES[name]; continue; }
   if (forced.has(IMAGES[name])) { c.image = forced.get(IMAGES[name]); continue; } // formes de Dragon Ball
   const search = ANILIST[name] ?? name.replace(/ \(.*\)$/, ""); // « Kizaru (Borsalino) » → « Kizaru »
   const d = await anilist(

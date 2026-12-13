@@ -10,12 +10,15 @@ import { updateSchedule } from "./schedule.mjs";
 /**
  * Remplace l'URL `image` de chaque perso par un portrait local 160 px WebP (public/characters/<slug>/).
  * Le nom du fichier vient de l'URL : un portrait déjà téléchargé n'est pas refait. Sans image : champ retiré.
+ * `crop` facultatif, [gauche, haut, côté] en pixels : carré à garder (visage d'une illustration en pied). Retiré du perso ensuite.
  */
 async function localImages(slug, characters, parallel, resize) {
   const dir = new URL(`../public/characters/${slug}/`, import.meta.url);
   await mkdir(dir, { recursive: true });
   let failed = 0;
   await pool(characters, parallel, async (c) => {
+    const { crop } = c;
+    delete c.crop;
     if (!c.image) return delete c.image;
     const file = `${createHash("sha1").update(c.image).digest("hex").slice(0, 12)}.webp`;
     const path = fileURLToPath(new URL(file, dir));
@@ -28,7 +31,9 @@ async function localImages(slug, characters, parallel, resize) {
         return delete c.image;
       }
       const png = Buffer.from(await res.arrayBuffer());
-      await sharp(png)
+      const img = sharp(png);
+      if (crop) img.extract({ left: crop[0], top: crop[1], width: crop[2], height: crop[2] });
+      await img
         .resize(160, 160, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 }, ...resize })
         .webp({ quality: 82 })
         .toFile(path);
