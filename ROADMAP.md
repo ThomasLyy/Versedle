@@ -4,8 +4,8 @@ Où va le projet. Les tâches concrètes du moment sont dans `TODO.md`. Rien ici
 
 ## 1. Lancement
 
-- Nom, domaine, logo.
-- Mise en ligne, SEO technique : sitemap, hreflang, Open Graph, données structurées.
+- Fait : domaine, mise en ligne, SEO technique.
+- Marque et logo, Search Console, activation de Google Analytics.
 - Relecture des univers récents par des connaisseurs.
 - Portraits manquants, pour sortir Nikke et Terre du Milieu, encore masqués.
 
@@ -24,7 +24,8 @@ Chaque univers garde son mode classique (les indices). Les autres modes s'ajoute
 Le filtre de l'accueil accepte de nouvelles catégories sans toucher à la page (`categories` dans `src/lib/game.ts`).
 
 - **Films et séries :** MCU (Marvel au cinéma), Le Seigneur des anneaux, Game of Thrones. Harry Potter écarté : pas de source de portraits assez complète.
-- **Jeux vidéo :** Zelda, Final Fantasy, Street Fighter, Smash Bros.
+- **Jeux vidéo :** Dota 2 et Animal Crossing (les prochains), Zelda, Final Fantasy, Smash Bros, Tekken, Street Fighter, SoulCalibur. Pour ces trois jeux de combat, fiches disponibles sur les wikis Fandom, mais pas encore de source d'images autorisée.
+- **Méchants (titre à trouver) :** tueurs et monstres de fiction, toutes œuvres confondues (Freddy Krueger, Ghostface, Hannibal Lecter…).
 - **Anime / Manga :** One Punch Man, Demon Slayer, Jujutsu Kaisen, Hunter × Hunter, Attack on Titan, Bleach (à refaire).
 - **Comics, dessins animés :** Avatar, Disney.
 
