@@ -536,7 +536,7 @@ const all: GameDef[] = [
       exact("personality", "Personnalité", "Personality"),
       GENDER,
       exact("color", "Couleur dominante", "Main color"),
-      exact("hobby", "Loisir", "Hobby"),
+      exact("hobby", "Hobby", "Hobby"),
       { key: "birthday", label: { fr: "Anniversaire", en: "Birthday" }, kind: "ordered" },
     ],
     characters: animalCrossing,
