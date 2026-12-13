@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
 import {
   compare,
+  formatBirthday,
   isDay,
   normalize,
   REVEAL_AFTER,
@@ -106,7 +107,7 @@ function format(value: Value, unit: string | undefined, lang: Locale) {
     const n = value.toLocaleString(lang, { notation: value >= 1e6 ? "compact" : "standard", maximumFractionDigits: 2 });
     return `${n}${unit ? ` ${unit}` : ""}`;
   }
-  return value;
+  return formatBirthday(value, lang);
 }
 
 function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale; day: string; today: string; answerId: string }) {

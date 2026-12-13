@@ -116,9 +116,8 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Portraits un peu coupés : Lina, Death Prophet.
 
 ### Animal Crossing (`scripts/fetch-animal-crossing.mjs`)
-- [ ] Villageois de la mise à jour 2.0 et de la collab Sanrio absents de la source.
-- [ ] Personnalités et loisirs traduits à la main : reprendre les termes du jeu.
-- [ ] 15 paires de villageois ont les mêmes indices : elles ne sont jamais la réponse du jour.
+- [ ] 4 villageois de la mise à jour 3.0 absents, faute de portrait : Mineru, Tulin, Cece et Viché.
+- [ ] Couleur dominante classée à l'œil (`scripts/data/animal-crossing.mjs`) : faire relire, surtout les bicolores et les teintes limites (ambre, turquoise, crème).
 
 ### Overwatch (`scripts/fetch-overwatch.mjs`)
 - [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.

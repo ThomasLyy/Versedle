@@ -16,8 +16,8 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
     date: "2026-12-13",
     title: { fr: "Dota 2 et Animal Crossing", en: "Dota 2 and Animal Crossing" },
     items: {
-      fr: ["Nouvel univers : Dota 2, avec ses 128 héros.", "Nouvel univers : Animal Crossing, avec 391 villageois de New Horizons."],
-      en: ["New universe: Dota 2, with all 128 heroes.", "New universe: Animal Crossing, with 391 villagers from New Horizons."],
+      fr: ["Nouvel univers : Dota 2, avec ses 128 héros.", "Nouvel univers : Animal Crossing, avec 413 villageois de New Horizons."],
+      en: ["New universe: Dota 2, with all 128 heroes.", "New universe: Animal Crossing, with 413 villagers from New Horizons."],
     },
   },
   {
