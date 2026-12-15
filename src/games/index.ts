@@ -741,7 +741,7 @@ const all: GameDef[] = [
       exact("blood", "Sang", "Blood status"),
       exact("house", "Maison", "House"),
       exact("camp", "Camp", "Allegiance"),
-      exact("job", "Métier", "Occupation"),
+      exact("job", "Occupation", "Occupation"),
       exact("patronus", "Patronus", "Patronus"),
       exact("dead", "Vivant/Mort", "Alive/Dead"),
       { key: "arc", label: { fr: "Première apparition", en: "First appearance" }, kind: "ordered" },
