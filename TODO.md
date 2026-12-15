@@ -119,7 +119,7 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Couleur dominante classée à l'œil (`scripts/data/animal-crossing.mjs`) : faire relire, surtout les bicolores et les teintes limites (ambre, turquoise, crème).
 
 ### Disney (`scripts/data/disney.mjs`)
-- [ ] Couleurs choisies à l'œil sur les portraits : faire relire, surtout celles des persos à plusieurs tenues.
+- [ ] Couleurs choisies à l'œil sur les portraits (148 persos, 30 films) : faire relire, surtout celles des persos à plusieurs tenues.
 - [ ] Portraits du wiki Fandom téléchargés avec des en-têtes de navigateur (`FANDOM_HEADERS` dans `scripts/lib.mjs`) : à refaire si le wiki change de règle.
 
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
