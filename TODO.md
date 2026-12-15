@@ -130,6 +130,14 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Statuts traduits à la main : « Feu infernal » (Hellfireblight), « Goudron » (Tar), « Fléau sanguin » (Bloodblight)… à aligner sur les termes du jeu.
 - [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
 
+### Harry Potter (`scripts/data/harry-potter.mjs`)
+- [ ] Camp, Métier et Vivant/Mort écrits à la main (196 personnages) : faire relire par un fan.
+- [ ] Couleur absente du wiki pour une soixantaine de personnages : prise sur les films, à vérifier.
+- [ ] Sang « Inconnu » quand le wiki hésite (« Pure-blood or half-blood ») : Luna, Cho, Rita Skeeter…
+- [ ] Portraits dessinés (pas de version film) : Charlie Weasley, Dennis Crivey, Marietta, Emmeline Vance, Sturgis Podmore, Hestia Jones, les Gaunt, Ludo Verpey, Walburga, Errol, Ronan.
+- [ ] Lavande Brown morte et Rafleur mort : choix du wiki (champ « died »), le livre reste flou.
+- [ ] Écartés : Alicia Spinnet (jumelle de Katie Bell), fondateurs de Poudlard, Kendra Dumbledore, Florian Fortarôme.
+
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
 - [ ] Persos absents, faute de portrait : Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah.
 - [ ] À faire relire par un joueur : affiliations (anciennes comprises), premier jeu jouable (A.B.A = Isuka, Raven = Xrd) et traductions françaises.

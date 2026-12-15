@@ -10,6 +10,8 @@ import bleachSchedule from "./bleach/schedule.json" with { type: "json" };
 import dc from "./dc/characters.json" with { type: "json" };
 import dcSchedule from "./dc/schedule.json" with { type: "json" };
 import disney from "./disney/characters.json" with { type: "json" };
+import harryPotter from "./harry-potter/characters.json" with { type: "json" };
+import harryPotterSchedule from "./harry-potter/schedule.json" with { type: "json" };
 import disneySchedule from "./disney/schedule.json" with { type: "json" };
 import dota2 from "./dota2/characters.json" with { type: "json" };
 import dota2Schedule from "./dota2/schedule.json" with { type: "json" };
@@ -721,6 +723,32 @@ const all: GameDef[] = [
     ],
     characters: starWars,
     schedule: starWarsSchedule,
+  },
+  // Harry Potter : les 7 livres et les 3 films Animaux fantastiques, infobox du wiki Fandom relue à la main (scripts/data/harry-potter.mjs).
+  {
+    slug: "harry-potter",
+    categories: ["film-series"],
+    accent: "#d4a843",
+    featured: ["Harry Potter", "Hermione Granger", "Albus Dumbledore", "Severus Snape", "Dobby"],
+    title: "Harry Potter",
+    description: {
+      fr: "Trouve le personnage Harry Potter du jour : sorcier, moldu ou créature, des 7 livres et des films Animaux fantastiques.",
+      en: "Find today's Harry Potter character: a wizard, Muggle or creature from the 7 books and the Fantastic Beasts films.",
+    },
+    attributes: [
+      GENDER,
+      exact("species", "Espèce", "Species"),
+      exact("blood", "Sang", "Blood status"),
+      exact("house", "Maison", "House"),
+      exact("camp", "Camp", "Allegiance"),
+      exact("job", "Métier", "Occupation"),
+      exact("color", "Couleur", "Color"),
+      exact("patronus", "Patronus", "Patronus"),
+      exact("dead", "Vivant/Mort", "Alive/Dead"),
+      { key: "arc", label: { fr: "Première apparition", en: "First appearance" }, kind: "ordered" },
+    ],
+    characters: harryPotter,
+    schedule: harryPotterSchedule,
   },
   // Disney : princesses, princes charmants, héros, acolytes et méchants de 30 grands classiques, écrits à la main (scripts/data/disney.mjs), portraits du wiki Fandom.
   {
