@@ -91,7 +91,7 @@ const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Fi
 
 // Univers prêts mais retirés du site : trop de portraits manquants (Nikke, Terre du Milieu) ou à remplacer (Bleach).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["bleach", "middle-earth", "nikke"]);
+const HIDDEN = new Set(["bleach", "nikke"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
