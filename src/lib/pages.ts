@@ -16,8 +16,8 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
     date: "2026-12-15",
     title: { fr: "Disney", en: "Disney" },
     items: {
-      fr: ["Nouvel univers : Disney, avec 83 princesses, princes charmants, acolytes et méchants."],
-      en: ["New universe: Disney, with 83 princesses, Prince Charmings, sidekicks and villains."],
+      fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants."],
+      en: ["New universe: Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains."],
     },
   },
   {
