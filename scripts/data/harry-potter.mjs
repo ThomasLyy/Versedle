@@ -3,7 +3,7 @@
 // Maison : « Autre école » pour Beauxbâtons, Durmstrang et Ilvermorny ; « Inconnue » pour un sorcier dont la maison n'est pas connue, « Aucune » pour les autres.
 // Camp : allégeance pendant l'histoire, écrite à la main (Poudlard = personnel, fantômes, portraits). Pas de couleur : trop souvent prise de mémoire sur les films.
 // Patronus : forme connue, sinon « Aucun ». Vivant/Mort : à la fin de l'œuvre (fantômes et portraits : morts), d'après le champ « died » du wiki.
-// Métier : pendant l'histoire. Joueur de Quidditch : équipe de maison ou professionnel. Première apparition : selon la marque « 1st » du wiki (tri ↑/↓).
+// Occupation : pendant l'histoire. Joueur de Quidditch : équipe de maison ou professionnel. Première apparition : selon la marque « 1st » du wiki (tri ↑/↓).
 export const franchise = "Harry Potter";
 export const columns = ["name", "gender", "species", "blood", "house", "camp", "arc", "patronus", "dead", "job"];
 export const arcs = [
