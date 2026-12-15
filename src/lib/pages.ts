@@ -14,10 +14,10 @@ const N = SITE.name;
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
     date: "2026-12-15",
-    title: { fr: "Disney", en: "Disney" },
+    title: { fr: "Disney et Monster Hunter", en: "Disney and Monster Hunter" },
     items: {
-      fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants."],
-      en: ["New universe: Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains."],
+      fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants.", "Nouvel univers : Monster Hunter, avec 213 grands monstres des jeux principaux."],
+      en: ["New universe: Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains.", "New universe: Monster Hunter, with 213 large monsters from the main games."],
     },
   },
   {
@@ -162,7 +162,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
@@ -190,7 +190,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },

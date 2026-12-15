@@ -122,6 +122,12 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Couleurs choisies à l'œil sur les portraits (148 persos, 30 films) : faire relire, surtout celles des persos à plusieurs tenues.
 - [ ] Portraits du wiki Fandom téléchargés avec des en-têtes de navigateur (`FANDOM_HEADERS` dans `scripts/lib.mjs`) : à refaire si le wiki change de règle.
 
+### Monster Hunter (`scripts/fetch-monster-hunter.mjs`, `scripts/data/monster-hunter.mjs`)
+- [ ] Couleurs choisies à l'œil sur les icônes (213 monstres) : faire relire par un joueur.
+- [ ] Éléments, faiblesses et statuts lus dans l'infobox du wiki Fandom, toutes générations confondues : vérifier quelques monstres connus.
+- [ ] Faiblesse absente du wiki pour Araketa et Gundoraja (« Aucun »). Safi'jiiva : « Aucun » (le wiki écrit « All »).
+- [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
+
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
 - [ ] Persos absents, faute de portrait : Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah.
 - [ ] À faire relire par un joueur : affiliations (anciennes comprises), premier jeu jouable (A.B.A = Isuka, Raven = Xrd) et traductions françaises.
