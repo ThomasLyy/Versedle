@@ -2,14 +2,41 @@
 
 Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée. La vision à plus long terme est dans `ROADMAP.md`.
 
-## Où on en est (12 décembre 2026)
+## Où on en est (15 décembre 2026)
 
 - Le site est en ligne sur `https://versedle.net` (Scaleway, déployé à chaque merge sur `main`).
 - Le SEO est en production : sitemap, robots, hreflang, images de partage, données structurées.
 - Google Analytics est codé mais **inactif** : sans le secret `GA_ID`, il n'y a ni bandeau ni mesure.
-- Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Terre du Milieu, Nikke, Bleach.
+- Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Nikke, Bleach.
+- Sortis le 15 décembre : Disney (148), Monster Hunter (211), Harry Potter (171), Terre du Milieu (69).
+- Boutons « Énigmes précédentes » / « Ta collection » sous la bannière et partage retravaillé : en ligne, **pas testés sur téléphone**.
+- Les images des wikis Fandom se téléchargent désormais (`FANDOM_HEADERS` dans `scripts/lib.mjs`, autorisé par le propriétaire). Vérifié le 15 décembre sur les wikis Dragon Ball, LOTR, Nikke, Guilty Gear, Tekken, Street Fighter et SoulCalibur.
 
-Pour reprendre : d'abord « Analytics et référencement », puis « À vérifier en ligne ».
+Pour reprendre : d'abord « Univers demandés » (Tekken, Street Fighter, SoulCalibur), puis « Débloqués par les images Fandom ».
+
+## Univers demandés (15 décembre 2026)
+
+Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est commencé, sauf l'étude des sources.
+
+- [ ] **Faire valider les indices avant de construire.** Proposition :
+  - commun : Genre, Origine (pays), Style de combat regroupé (Karaté, Boxe, Lutte, Kung-fu…), Taille (triée), Premier jeu (trié) ;
+  - Tekken : + Espèce (Humain, Démon, Robot, Animal…) ;
+  - Street Fighter : + Groupe sanguin ;
+  - SoulCalibur : Arme (type) à la place du style, + Alignement si le wiki le donne.
+  - Puis vérifier les doublons et ajouter un indice si besoin, comme pour les autres univers.
+- [ ] **Roster :** persos jouables des jeux principaux, invités compris (Akuma, Noctis, Geralt…). Faire trancher par le propriétaire.
+- [ ] **Sources :** infobox des wikis Fandom `tekken`, `streetfighter`, `soulcalibur` (API MediaWiki, `mediawiki()` dans `scripts/lib.mjs`).
+  - Tekken : `gender`, `species`, `origin`, `style`, `height`, `game`, `hair`, `blood type`, `status`.
+  - Street Fighter : `birthplace`, `height`, `bloodtype`, `style`, `hair`, `eyes`.
+  - SoulCalibur : `name`, `games`… (champs à relever, l'infobox est longue).
+  - Portraits : champ `image` de l'infobox, à contrôler sur planche contact.
+- [ ] Noms français : les jeux gardent les noms anglais, sauf exceptions à relever.
+
+## Débloqués par les images Fandom
+
+- [ ] **Dragon Ball :** décommenter `IMAGE_WIKI` dans `scripts/data/dragon-ball.mjs` et relancer : les 47 portraits par forme sont déjà choisis.
+- [ ] **Guilty Gear :** ajouter les 9 persos absents faute de portrait (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah) avec les images du wiki `guiltygear`.
+- [ ] **Nikke :** compléter les 96 portraits manquants (`scripts/fetch-nikke.mjs`, wiki Fandom), puis le sortir de `HIDDEN`.
 
 ## Analytics et référencement
 
@@ -26,6 +53,7 @@ Pour reprendre : d'abord « Analytics et référencement », puis « À vérifie
 ## À vérifier en ligne
 
 - [ ] Bandeau cookies sur mobile (pas encore testé ; demande `GA_ID`).
+- [ ] Sur téléphone : les deux boutons sous la bannière (moitié-moitié) et le bouton Partager (feuille de partage native).
 - [ ] Aperçu de partage d'un lien sur Discord, X et WhatsApp : accueil et un univers.
 - [ ] Jouer une partie complète sur chaque univers sur mobile : jour même, puis un jour passé via l'historique. Vérifier stats, série et partage.
 
@@ -38,7 +66,7 @@ Pour reprendre : d'abord « Analytics et référencement », puis « À vérifie
 
 Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer dans `changelog` (`src/lib/pages.ts`).
 
-- [ ] **Terre du Milieu** (`middle-earth`) : aucun portrait. Lancer `npm run data:middle-earth`.
+- [x] **Terre du Milieu** (`middle-earth`) : sortie le 15 décembre 2026. Portraits sombres à remplacer un jour : Gil-galad, Bolg, Yazneg.
 - [ ] **Nikke** : 118 portraits sur 214.
 - [ ] **Bleach** : à remplacer ou à supprimer.
 
@@ -193,6 +221,7 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
 ### Illustrations manquantes des univers envisagés
 
 Relevé du 13 décembre 2026 : rosters des wikis Fandom comparés par nom aux portraits d'AniList, images non contrôlées à l'œil.
+Depuis le 15 décembre, les images des wikis Fandom eux-mêmes sont téléchargeables : les manques ci-dessous peuvent venir de là.
 
 - [ ] **Apex Legends**, univers abandonné pour l'instant, 24 portraits trouvés sur 28. Il manque Rampart, Seer, Newcastle et Vantage.
   - Images : vignettes des guides de cosplay d'EA (https://www.ea.com/games/apex-legends/community-resources).

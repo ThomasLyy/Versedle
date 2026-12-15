@@ -126,6 +126,7 @@ export const PAGE = {
 };
 export const FILE = {
   Gollum: "Gollum crouching in films.jpg",
+  Tauriel: "Tauriel portrait - EmpireMag.jpg",
   Radagast: "Radagast with Eagles - BotFA.png",
   Denethor: "Lord Denethor.jpg",
   Lurtz: "Lurtz 2.jpg",
