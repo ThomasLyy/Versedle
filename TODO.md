@@ -131,12 +131,12 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
 
 ### Harry Potter (`scripts/data/harry-potter.mjs`)
-- [ ] Camp, Métier et Vivant/Mort écrits à la main (196 personnages) : faire relire par un fan.
+- [ ] Camp, Métier et Vivant/Mort écrits à la main (174 personnages) : faire relire par un fan.
 - [ ] Couleur absente du wiki pour une soixantaine de personnages : prise sur les films, à vérifier.
 - [ ] Sang « Inconnu » quand le wiki hésite (« Pure-blood or half-blood ») : Luna, Cho, Rita Skeeter…
-- [ ] Portraits dessinés (pas de version film) : Charlie Weasley, Dennis Crivey, Marietta, Emmeline Vance, Sturgis Podmore, Hestia Jones, les Gaunt, Ludo Verpey, Walburga, Errol, Ronan.
+- [ ] Portraits dessinés alors que le perso est dans les films : Emmeline Vance, Walburga, Errol, Ronan, Norbert. Chercher une image de film.
 - [ ] Lavande Brown morte et Rafleur mort : choix du wiki (champ « died »), le livre reste flou.
-- [ ] Écartés : Alicia Spinnet (jumelle de Katie Bell), fondateurs de Poudlard, Kendra Dumbledore, Florian Fortarôme.
+- [ ] Écartés : Alicia Spinnet (jumelle de Katie Bell), fondateurs de Poudlard, Kendra Dumbledore, Florian Fortarôme, et les 22 persos absents des films (Theodore Nott, Charlie Weasley, Peeves, Regulus Black, les Gaunt, Ludo Verpey…).
 
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
 - [ ] Persos absents, faute de portrait : Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah.
