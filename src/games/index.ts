@@ -37,6 +37,8 @@ import marvel from "./marvel/characters.json" with { type: "json" };
 import marvelSchedule from "./marvel/schedule.json" with { type: "json" };
 import middleEarth from "./middle-earth/characters.json" with { type: "json" };
 import middleEarthSchedule from "./middle-earth/schedule.json" with { type: "json" };
+import monsterHunter from "./monster-hunter/characters.json" with { type: "json" };
+import monsterHunterSchedule from "./monster-hunter/schedule.json" with { type: "json" };
 import mha from "./my-hero-academia/characters.json" with { type: "json" };
 import mhaSchedule from "./my-hero-academia/schedule.json" with { type: "json" };
 import naruto from "./naruto/characters.json" with { type: "json" };
@@ -564,6 +566,25 @@ const all: GameDef[] = [
     ],
     characters: dota2,
     schedule: dota2Schedule,
+  },
+  // Monster Hunter : grands monstres des jeux principaux, infobox du wiki Fandom (scripts/fetch-monster-hunter.mjs).
+  {
+    slug: "monster-hunter",
+    categories: ["video-game"],
+    accent: "#e8a33d",
+    featured: ["Rathalos", "Zinogre", "Nargacuga", "Tigrex", "Fatalis"],
+    title: "Monster Hunter",
+    description: find("le monstre", "monster"),
+    attributes: [
+      exact("class", "Classe", "Class"),
+      exact("element", "Élément", "Element"),
+      exact("weakness", "Faiblesse", "Weakness"),
+      exact("ailments", "Statuts", "Ailments"),
+      exact("color", "Couleur", "Color"),
+      { key: "generation", label: { fr: "Génération", en: "Generation" }, kind: "ordered" },
+    ],
+    characters: monsterHunter,
+    schedule: monsterHunterSchedule,
   },
   {
     slug: "guilty-gear",
