@@ -25,7 +25,7 @@ async function localImages(slug, characters, parallel, resize) {
     try {
       await access(path);
     } catch {
-      const res = await fetchRetry(c.image);
+      const res = await fetchRetry(c.image, c.image.includes("static.wikia.nocookie.net") ? FANDOM_HEADERS : undefined);
       if (!res?.ok) {
         failed++;
         return delete c.image;
@@ -43,10 +43,16 @@ async function localImages(slug, characters, parallel, resize) {
   if (failed) console.warn(`${failed} portrait(s) introuvable(s), le jeu affichera l'initiale.`);
 }
 
+// Les images Fandom répondent 403 sans en-têtes de navigateur (autorisé par le propriétaire du projet, 15 décembre 2026).
+const FANDOM_HEADERS = {
+  "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  referer: "https://www.fandom.com/",
+};
+
 /** Réponse OK après au plus 3 essais (erreur HTTP ou coupure réseau), sinon la dernière réponse (null si coupure). */
-async function fetchRetry(url) {
+async function fetchRetry(url, headers) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url).catch(() => null);
+    const res = await fetch(url, { headers }).catch(() => null);
     if (res?.ok || res?.status === 404 || attempt === 3) return res;
     await new Promise((r) => setTimeout(r, 1000 * attempt));
   }
