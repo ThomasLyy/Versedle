@@ -1,7 +1,8 @@
-// Disney : les 13 princesses officielles, plus Anna et Elsa, leurs princes charmants et leurs acolytes. Tout est écrit à la main.
+// Disney : les 13 princesses officielles, plus Anna et Elsa, leurs princes charmants, leurs acolytes et le méchant de chaque film.
+// Acolyte : celui du héros comme celui du méchant (Iago, Lucifer, Diablo). Tout est écrit à la main.
 // Rôle « Prince charmant » : le héros amoureux, prince ou non (Aladdin, Flynn Rider, Kristoff…).
 // Magie : le perso a lui-même un pouvoir magique (Elsa, les cheveux de Raiponce, le Génie, le Tapis). Être maudit ne compte pas (la Bête, Lumière).
-// Couleur : celle qui ressort du perso (tenue, sinon pelage ou corps), choisie à l'œil, le portrait montre la tenue retenue (robe de bal de Belle, robe nénuphar de Tiana).
+// Couleur : celle qui ressort du perso (tenue, sinon pelage ou corps), choisie à l'œil, le portrait montre la tenue retenue (robe de bal de Belle, robe nénuphar de Tiana, Hans au couronnement).
 // Région : celle où se passe le film. Film : rangé par année de sortie (tri ↑/↓).
 export const franchise = "Disney";
 export const columns = ["name", "gender", "role", "species", "region", "magic", "color", "arc"];
@@ -25,12 +26,15 @@ export const EN = {
   // Noms
   "Blanche-Neige": "Snow White", Cendrillon: "Cinderella", Aurore: "Aurora", Raiponce: "Rapunzel", Vaiana: "Moana",
   "Le Prince": "The Prince", "Le Prince charmant": "Prince Charming", Philippe: "Phillip", "La Bête": "Beast", Shang: "Li Shang",
+  "La Reine": "Evil Queen", "Madame de Trémaine": "Lady Tremaine", "Maléfique": "Maleficent", "Le gouverneur Ratcliffe": "Governor Ratcliffe",
+  "Docteur Facilier": "Dr. Facilier", "Mère Gothel": "Mother Gothel",
   Simplet: "Dopey", "La Marraine la bonne fée": "Fairy Godmother", "Pâquerette": "Fauna", Pimprenelle: "Merryweather",
   "Sébastien": "Sebastian", Polochon: "Flounder", "Eurêka": "Scuttle", "Big Ben": "Cogsworth", "Mme Samovar": "Mrs. Potts", Zip: "Chip",
   "Le Génie": "Genie", "Le Tapis": "Magic Carpet", "Grand-mère Feuillage": "Grandmother Willow",
   // Valeurs
   Homme: "Male", Femme: "Female", Aucun: "None",
-  Princesse: "Princess", "Prince charmant": "Prince Charming", Acolyte: "Sidekick",
+  Princesse: "Princess", "Prince charmant": "Prince Charming", Acolyte: "Sidekick", "Méchant": "Villain",
+  Chat: "Cat", Corbeau: "Raven", Pieuvre: "Octopus", Perroquet: "Parrot", Ours: "Bear",
   Humain: "Human", "Sirène": "Mermaid", Nain: "Dwarf", "Fée": "Fairy", Souris: "Mouse", Cheval: "Horse", Crabe: "Crab", Poisson: "Fish",
   Mouette: "Seagull", Chien: "Dog", Chandelier: "Candelabra", Horloge: "Clock", "Théière": "Teapot", Tasse: "Teacup", "Génie": "Genie",
   Tapis: "Carpet", Singe: "Monkey", Tigre: "Tiger", "Raton laveur": "Raccoon", Colibri: "Hummingbird", Arbre: "Tree", Grillon: "Cricket",
@@ -42,20 +46,23 @@ export const EN = {
   Bleu: "Blue", Violet: "Purple", Rose: "Pink",
 };
 
-const M = "Homme", F = "Femme", P = "Princesse", C = "Prince charmant", A = "Acolyte", H = "Humain";
+const M = "Homme", F = "Femme", P = "Princesse", C = "Prince charmant", A = "Acolyte", V = "Méchant", H = "Humain";
 const EU = "Europe", ME = "Moyen-Orient", NA = "Amérique du Nord", AS = "Asie", OC = "Océanie", Y = "Oui", N = "Non";
 
 export const rows = [
   // Blanche-Neige
-  ["Blanche-Neige", F, P, H, EU, N, "Bleu", 1],
+  ["Blanche-Neige", F, P, H, EU, N, "Rouge", 1],
   ["Le Prince", M, C, H, EU, N, "Rouge", 1],
   ["Simplet", M, A, "Nain", EU, N, "Vert", 1],
+  ["La Reine", F, V, H, EU, Y, "Violet", 1],
   // Cendrillon
   ["Cendrillon", F, P, H, EU, N, "Bleu", 2],
   ["Le Prince charmant", M, C, H, EU, N, "Blanc", 2],
   ["La Marraine la bonne fée", F, A, "Fée", EU, Y, "Bleu", 2],
   ["Gus", M, A, "Souris", EU, N, "Jaune", 2],
   ["Jaq", M, A, "Souris", EU, N, "Rouge", 2],
+  ["Madame de Trémaine", F, V, H, EU, N, "Rouge", 2],
+  ["Lucifer", M, A, "Chat", EU, N, "Gris", 2],
   // La Belle au bois dormant
   ["Aurore", F, P, H, EU, N, "Rose", 3],
   ["Philippe", M, C, H, EU, N, "Rouge", 3],
@@ -63,6 +70,8 @@ export const rows = [
   ["Pâquerette", F, A, "Fée", EU, Y, "Vert", 3],
   ["Pimprenelle", F, A, "Fée", EU, Y, "Bleu", 3],
   ["Samson", M, A, "Cheval", EU, N, "Blanc", 3],
+  ["Maléfique", F, V, "Fée", EU, Y, "Noir", 3],
+  ["Diablo", M, A, "Corbeau", EU, N, "Noir", 3],
   // La Petite Sirène
   ["Ariel", F, P, "Sirène", EU, N, "Vert", 4],
   ["Eric", M, C, H, EU, N, "Blanc", 4],
@@ -70,6 +79,7 @@ export const rows = [
   ["Polochon", M, A, "Poisson", EU, N, "Jaune", 4],
   ["Eurêka", M, A, "Mouette", EU, N, "Blanc", 4],
   ["Max", M, A, "Chien", EU, N, "Blanc", 4],
+  ["Ursula", F, V, "Pieuvre", EU, Y, "Violet", 4],
   // La Belle et la Bête
   ["Belle", F, P, H, EU, N, "Jaune", 5],
   ["La Bête", M, C, H, EU, N, "Marron", 5],
@@ -77,6 +87,8 @@ export const rows = [
   ["Big Ben", M, A, "Horloge", EU, N, "Marron", 5],
   ["Mme Samovar", F, A, "Théière", EU, N, "Blanc", 5],
   ["Zip", M, A, "Tasse", EU, N, "Blanc", 5],
+  ["Gaston", M, V, H, EU, N, "Rouge", 5],
+  ["LeFou", M, A, H, EU, N, "Marron", 5],
   // Aladdin
   ["Jasmine", F, P, H, ME, N, "Bleu", 6],
   ["Aladdin", M, C, H, ME, N, "Violet", 6],
@@ -84,47 +96,57 @@ export const rows = [
   ["Le Tapis", "Aucun", A, "Tapis", ME, Y, "Violet", 6],
   ["Abu", M, A, "Singe", ME, N, "Marron", 6],
   ["Rajah", M, A, "Tigre", ME, N, "Orange", 6],
+  ["Jafar", M, V, H, ME, Y, "Noir", 6],
+  ["Iago", M, A, "Perroquet", ME, N, "Rouge", 6],
   // Pocahontas
   ["Pocahontas", F, P, H, NA, N, "Marron", 7],
   ["John Smith", M, C, H, NA, N, "Bleu", 7],
   ["Meeko", M, A, "Raton laveur", NA, N, "Gris", 7],
   ["Flit", M, A, "Colibri", NA, N, "Vert", 7],
   ["Grand-mère Feuillage", F, A, "Arbre", NA, Y, "Vert", 7],
+  ["Le gouverneur Ratcliffe", M, V, H, NA, N, "Violet", 7],
   // Mulan
   ["Mulan", F, P, H, AS, N, ["Rouge", "Bleu"], 8],
   ["Shang", M, C, H, AS, N, "Rouge", 8],
   ["Mushu", M, A, "Dragon", AS, Y, "Rouge", 8],
   ["Cri-Kee", M, A, "Grillon", AS, N, "Violet", 8],
   ["Khan", M, A, "Cheval", AS, N, "Noir", 8],
+  ["Shan Yu", M, V, H, AS, N, "Gris", 8],
   // La Princesse et la Grenouille
   ["Tiana", F, P, H, NA, N, "Vert", 9],
   ["Naveen", M, C, H, NA, N, "Marron", 9],
   ["Louis", M, A, "Alligator", NA, N, "Vert", 9],
   ["Ray", M, A, "Luciole", NA, N, "Jaune", 9],
   ["Mama Odie", F, A, H, NA, Y, "Blanc", 9],
+  ["Docteur Facilier", M, V, H, NA, Y, "Violet", 9],
   // Raiponce
   ["Raiponce", F, P, H, EU, Y, "Violet", 10],
   ["Flynn Rider", M, C, H, EU, N, "Bleu", 10],
   ["Pascal", M, A, "Caméléon", EU, N, "Vert", 10],
   ["Maximus", M, A, "Cheval", EU, N, "Blanc", 10],
+  ["Mère Gothel", F, V, H, EU, N, "Rouge", 10],
   // Rebelle
   ["Merida", F, P, H, EU, N, "Vert", 11],
   ["Angus", M, A, "Cheval", EU, N, "Noir", 11],
+  ["Mor'du", M, V, "Ours", EU, N, "Noir", 11],
   // La Reine des neiges
   ["Anna", F, P, H, EU, N, "Vert", 12],
   ["Elsa", F, P, H, EU, Y, "Bleu", 12],
-  ["Kristoff", M, C, H, EU, N, "Marron", 12],
+  ["Kristoff", M, C, H, EU, N, "Bleu", 12],
   ["Olaf", M, A, "Bonhomme de neige", EU, N, "Blanc", 12],
   ["Sven", M, A, "Renne", EU, N, "Marron", 12],
+  ["Hans", M, V, H, EU, N, "Blanc", 12],
   // Vaiana
   ["Vaiana", F, P, H, OC, N, "Rouge", 13],
   ["Maui", M, A, "Demi-dieu", OC, Y, "Marron", 13],
   ["Heihei", M, A, "Coq", OC, N, "Rouge", 13],
   ["Pua", M, A, "Cochon", OC, N, "Rose", 13],
+  ["Tamatoa", M, V, "Crabe", OC, N, "Violet", 13],
   // Raya et le Dernier Dragon
   ["Raya", F, P, H, AS, N, "Marron", 14],
   ["Sisu", F, A, "Dragon", AS, Y, "Bleu", 14],
   ["Tuk Tuk", M, A, "Créature", AS, N, "Marron", 14],
+  ["Namaari", F, V, H, AS, N, "Blanc", 14],
 ];
 
 // Portraits : fichiers du wiki Disney (Fandom), « Profile - … » le plus souvent.
@@ -157,5 +179,10 @@ export const IMAGES = {
   Merida: "Profile - Merida.jpeg", Angus: [`${WIKI}2/21/Angus-Brave.png/revision/latest?cb=20131111054017`, 0, 0, 650],
   Anna: "Profile - Anna.jpeg", Elsa: "Profile - Elsa.jpeg", Kristoff: "Profile - Kristoff.jpeg", Olaf: "Profile - Olaf.jpeg", Sven: "Profile - Sven.jpeg",
   Moana: "Profile - Moana.png", Maui: "Profile - Maui.jpeg", Heihei: "Profile - Heihei.jpeg", Pua: "Profile - Pua.jpeg",
+  "Evil Queen": "Profile - The Evil Queen.jpeg", "Lady Tremaine": "Profile - Lady Tremaine.jpeg", Lucifer: "Profile - Lucifer.jpeg",
+  Maleficent: "Profile - Maleficent.jpeg", Diablo: "Diablo.png", Ursula: "Profile - Ursula.jpeg", Gaston: "Profile - Gaston.jpeg",
+  LeFou: "Profile - LeFou.jpeg", Jafar: "Profile - Jafar.jpeg", Iago: "Profile - Iago.jpeg", "Governor Ratcliffe": "Profile - Governor Ratcliffe.png",
+  "Shan Yu": "Profile - Shan Yu.jpeg", "Dr. Facilier": "Profile - Dr. Facilier.jpeg", "Mother Gothel": "Profile - Mother Gothel.jpeg",
+  "Mor'du": "Mordu.jpg", Hans: [`${WIKI}0/0b/Hans_DHBM.png/revision/latest?cb=20260130150446`, 120, 0, 260], Tamatoa: "Profile - Tamatoa.jpeg", Namaari: "Profile - Namaari.png",
   Raya: "Profile - Raya.jpg", Sisu: "Profile - Sisu.jpeg", "Tuk Tuk": "Profile — Tuk Tuk.jpeg",
 };

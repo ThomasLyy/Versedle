@@ -701,16 +701,16 @@ const all: GameDef[] = [
     characters: starWars,
     schedule: starWarsSchedule,
   },
-  // Disney : princesses, princes charmants et acolytes de 14 films, écrits à la main (scripts/data/disney.mjs), portraits du wiki Fandom.
+  // Disney : princesses, princes charmants, acolytes et méchants de 14 films, écrits à la main (scripts/data/disney.mjs), portraits du wiki Fandom.
   {
     slug: "disney",
     categories: ["film-series"],
     accent: "#6fa8ff",
-    featured: ["Ariel", "Belle", "Genie", "Elsa", "Mushu"],
+    featured: ["Ariel", "Belle", "Genie", "Elsa", "Maleficent"],
     title: "Disney",
     description: {
-      fr: "Trouve le personnage Disney du jour : une princesse, un prince charmant ou un acolyte.",
-      en: "Find today's Disney character: a princess, a Prince Charming or a sidekick.",
+      fr: "Trouve le personnage Disney du jour : une princesse, un prince charmant, un acolyte ou un méchant.",
+      en: "Find today's Disney character: a princess, a Prince Charming, a sidekick or a villain.",
     },
     attributes: [
       GENDER,
