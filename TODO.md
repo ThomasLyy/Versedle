@@ -122,6 +122,22 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Couleurs choisies à l'œil sur les portraits (148 persos, 30 films) : faire relire, surtout celles des persos à plusieurs tenues.
 - [ ] Portraits du wiki Fandom téléchargés avec des en-têtes de navigateur (`FANDOM_HEADERS` dans `scripts/lib.mjs`) : à refaire si le wiki change de règle.
 
+### Monster Hunter (`scripts/fetch-monster-hunter.mjs`, `scripts/data/monster-hunter.mjs`)
+- [ ] Couleurs choisies à l'œil sur les icônes (211 monstres) : faire relire par un joueur.
+- [x] Faiblesses et statuts relus pour les 211 monstres (15 décembre 2026), recoupés avec mhw-db pour ceux de World.
+- [ ] Faiblesses toutes générations confondues : Teostra garde Dragon (anciens jeux), Barroth, Jyuratodus et Kulve Taroth cumulent celles de leurs états.
+- [ ] Araketa et Gundoraja écartés : ni faiblesse ni statut sur le wiki, icône d'attente. À ajouter quand le wiki sera complet.
+- [ ] Statuts traduits à la main : « Feu infernal » (Hellfireblight), « Goudron » (Tar), « Fléau sanguin » (Bloodblight)… à aligner sur les termes du jeu.
+- [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
+
+### Harry Potter (`scripts/data/harry-potter.mjs`)
+- [ ] Camp, Métier et Vivant/Mort écrits à la main (174 personnages) : faire relire par un fan.
+- [ ] Couleur absente du wiki pour une soixantaine de personnages : prise sur les films, à vérifier.
+- [ ] Sang « Inconnu » quand le wiki hésite (« Pure-blood or half-blood ») : Luna, Cho, Rita Skeeter…
+- [ ] Portraits dessinés alors que le perso est dans les films : Emmeline Vance, Walburga, Errol, Ronan, Norbert. Chercher une image de film.
+- [ ] Lavande Brown morte et Rafleur mort : choix du wiki (champ « died »), le livre reste flou.
+- [ ] Écartés : Alicia Spinnet (jumelle de Katie Bell), fondateurs de Poudlard, Kendra Dumbledore, Florian Fortarôme, et les 22 persos absents des films (Theodore Nott, Charlie Weasley, Peeves, Regulus Black, les Gaunt, Ludo Verpey…).
+
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
 - [ ] Persos absents, faute de portrait : Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah.
 - [ ] À faire relire par un joueur : affiliations (anciennes comprises), premier jeu jouable (A.B.A = Isuka, Raven = Xrd) et traductions françaises.

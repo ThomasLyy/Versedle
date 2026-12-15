@@ -88,7 +88,10 @@ export const dictionaries = {
     yes: "Oui",
     no: "Non",
     notKept: "Pas ajouté à ta collection.",
-    shareText: (title: string, day: string, n: number) => `${SITE.name} ${title} ${day} : trouvé en ${plural(n, "essai")}`,
+    shareTitle: (title: string, date: string) => `${SITE.name} · ${title} · ${date}`,
+    shareFound: (n: number) => `Trouvé en ${plural(n, "essai")}`,
+    shareLost: (n: number) => `Réponse révélée après ${plural(n, "essai")}`,
+    sharePreview: "Ton résultat, sans la réponse",
     verdict: {
       correct: "correct",
       partial: "partiellement correct",
@@ -173,8 +176,10 @@ export const dictionaries = {
     yes: "Yes",
     no: "No",
     notKept: "Not added to your collection.",
-    shareText: (title: string, day: string, n: number) =>
-      `${SITE.name} ${title} ${day}: found in ${plural(n, "guess", "guesses")}`,
+    shareTitle: (title: string, date: string) => `${SITE.name} · ${title} · ${date}`,
+    shareFound: (n: number) => `Found in ${plural(n, "guess", "guesses")}`,
+    shareLost: (n: number) => `Answer revealed after ${plural(n, "guess", "guesses")}`,
+    sharePreview: "Your result, without the answer",
     verdict: {
       correct: "correct",
       partial: "partially correct",

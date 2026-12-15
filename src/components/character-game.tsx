@@ -189,19 +189,32 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
     }
   }
 
-  async function share() {
-    track("puzzle_share", game.slug, guesses.length);
+  // Texte partagé : titre, score, une ligne d'emojis par essai (sans la réponse), lien.
+  function shareText() {
     const rows = guesses.map((i) =>
       game.attributes.map((a) => VERDICT_EMOJI[compare(a, game.characters[i], answer)]).join(""),
     );
+    // Au-delà de 8 essais : les 6 premiers, le nombre de lignes sautées, le dernier.
+    const shown = rows.length > 8 ? [...rows.slice(0, 6), `⋯ +${rows.length - 7}`, rows[rows.length - 1]] : rows;
+    const score = won ? t.shareFound(guesses.length) : t.shareLost(guesses.length);
+    return [t.shareTitle(game.title, formatDay(day, lang)), score, ...shown].join("\n");
+  }
+
+  async function share() {
+    track("puzzle_share", game.slug, guesses.length);
     const url = `${location.origin}/${lang}/${game.slug}${past ? `?day=${day}` : ""}`;
-    const text = `${t.shareText(game.title, day, guesses.length)}\n${rows.join("\n")}\n${url}`;
+    const text = `${shareText()}\n${url}`;
     try {
-      // navigator.clipboard n'existe qu'en https / localhost, et le navigateur peut refuser.
+      // Mobile : la feuille de partage du téléphone. Ordinateur : le presse-papier (https / localhost seulement).
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ text });
+        return;
+      }
       await navigator.clipboard.writeText(text);
       setCopied(true);
-    } catch {
-      setManualShare(text);
+      setTimeout(() => setCopied(false), 2500);
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") setManualShare(text); // partage annulé : rien à faire
     }
   }
 
@@ -212,6 +225,29 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
     <Link href={`/${lang}/${game.slug}/collection`} className={link}>
       {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)} ▶
     </Link>
+  );
+  // Partage : aperçu du résultat, puis le bouton (et le texte à copier à la main si le presse-papier refuse).
+  const shareBlock = (
+    <div className="flex w-full max-w-sm flex-col items-center gap-3">
+      <figure className="w-full border-l-4 border-accent bg-surface-2 px-4 py-3 text-left">
+        <figcaption className="label mb-2 text-muted">{t.sharePreview}</figcaption>
+        <pre className="font-mono text-sm leading-snug whitespace-pre-wrap">{shareText()}</pre>
+      </figure>
+      <button onClick={share} className="btn btn-accent">
+        {copied ? t.copied : t.share}
+      </button>
+      {manualShare && (
+        <textarea
+          readOnly
+          aria-label={t.share}
+          value={manualShare}
+          rows={manualShare.split("\n").length}
+          onFocus={(e) => e.target.select()}
+          autoFocus
+          className="w-full resize-none border border-line bg-surface-2 p-3 text-center font-mono text-sm"
+        />
+      )}
+    </div>
   );
   // Bas des panneaux de fin (trouvé ou révélé) : stats, puis la suite.
   const footer = (
@@ -250,23 +286,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
           <Avatar character={answer} size={128} className="border-b-4 border-accent" />
           <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
           {collectionLink}
-          <button
-            onClick={share}
-            className="btn btn-accent"
-          >
-            {copied ? t.copied : t.share}
-          </button>
-          {manualShare && (
-            <textarea
-              readOnly
-              aria-label={t.share}
-              value={manualShare}
-              rows={manualShare.split("\n").length}
-              onFocus={(e) => e.target.select()}
-              autoFocus
-              className="w-full max-w-xs resize-none border border-line bg-surface-2 p-3 text-center font-mono text-sm"
-            />
-          )}
+          {shareBlock}
           {footer}
         </section>
       ) : revealed ? (
@@ -290,6 +310,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
           ) : (
             <p className="text-muted">{t.notKept}</p>
           )}
+          {shareBlock}
           {footer}
         </section>
       ) : (

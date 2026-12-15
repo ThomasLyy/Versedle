@@ -45,7 +45,7 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
   const game = localizeGame(def, locale);
   const featured = featuredCharacters(def, locale);
   const t = dictionaries[locale];
-  const link = "label flex min-h-11 items-center text-accent hover:text-text";
+  const nav = "btn btn-ghost w-full justify-center border-b-2 border-accent sm:w-fit";
 
   return (
     <div style={{ "--accent": game.accent } as React.CSSProperties} className="flex flex-col gap-8">
@@ -68,17 +68,20 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
         <div className="relative flex flex-col gap-3 [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]">
           <span className="label text-accent">{t.characters(def.characters.length)}</span>
           <h1 className="headline text-6xl sm:text-7xl">{game.title}</h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-8 gap-y-1">
+          <div className="mt-1">
             <Countdown lang={locale} />
-            <Link href={`/${locale}/${game.slug}/archive`} className={link}>
-              {t.archive} ▶
-            </Link>
-            <Link href={`/${locale}/${game.slug}/collection`} className={link}>
-              {t.collectionTitle} ▶
-            </Link>
           </div>
         </div>
       </header>
+      {/* Sous la bannière, et non dedans : les portraits ne les cachent plus. */}
+      <nav className="-mt-5 grid grid-cols-2 gap-3 sm:flex">
+        <Link href={`/${locale}/${game.slug}/archive`} className={nav}>
+          {t.archive}
+        </Link>
+        <Link href={`/${locale}/${game.slug}/collection`} className={nav}>
+          {t.collectionTitle}
+        </Link>
+      </nav>
       {/* ?day= n'est lu que dans le navigateur : seul le plateau attend, l'en-tête reste prérendu. */}
       <Suspense fallback={<div aria-hidden className="h-16 bg-surface" />}>
         <CharacterGame game={game} lang={locale} />
