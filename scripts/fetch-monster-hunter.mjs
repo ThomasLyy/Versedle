@@ -11,9 +11,10 @@ const GAMES = ["MHWilds", "MHRS", "MHRise", "MHWI", "MHW", "MHGU", "MHGen", "MH4
 // Ligne écartée si elle ne vaut que pour un spin-off, un vieux jeu (1re et 2e génération) ou un terrain particulier,
 // sauf si elle cite aussi un jeu principal récent. Les autres notes (« état normal », « avec neige ») gardent la valeur.
 const MAIN = /onwards|Gen ?[3-6]|Gen ?\d\+|\b[3-6](rd|th) Gen|MHP3|MH3U?\b|MH4U?\b|MHGen|MHGU|MHXX?\b|MHWI?\b|MHRise|MHRS\b|MHWilds|Iceborne|Sunbreak/;
-const OTHER = /MHXR|Frontier|MHF-?G|MHFZ|MHF HC|MHST|MHO\b|MHN\b|MHR\b|Apex|Riders|Explore|Online|Stories|Gen ?[12]\b|\b(1st|2nd) Gen|MHF1|MHF2|MHFU|MH2\b|MHG\b|\bMH1\b|terrain/i;
+const OTHER = /MHXR|Frontier|MHF-?G|MHFZ|MHF HC|MHST|MHO\b|MHN\b|MHR\b|Apex|Riders|Explore|Online|Stories|Gen ?[12]\b|\b(1st|2nd) Gen|MHF1|MHF2|MHFU|MH2\b|MHG\b|\bMH1\b|terrain|other monsters only/i;
 
-const field = (text, key) => text.match(new RegExp(`\\|${key}\\s*=\\s*(.*)`))?.[1] ?? "";
+// Valeur d'un champ, sur une ou plusieurs lignes, jusqu'au champ suivant ou à la fin de l'infobox ; vide si le champ est vide.
+const field = (text, key) => text.match(new RegExp(`\\|${key}[ \\t]*=([\\s\\S]*?)(?=\\n\\s*\\||\\n\\}\\}|\\}\\}'''|\\n\\n|$)`))?.[1].trim() ?? "";
 
 /** Valeurs d'un champ de l'infobox ({{Element|Fire}}…), une par ligne ; une ligne propre à un spin-off ou à un vieux jeu est écartée. */
 function values(text, templates) {
@@ -38,14 +39,15 @@ const monsters = [];
 for (const [name, text] of texts) {
   const gen = GENERATIONS.indexOf(field(text ?? "", "Generation").match(/(First|Second|Third|Fourth|Fifth|Sixth)/)?.[1]);
   if (gen < 0 || !/^\[?\[?(First|Second|Third|Fourth|Fifth|Sixth)/.test(field(text, "Generation"))) continue; // Frontier, Online, Stories…
-  const type = field(text, "Monster Type").replace(/\[\[|\]\]/g, "").replace(/\|.*$|<ref.*$/, "").replace(" (Monster Type)", "").trim();
+  const type = field(text, "Monster Type").split("\n")[0].replace(/\[\[|\]\]/g, "").replace(/\|.*$|<ref.*$/, "").replace(" (Monster Type)", "").trim();
   assert(CLASSES[type], `classe inconnue : ${type} (${name})`);
   assert(COLOR_NAMES[COLORS[name]], `couleur manquante : ${name}`);
   monsters.push({
     name: l(NAMES[name] ?? name, name),
     class: l(CLASSES[type], type),
     element: translate(values(field(text, "Element"), "Element"), ELEMENTS),
-    weakness: translate(values(field(text, "Weakest to"), "Element"), ELEMENTS),
+    // « All » (Safi'jiiva) : faible à tous les éléments.
+    weakness: translate(field(text, "Weakest to") === "All" ? Object.keys(ELEMENTS) : values(field(text, "Weakest to"), "Element"), ELEMENTS),
     ailments: translate(values(field(text, "Ailments"), "Status|Ailment"), AILMENTS),
     color: l(COLORS[name], COLOR_NAMES[COLORS[name]]),
     generation: l(`${gen + 1} · ${["1re", "2e", "3e", "4e", "5e", "6e"][gen]} génération`, `${gen + 1} · ${["1st", "2nd", "3rd", "4th", "5th", "6th"][gen]} generation`),

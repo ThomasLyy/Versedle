@@ -100,20 +100,22 @@ export const CLASSES = {
 export const ELEMENTS = { Fire: ["Feu", "Fire"], Water: ["Eau", "Water"], Thunder: ["Foudre", "Thunder"], Ice: ["Glace", "Ice"], Dragon: ["Dragon", "Dragon"] };
 
 // Statuts infligés au chasseur. Absents : les fléaux élémentaires (déjà dans Élément), l'étourdissement (tous les monstres)
-// et les effets de terrain ou d'un seul monstre (Soiled, Tarred, Fatigue, Mucus…).
+// et des effets mineurs (Soiled, Mucus, Boned…).
 export const AILMENTS = {
   Poison: ["Poison", "Poison"], "Noxious Poison": ["Poison", "Poison"], Sleep: ["Sommeil", "Sleep"], Paralysis: ["Paralysie", "Paralysis"],
   Bleeding: ["Saignement", "Bleeding"], Blastblight: ["Explosion", "Blast"], Blastscourge: ["Explosion", "Blast"],
   "Defense Down": ["Défense réduite", "Defense Down"], Snowman: ["Bonhomme de neige", "Snowman"], "Frenzy Virus": ["Virus frénétique", "Frenzy Virus"],
   Bloodblight: ["Fléau sanguin", "Bloodblight"], Effluvium: ["Effluve", "Effluvium"], Bubbleblight: ["Bulles", "Bubbleblight"],
   Webbed: ["Toile", "Webbed"], Muddy: ["Boue", "Muddy"],
+  Confusion: ["Confusion", "Confusion"], Hellfireblight: ["Feu infernal", "Hellfire"], Tarred: ["Goudron", "Tar"], Fatigue: ["Fatigue", "Fatigue"],
 };
 
 export const GENERATIONS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
 
-/** Écartés : états d'un monstre déjà présent (Apex, Risen, Gardiens, Déviants de Generations), collabs et monstre d'un jeu mobile mal classé. */
+/** Écartés : états d'un monstre déjà présent (Apex, Risen, Gardiens, Déviants de Generations), collabs, monstre d'un jeu mobile mal classé,
+ * et monstres récents de Wilds sans faiblesse ni statut sur le wiki (Araketa, Gundoraja). */
 export const EXCLUDED =
-  /^(Apex|Risen|Guardian) |^(Dreadking|Dreadqueen|Silverwind|Thunderlord|Hellblade|Grimclaw|Crystalbeard|Snowbaron|Soulseer|Bloodbath|Redhelm|Deadeye|Boltreaver|Elderfrost|Nightcloak|Drilltusk|Rustrazor|Stonefist) |^(Leshen|Ancient Leshen|Behemoth|Omega Planetes|Explosive Peak Duramboros)$/;
+  /^(Apex|Risen|Guardian) |^(Dreadking|Dreadqueen|Silverwind|Thunderlord|Hellblade|Grimclaw|Crystalbeard|Snowbaron|Soulseer|Bloodbath|Redhelm|Deadeye|Boltreaver|Elderfrost|Nightcloak|Drilltusk|Rustrazor|Stonefist) |^(Leshen|Ancient Leshen|Behemoth|Omega Planetes|Explosive Peak Duramboros|Araketa|Gundoraja)$/;
 
 // Couleur dominante, choisie à l'œil sur l'icône (nom anglais du wiki → couleur). Départage les sous-espèces.
 export const COLOR_NAMES = {

@@ -16,8 +16,8 @@ export const changelog: { date: string; title: Record<Locale, string>; items: Re
     date: "2026-12-15",
     title: { fr: "Disney et Monster Hunter", en: "Disney and Monster Hunter" },
     items: {
-      fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants.", "Nouvel univers : Monster Hunter, avec 213 grands monstres des jeux principaux."],
-      en: ["New universe: Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains.", "New universe: Monster Hunter, with 213 large monsters from the main games."],
+      fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants.", "Nouvel univers : Monster Hunter, avec 211 grands monstres des jeux principaux."],
+      en: ["New universe: Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains.", "New universe: Monster Hunter, with 211 large monsters from the main games."],
     },
   },
   {

@@ -123,9 +123,11 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Portraits du wiki Fandom téléchargés avec des en-têtes de navigateur (`FANDOM_HEADERS` dans `scripts/lib.mjs`) : à refaire si le wiki change de règle.
 
 ### Monster Hunter (`scripts/fetch-monster-hunter.mjs`, `scripts/data/monster-hunter.mjs`)
-- [ ] Couleurs choisies à l'œil sur les icônes (213 monstres) : faire relire par un joueur.
-- [ ] Éléments, faiblesses et statuts lus dans l'infobox du wiki Fandom, toutes générations confondues : vérifier quelques monstres connus.
-- [ ] Faiblesse absente du wiki pour Araketa et Gundoraja (« Aucun »). Safi'jiiva : « Aucun » (le wiki écrit « All »).
+- [ ] Couleurs choisies à l'œil sur les icônes (211 monstres) : faire relire par un joueur.
+- [x] Faiblesses et statuts relus pour les 211 monstres (15 décembre 2026), recoupés avec mhw-db pour ceux de World.
+- [ ] Faiblesses toutes générations confondues : Teostra garde Dragon (anciens jeux), Barroth, Jyuratodus et Kulve Taroth cumulent celles de leurs états.
+- [ ] Araketa et Gundoraja écartés : ni faiblesse ni statut sur le wiki, icône d'attente. À ajouter quand le wiki sera complet.
+- [ ] Statuts traduits à la main : « Feu infernal » (Hellfireblight), « Goudron » (Tar), « Fléau sanguin » (Bloodblight)… à aligner sur les termes du jeu.
 - [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
 
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
