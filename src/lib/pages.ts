@@ -14,6 +14,14 @@ const N = SITE.name;
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
     date: "2026-12-15",
+    title: { fr: "Terre du Milieu", en: "Middle-earth" },
+    items: {
+      fr: ["Nouvel univers : la Terre du Milieu, avec 69 personnages des trilogies du Hobbit et du Seigneur des Anneaux."],
+      en: ["New universe: Middle-earth, with 69 characters from The Hobbit and The Lord of the Rings film trilogies."],
+    },
+  },
+  {
+    date: "2026-12-15",
     title: { fr: "Disney, Monster Hunter et Harry Potter", en: "Disney, Monster Hunter and Harry Potter" },
     items: {
       fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants.", "Nouvel univers : Monster Hunter, avec 211 grands monstres des jeux principaux.", "Nouvel univers : Harry Potter, avec 171 sorciers, moldus et créatures des 7 livres et des films Animaux fantastiques."],

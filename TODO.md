@@ -7,7 +7,7 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 - Le site est en ligne sur `https://versedle.net` (Scaleway, déployé à chaque merge sur `main`).
 - Le SEO est en production : sitemap, robots, hreflang, images de partage, données structurées.
 - Google Analytics est codé mais **inactif** : sans le secret `GA_ID`, il n'y a ni bandeau ni mesure.
-- Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Terre du Milieu, Nikke, Bleach.
+- Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Nikke, Bleach.
 
 Pour reprendre : d'abord « Analytics et référencement », puis « À vérifier en ligne ».
 
@@ -38,7 +38,7 @@ Pour reprendre : d'abord « Analytics et référencement », puis « À vérifie
 
 Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer dans `changelog` (`src/lib/pages.ts`).
 
-- [ ] **Terre du Milieu** (`middle-earth`) : aucun portrait. Lancer `npm run data:middle-earth`.
+- [x] **Terre du Milieu** (`middle-earth`) : sortie le 15 décembre 2026. Portraits sombres à remplacer un jour : Gil-galad, Bolg, Yazneg.
 - [ ] **Nikke** : 118 portraits sur 214.
 - [ ] **Bleach** : à remplacer ou à supprimer.
 
