@@ -20,6 +20,7 @@
     "data:azurlane": "node scripts/fetch-azurlane.mjs",
     "data:bleach": "node scripts/fetch-curated.mjs bleach",
     "data:dc": "node scripts/fetch-dc.mjs",
+    "data:disney": "node scripts/fetch-curated.mjs disney",
     "data:dota2": "node scripts/fetch-dota2.mjs",
     "data:dragon-ball": "node scripts/fetch-curated.mjs dragon-ball",
     "data:fairy-tail": "node scripts/fetch-curated.mjs fairy-tail",

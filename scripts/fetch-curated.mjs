@@ -6,8 +6,9 @@ import { anilist, l, mediawiki, save } from "./lib.mjs";
 const slug = process.argv[2];
 const { franchise, columns, arcs, EN, rows, ANILIST = {}, IMAGES = {}, IMAGE_WIKI } = await import(`./data/${slug}.mjs`);
 // Portraits imposés : fichiers d'un wiki, changés en URL directe ; ou [URL, gauche, haut, côté] avec le carré à garder.
-const forced = IMAGE_WIKI ? await mediawiki(IMAGE_WIKI).fileUrls(Object.values(IMAGES)) : new Map();
-const lost = Object.values(IMAGES).filter((f) => !forced.has(f));
+const files = Object.values(IMAGES).filter((f) => typeof f === "string");
+const forced = IMAGE_WIKI ? await mediawiki(IMAGE_WIKI).fileUrls(files) : new Map();
+const lost = files.filter((f) => !forced.has(f));
 if (IMAGE_WIKI) assert.equal(lost.length, 0, `fichiers absents du wiki : ${lost.join(", ")}`);
 
 // Valeurs écrites en français ; EN donne l'anglais quand il diffère (noms propres : identiques).
