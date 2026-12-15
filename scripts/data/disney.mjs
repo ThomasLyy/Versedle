@@ -1,7 +1,7 @@
 // Disney : les 13 princesses officielles, plus Anna et Elsa, leurs princes charmants et leurs acolytes. Tout est écrit à la main.
 // Rôle « Prince charmant » : le héros amoureux, prince ou non (Aladdin, Flynn Rider, Kristoff…).
 // Magie : le perso a lui-même un pouvoir magique (Elsa, les cheveux de Raiponce, le Génie, le Tapis). Être maudit ne compte pas (la Bête, Lumière).
-// Couleur : celle qui ressort du perso (tenue, sinon pelage ou corps), choisie à l'œil sur le portrait.
+// Couleur : celle qui ressort du perso (tenue, sinon pelage ou corps), choisie à l'œil, le portrait montre la tenue retenue (robe de bal de Belle, robe nénuphar de Tiana).
 // Région : celle où se passe le film. Film : rangé par année de sortie (tri ↑/↓).
 export const franchise = "Disney";
 export const columns = ["name", "gender", "role", "species", "region", "magic", "color", "arc"];
@@ -72,7 +72,7 @@ export const rows = [
   ["Max", M, A, "Chien", EU, N, "Blanc", 4],
   // La Belle et la Bête
   ["Belle", F, P, H, EU, N, "Jaune", 5],
-  ["La Bête", M, C, H, EU, N, "Bleu", 5],
+  ["La Bête", M, C, H, EU, N, "Marron", 5],
   ["Lumière", M, A, "Chandelier", EU, N, "Jaune", 5],
   ["Big Ben", M, A, "Horloge", EU, N, "Marron", 5],
   ["Mme Samovar", F, A, "Théière", EU, N, "Blanc", 5],
@@ -91,7 +91,7 @@ export const rows = [
   ["Flit", M, A, "Colibri", NA, N, "Vert", 7],
   ["Grand-mère Feuillage", F, A, "Arbre", NA, Y, "Vert", 7],
   // Mulan
-  ["Mulan", F, P, H, AS, N, "Rose", 8],
+  ["Mulan", F, P, H, AS, N, ["Rouge", "Bleu"], 8],
   ["Shang", M, C, H, AS, N, "Rouge", 8],
   ["Mushu", M, A, "Dragon", AS, Y, "Rouge", 8],
   ["Cri-Kee", M, A, "Grillon", AS, N, "Violet", 8],
@@ -143,7 +143,7 @@ export const IMAGES = {
   Samson: [`${WIKI}0/09/Samson_Sleepingbeauty.jpg/revision/latest?cb=20140713075032`, 12, 25, 330],
   Ariel: "Profile - Ariel.jpg", Eric: "Profile - Prince Eric.jpeg", Sebastian: "Profile - Sebastian.jpeg", Flounder: "Profile - Flounder.jpeg",
   Scuttle: "Profile - Scuttle.png", Max: "Profile - Max (Little Mermaid).jpg",
-  Belle: "Profile - Belle.jpeg", Beast: "Profile - Beast.jpeg", "Lumière": "Profile - Lumiere.jpeg", Cogsworth: "Profile - Cogsworth.png",
+  Belle: [`${WIKI}b/b5/Belle_Ballgown.jpg/revision/latest?cb=20260411123540`, 760, 211, 970], Beast: "Profile - Beast.jpeg", "Lumière": "Profile - Lumiere.jpeg", Cogsworth: "Profile - Cogsworth.png",
   "Mrs. Potts": "Profile - Mrs. Potts.jpeg", Chip: "Profile - Chip.png",
   Jasmine: "Profile - Jasmine.jpeg", Aladdin: "Profile - Aladdin.png", Genie: "Profile - Genie.jpeg", "Magic Carpet": "Magic Carpet Promo.jpg",
   Abu: "Profile - Abu.png", Rajah: "Profile - Rajah.jpeg",
@@ -151,7 +151,7 @@ export const IMAGES = {
   "Grandmother Willow": [`${WIKI}d/dc/Pocahontas-disneyscreencaps.com-1801.jpg/revision/latest?cb=20141231000651`, 820, 180, 680],
   Mulan: "Profile - Mulan.jpeg", "Li Shang": "Profile - Shang.jpeg", Mushu: "Profile - Mushu.jpeg", "Cri-Kee": "Profile Cri-Kee.png",
   Khan: "Khan Mulan.jpeg",
-  Tiana: "Profile - Tiana.jpeg", Naveen: "Profile - Prince Naveen.jpeg", Louis: "Profile - Louis the alligator.jpeg", Ray: "Profile - Ray.jpeg",
+  Tiana: [`${WIKI}5/52/Disney_Princess_Tiana_2015.png/revision/latest?cb=20150621095945`, 90, 20, 400], Naveen: "Profile - Prince Naveen.jpeg", Louis: "Profile - Louis the alligator.jpeg", Ray: "Profile - Ray.jpeg",
   "Mama Odie": "Profile - Mama Odie.jpeg",
   Rapunzel: "Profile - Rapunzel.jpeg", "Flynn Rider": "Profile - Flynn Rider.jpeg", Pascal: "Profile - Pascal.png", Maximus: "Profile - Maximus.jpeg",
   Merida: "Profile - Merida.jpeg", Angus: [`${WIKI}2/21/Angus-Brave.png/revision/latest?cb=20131111054017`, 0, 0, 650],
