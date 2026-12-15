@@ -9,6 +9,8 @@ import bleach from "./bleach/characters.json" with { type: "json" };
 import bleachSchedule from "./bleach/schedule.json" with { type: "json" };
 import dc from "./dc/characters.json" with { type: "json" };
 import dcSchedule from "./dc/schedule.json" with { type: "json" };
+import disney from "./disney/characters.json" with { type: "json" };
+import disneySchedule from "./disney/schedule.json" with { type: "json" };
 import dota2 from "./dota2/characters.json" with { type: "json" };
 import dota2Schedule from "./dota2/schedule.json" with { type: "json" };
 import dragonBall from "./dragon-ball/characters.json" with { type: "json" };
@@ -698,6 +700,29 @@ const all: GameDef[] = [
     ],
     characters: starWars,
     schedule: starWarsSchedule,
+  },
+  // Disney : princesses, princes charmants et acolytes de 14 films, écrits à la main (scripts/data/disney.mjs), portraits du wiki Fandom.
+  {
+    slug: "disney",
+    categories: ["film-series"],
+    accent: "#6fa8ff",
+    featured: ["Ariel", "Belle", "Genie", "Elsa", "Mushu"],
+    title: "Disney",
+    description: {
+      fr: "Trouve le personnage Disney du jour : une princesse, un prince charmant ou un acolyte.",
+      en: "Find today's Disney character: a princess, a Prince Charming or a sidekick.",
+    },
+    attributes: [
+      GENDER,
+      exact("role", "Rôle", "Role"),
+      exact("species", "Espèce", "Species"),
+      exact("region", "Région", "Region"),
+      exact("magic", "Magie", "Magic"),
+      exact("color", "Couleur", "Color"),
+      { key: "arc", label: { fr: "Film", en: "Film" }, kind: "ordered" },
+    ],
+    characters: disney,
+    schedule: disneySchedule,
   },
   // Terre du Milieu : les 6 films de Peter Jackson, persos écrits à la main (scripts/data/middle-earth.mjs), portraits des wikis Fandom.
   {

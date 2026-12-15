@@ -13,6 +13,14 @@ const N = SITE.name;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
+    date: "2026-12-15",
+    title: { fr: "Disney", en: "Disney" },
+    items: {
+      fr: ["Nouvel univers : Disney, avec 65 princesses, princes charmants et acolytes."],
+      en: ["New universe: Disney, with 65 princesses, Prince Charmings and sidekicks."],
+    },
+  },
+  {
     date: "2026-12-13",
     title: { fr: "Dota 2, Animal Crossing et Guilty Gear", en: "Dota 2, Animal Crossing and Guilty Gear" },
     items: {
