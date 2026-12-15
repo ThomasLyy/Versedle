@@ -131,10 +131,10 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
 
 ### Harry Potter (`scripts/data/harry-potter.mjs`)
-- [ ] Camp, Métier et Vivant/Mort écrits à la main (174 personnages) : faire relire par un fan.
-- [ ] Couleur absente du wiki pour une soixantaine de personnages : prise sur les films, à vérifier.
+- [ ] Camp, Métier et Vivant/Mort écrits à la main (171 personnages) : faire relire par un fan.
+- [x] Indice Couleur retiré (15 décembre 2026) : trop de valeurs prises de mémoire. Retirés avec lui, faute de les départager : Ronan, Piers Polkiss, Angelina Johnson.
 - [ ] Sang « Inconnu » quand le wiki hésite (« Pure-blood or half-blood ») : Luna, Cho, Rita Skeeter…
-- [ ] Portraits dessinés alors que le perso est dans les films : Emmeline Vance, Walburga, Errol, Ronan, Norbert. Chercher une image de film.
+- [ ] Portraits dessinés alors que le perso est dans les films : Emmeline Vance, Walburga, Errol, Norbert. Chercher une image de film.
 - [ ] Lavande Brown morte et Rafleur mort : choix du wiki (champ « died »), le livre reste flou.
 - [ ] Écartés : Alicia Spinnet (jumelle de Katie Bell), fondateurs de Poudlard, Kendra Dumbledore, Florian Fortarôme, et les 22 persos absents des films (Theodore Nott, Charlie Weasley, Peeves, Regulus Black, les Gaunt, Ludo Verpey…).
 
