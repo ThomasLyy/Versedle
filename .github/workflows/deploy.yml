@@ -66,12 +66,11 @@ jobs:
           set -o pipefail
           # Variables secrètes non vides seulement ; BETTER_AUTH_URL n'a rien de secret mais n'a de sens qu'avec la base.
           secrets=()
-          i=0
           if [ -n "$DATABASE_URL" ]; then export BETTER_AUTH_URL=https://versedle.net; fi
           for name in DATABASE_URL BETTER_AUTH_SECRET BETTER_AUTH_URL GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET FACEBOOK_CLIENT_ID FACEBOOK_CLIENT_SECRET; do
             [ -n "${!name:-}" ] || continue
-            secrets+=("secret-environment-variables.$i.key=$name" "secret-environment-variables.$i.value=${!name}")
-            i=$((i + 1))
+            # Syntaxe des scw récents : une entrée par nom (secret-environment-variables.<NOM>=<valeur>).
+            secrets+=("secret-environment-variables.$name=${!name}")
           done
           # La console ne crée plus de namespace seul : on le crée au premier déploiement.
           ns=$(scw container namespace list name="$CONTAINER" region="$REGION" -o json | jq -r --arg n "$CONTAINER" 'map(select(.name == $n))[0].id // empty')
