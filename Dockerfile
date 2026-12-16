@@ -1,6 +1,7 @@
 # Image de production : construite par .github/workflows/deploy.yml, lancée par Scaleway Serverless Containers.
 
-FROM node:24-alpine AS build
+# Miroir Google de Docker Hub : le runner GitHub se voit refuser docker.io (401) depuis le 16 décembre 2026.
+FROM mirror.gcr.io/library/node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -10,7 +11,7 @@ ARG NEXT_PUBLIC_GA_ID=""
 ENV NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
 RUN npm run build
 
-FROM node:24-alpine
+FROM mirror.gcr.io/library/node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8080 HOSTNAME=0.0.0.0
 # Le serveur autonome ne copie ni public/ ni .next/static : on les ajoute à la main.
