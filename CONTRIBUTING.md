@@ -18,6 +18,22 @@ npm install
 npm run dev
 ```
 
+### Comptes (facultatif en local)
+
+Sans base de données, le site marche normalement, sans bouton de connexion. Pour travailler sur les comptes, le classement ou le versus, il faut un PostgreSQL (16 ou plus) et un fichier `.env.local` (ignoré par git) :
+
+```bash
+# Postgres local, par exemple : docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17
+DATABASE_URL=postgres://postgres:dev@localhost:5432/postgres
+BETTER_AUTH_SECRET=<32 caractères aléatoires : openssl rand -base64 32>
+BETTER_AUTH_URL=http://localhost:3000
+# Au moins un fournisseur ; URL de retour : http://localhost:3000/api/auth/callback/<google|discord|facebook>
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+```
+
+Les tables sont créées ou mises à jour au démarrage du serveur (`src/instrumentation.ts`).
+
 Avant d'ouvrir une pull request :
 
 ```bash
