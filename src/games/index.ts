@@ -806,3 +806,6 @@ const frTitle = (g: GameDef) => (typeof g.title === "string" ? g.title : g.title
 export const games = all.filter((g) => !HIDDEN.has(g.slug)).sort((x, y) => frTitle(x).localeCompare(frTitle(y), "fr"));
 
 export const getGame = (slug: string) => games.find((g) => g.slug === slug);
+
+/** Ce que les succès savent de chaque univers visible (passé aux composants clients à la place des fiches). */
+export const achievementUniverses = games.map((g) => ({ slug: g.slug, start: g.schedule.start, total: g.characters.length }));

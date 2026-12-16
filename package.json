@@ -13,7 +13,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
+    "test": "node --import ./scripts/alias.mjs --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
     "schedule": "node scripts/schedule.mjs",
     "data:animal-crossing": "node scripts/fetch-animal-crossing.mjs",
     "data:arknights": "node scripts/fetch-arknights.mjs",
@@ -51,13 +51,16 @@
     "data:zzz": "node scripts/fetch-zzz.mjs"
   },
   "dependencies": {
+    "better-auth": "^1.7.30",
     "next": "16.5.1",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",

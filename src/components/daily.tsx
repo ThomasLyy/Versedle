@@ -1,8 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
+import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import type { VersusResult } from "@/lib/achievements";
+import { mergePlay, type Entry } from "@/lib/sync";
 
 const everySecond = (tick: () => void) => {
   const id = setInterval(tick, 1000);
@@ -21,16 +23,7 @@ const EMPTY: Play = { guesses: [], won: false, late: false };
 
 export function loadPlay(slug: string, day: string): Play {
   try {
-    const p = JSON.parse(localStorage.getItem(playKey(slug, day)) ?? "null");
-    return p && Array.isArray(p.guesses)
-      ? {
-          guesses: p.guesses.filter((g: unknown) => typeof g === "string"),
-          won: p.won === true,
-          late: p.late === true,
-          ...(typeof p.revealed === "string" && { revealed: p.revealed }),
-          ...(typeof p.kept === "boolean" && { kept: p.kept }),
-        }
-      : EMPTY;
+    return parsePlay(JSON.parse(localStorage.getItem(playKey(slug, day)) ?? "null")) ?? EMPTY;
   } catch {
     return EMPTY;
   }
@@ -47,13 +40,95 @@ const onPlays = (listener: () => void) => {
 /** À appeler dans tout composant qui lit les parties : il se redessine quand l'une d'elles change. */
 export const usePlays = () => useSyncExternalStore(onPlays, () => playsVersion, () => 0);
 
-export function savePlay(slug: string, day: string, play: Play) {
-  localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+const bump = () => {
   playsVersion++;
   playsListeners.forEach((listener) => listener());
+};
+
+const savedListeners = new Set<(e: Entry) => void>();
+/** Prévenu à chaque partie enregistrée (synchronisation avec le compte). */
+export function onPlaySaved(cb: (e: Entry) => void) {
+  savedListeners.add(cb);
+  return () => void savedListeners.delete(cb);
 }
 
-export const loadStats = (slug: string, start: string, today: string) =>
+export function savePlay(slug: string, day: string, play: Play) {
+  localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+  bump();
+  savedListeners.forEach((cb) => cb({ slug, day, play }));
+}
+
+const PLAY_KEY = /^play:([a-z0-9-]+):(\d{4}-\d{2}-\d{2})$/;
+
+/** Toutes les parties du navigateur. */
+export function allLocalPlays(): Entry[] {
+  const out: Entry[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const m = PLAY_KEY.exec(localStorage.key(i) ?? "");
+    if (m) out.push({ slug: m[1], day: m[2], play: loadPlay(m[1], m[2]) });
+  }
+  return out;
+}
+
+/** Range dans le navigateur les parties du compte. Fusionnées avec la partie locale : un essai joué pendant la requête n'est pas écrasé. */
+export function replaceLocalPlays(entries: Entry[]) {
+  for (const { slug, day, play } of entries) {
+    localStorage.setItem(playKey(slug, day), JSON.stringify(mergePlay(loadPlay(slug, day), play)));
+  }
+  bump();
+}
+
+const VERSUS_KEY = "versus:results";
+
+/** Versus finis de ce navigateur (pour les succès). */
+export function localVersus(): VersusResult[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(VERSUS_KEY) ?? "[]");
+    return Array.isArray(list) ? list.filter((v): v is VersusResult => typeof v?.code === "string" && typeof v?.won === "boolean") : [];
+  } catch {
+    return [];
+  }
+}
+
+const versusListeners = new Set<(list: VersusResult[]) => void>();
+/** Prévenu à chaque versus fini (synchronisation avec le compte). */
+export function onVersusSaved(cb: (list: VersusResult[]) => void) {
+  versusListeners.add(cb);
+  return () => void versusListeners.delete(cb);
+}
+
+/** Garde un versus fini, une fois par salon. */
+export function saveVersusResult(result: VersusResult) {
+  const list = localVersus();
+  if (list.some((v) => v.code === result.code)) return;
+  try {
+    localStorage.setItem(VERSUS_KEY, JSON.stringify([...list, result]));
+  } catch {
+    return;
+  }
+  bump();
+  versusListeners.forEach((cb) => cb([result]));
+}
+
+/** Range les versus du compte avec ceux du navigateur. */
+export function replaceLocalVersus(list: VersusResult[]) {
+  const mine = new Map(localVersus().map((v) => [v.code, v]));
+  for (const v of list) if (!mine.has(v.code)) mine.set(v.code, v);
+  try {
+    localStorage.setItem(VERSUS_KEY, JSON.stringify([...mine.values()]));
+  } catch {}
+  bump();
+}
+
+/** Déconnexion : rien ne reste sur un appareil partagé (le compte garde tout). */
+export function clearLocalPlays() {
+  for (const key of Object.keys(localStorage)) {
+    if (PLAY_KEY.test(key) || key === "achievements:seen" || key === VERSUS_KEY) localStorage.removeItem(key);
+  }
+  bump();
+}
+
+const loadStats = (slug: string, start: string, today: string) =>
   playerStats(start, today, (day) => loadPlay(slug, day));
 
 /** Ids des persos trouvés dans cet univers (sa collection). */

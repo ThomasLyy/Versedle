@@ -1,0 +1,35 @@
+import { compare, isDay, REVEAL_AFTER, type Game, type Verdict } from "./game.ts";
+import { hasLocale, type Locale } from "./i18n.ts";
+
+export type GuessRequest = { game: string; day: string; lang: Locale; guesses: string[]; reveal?: boolean };
+/** Pourquoi la partie compte ou non au classement du jour (seulement pour un joueur connecté sur l'énigme du jour). */
+export type RankState = "ranked" | "not-signed-in" | "started-signed-out" | "past" | "revealed";
+/** guesses : la liste du serveur, quand elle diffère de celle envoyée (joueur connecté : le serveur fait foi). */
+export type GuessResponse = { rows: Verdict[][]; won: boolean; answer?: string; ranked?: RankState; guesses?: string[] };
+
+const MAX_GUESSES = 500;
+
+/** Corps de POST /api/guess ; null si douteux. */
+export function parseGuessRequest(body: unknown): GuessRequest | null {
+  const { game, day, lang, guesses, reveal } = (body ?? {}) as Record<string, unknown>;
+  if (typeof game !== "string" || typeof day !== "string" || !isDay(day) || typeof lang !== "string" || !hasLocale(lang)) return null;
+  if (!Array.isArray(guesses) || guesses.length > MAX_GUESSES || !guesses.every((g) => typeof g === "string" && g.length <= 200)) return null;
+  if (new Set(guesses).size !== guesses.length) return null;
+  if (reveal !== undefined && typeof reveal !== "boolean") return null;
+  return { game, day, lang, guesses, ...(reveal && { reveal }) };
+}
+
+/** Couleurs de chaque essai. La réponse ne sort qu'à la victoire, ou à une révélation permise. null si un essai est invalide. */
+export function evaluate(game: Game, answerId: string, req: GuessRequest, today: string): GuessResponse | null {
+  const byId = new Map(game.characters.map((c) => [c.id, c]));
+  const answer = byId.get(answerId);
+  if (!answer) return null;
+  const won = req.guesses.at(-1) === answerId;
+  // Un essai après la réponse trouvée, ou un id inconnu : la liste ne vient pas du jeu.
+  if (req.guesses.slice(0, -1).includes(answerId) || req.guesses.some((g) => !byId.has(g))) return null;
+  const rows = req.guesses.map((g) => game.attributes.map((a) => compare(a, byId.get(g)!, answer)));
+  const canReveal = req.reveal && (req.day < today || req.guesses.length >= REVEAL_AFTER);
+  return { rows, won, ...((won || canReveal) && { answer: answerId }) };
+}
+
+export const isRankedDay = (day: string, today: string) => day === today;

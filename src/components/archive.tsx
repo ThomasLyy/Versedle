@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Avatar } from "@/components/character-game";
+import { Avatar } from "@/components/guess-rows";
 import { loadPlay, Stats, usePlays, useToday } from "@/components/daily";
 import { addDays, type Value } from "@/lib/game";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";

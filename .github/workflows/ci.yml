@@ -12,6 +12,15 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Base jetable pour les tests SQL (src/lib/db.integration.test.ts) : rien de réel, mot de passe sans valeur.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,4 +33,6 @@ jobs:
       - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm test
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
       - run: npm run build

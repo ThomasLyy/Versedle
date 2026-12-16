@@ -18,11 +18,29 @@ npm install
 npm run dev
 ```
 
+### Comptes (facultatif en local)
+
+Sans base de données, le site marche normalement, sans bouton de connexion. Pour travailler sur les comptes, le classement ou le versus, il faut un PostgreSQL (16 ou plus) et un fichier `.env.local` (ignoré par git) :
+
+```bash
+# Postgres local, par exemple : docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17
+DATABASE_URL=postgres://postgres:dev@localhost:5432/postgres
+BETTER_AUTH_SECRET=<32 caractères aléatoires : openssl rand -base64 32>
+BETTER_AUTH_URL=http://localhost:3000
+# Au moins un fournisseur ; URL de retour : http://localhost:3000/api/auth/callback/<google|discord|facebook>
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+```
+
+Les tables sont créées ou mises à jour au démarrage du serveur (`src/instrumentation.ts`).
+
 Avant d'ouvrir une pull request :
 
 ```bash
 npm run lint && npm test && npm run build
 ```
+
+Les tests SQL (`src/lib/db.integration.test.ts`) ne tournent qu'avec `TEST_DATABASE_URL`, une base **jetable** : ils la vident. La CI en fournit une ; en local, sans elle, ils sont sautés.
 
 ## Ajouter un univers
 
@@ -76,6 +94,11 @@ docs/xxx ─┘
    - « Deployment branches » : `main` seulement ;
    - secrets d'environnement : `SCW_ACCESS_KEY`, `SCW_SECRET_KEY`, `SCW_DEFAULT_PROJECT_ID`, `SCW_DEFAULT_ORGANIZATION_ID`, `SCW_REGISTRY_NAMESPACE` (le nom du namespace du registre). Seul le déploiement depuis `main` peut les lire, pas la CI des autres branches ;
    - secret facultatif `GA_ID` : identifiant de mesure Google Analytics (`G-…`). Sans lui, ni bandeau cookies ni mesure d'audience. Pour essayer en local : `NEXT_PUBLIC_GA_ID=G-TEST npm run dev` ;
+   - secrets facultatifs des comptes (sans eux : ni connexion, ni classement, ni versus) :
+     - `DATABASE_URL` : chaîne de connexion de la base Scaleway Serverless SQL (`postgres://…?sslmode=require`) ;
+     - `BETTER_AUTH_SECRET` : 32 caractères aléatoires ou plus (`openssl rand -base64 32`), à ne jamais changer ensuite (sinon toutes les sessions sautent) ;
+     - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`, `DISCORD_CLIENT_ID` / `DISCORD_CLIENT_SECRET`, `FACEBOOK_CLIENT_ID` / `FACEBOOK_CLIENT_SECRET` : un fournisseur sans ses deux valeurs n'est pas proposé. URL de retour à déclarer chez chacun : `https://versedle.net/api/auth/callback/<google|discord|facebook>` ;
+     - ils sont passés au conteneur en variables d'environnement secrètes Scaleway, jamais inscrits dans l'image ;
    - Tout passe en secret : les logs des Actions sont publics sur un dépôt public, et seuls les secrets y sont masqués. Aucune valeur Scaleway ne doit apparaître dans le dépôt.
 3. **Règles de branche GitHub** (Settings → Rules → Rulesets), une pour `main`, une pour `dev`, sans exception :
    - exiger une pull request, avec les conversations résolues ;
