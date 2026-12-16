@@ -3,22 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
-import {
-  compare,
-  formatBirthday,
-  isDay,
-  normalize,
-  REVEAL_AFTER,
-  suggest,
-  type Game,
-  type Play,
-  type Value,
-  type Verdict,
-} from "@/lib/game";
 import { NewAchievements, useSeenInit, type UniverseMeta } from "@/components/achievements";
+import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
+import { Avatar, GuessRows, VERDICT_EMOJI } from "@/components/guess-rows";
 import { SignupPrompt } from "@/components/signup-prompt";
 import { track } from "@/lib/analytics";
+import { isDay, normalize, REVEAL_AFTER, suggest, type Game, type Play, type Verdict } from "@/lib/game";
+import type { GuessResponse } from "@/lib/guess";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
 /** Énigme du jour, ou d'un jour passé avec ?day=AAAA-MM-JJ (depuis l'historique). */
@@ -30,102 +21,66 @@ export function CharacterGame({ game, lang, universes }: { game: Game; lang: Loc
   if (!today) return <div aria-hidden className="h-16 bg-surface" />;
   // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (l'API refuse aussi demain).
   const day = asked && isDay(asked) && asked >= game.start && asked < today ? asked : today;
-  return <AnswerLoader key={day} game={game} lang={lang} day={day} today={today} universes={universes} />;
+  return <PlayLoader key={day} game={game} lang={lang} day={day} today={today} universes={universes} />;
 }
 
-/** Demande au serveur le perso à trouver ce jour-là : le calendrier n'est jamais envoyé au navigateur. */
-function AnswerLoader(props: { game: Game; lang: Locale; day: string; today: string; universes: UniverseMeta[] }) {
+/** Couleurs des essais, calculées par le serveur : la réponse n'arrive dans la page qu'une fois trouvée ou révélée. */
+async function check(game: Game, lang: Locale, day: string, guesses: string[], reveal = false): Promise<GuessResponse | null> {
+  try {
+    const r = await fetch("/api/guess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ game: game.slug, day, lang, guesses, ...(reveal && { reveal }) }),
+    });
+    return r.ok ? ((await r.json()) as GuessResponse) : null;
+  } catch {
+    return null;
+  }
+}
+
+type BoardProps = { game: Game; lang: Locale; day: string; today: string; universes: UniverseMeta[] };
+
+/** Reprend la partie enregistrée : le serveur redonne les couleurs des essais déjà joués. */
+function PlayLoader(props: BoardProps) {
   const { game, lang, day } = props;
-  const [answer, setAnswer] = useState<string | null>(); // undefined : en cours, null : échec
+  const [saved] = useState(() => {
+    const play = loadPlay(game.slug, day);
+    const ids = new Set(game.characters.map((c) => c.id));
+    return { ...play, guesses: play.guesses.filter((id) => ids.has(id)) }; // persos retirés des données depuis
+  });
+  const [loaded, setLoaded] = useState<GuessResponse | null>(); // undefined : en cours, null : échec
   useEffect(() => {
     let live = true;
-    fetch(`/api/answer?game=${encodeURIComponent(game.slug)}&day=${day}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j: { id?: unknown }) => live && setAnswer(game.characters.some((c) => c.id === j.id) ? (j.id as string) : null))
-      .catch(() => live && setAnswer(null));
+    check(game, lang, day, saved.guesses, !!saved.revealed).then((r) => live && setLoaded(r));
     return () => {
       live = false;
     };
-  }, [game, day]);
-  if (answer === undefined) return <div aria-hidden className="h-16 bg-surface" />;
-  if (answer === null) {
+  }, [game, lang, day, saved]);
+  if (loaded === undefined) return <div aria-hidden className="h-16 bg-surface" />;
+  if (loaded === null) {
     return (
       <p role="alert" className="border-l-4 border-wrong bg-surface px-5 py-3">
         {dictionaries[lang].loadError}
       </p>
     );
   }
-  return <Board {...props} answerId={answer} />;
+  return <Board {...props} saved={saved} initial={loaded} />;
 }
 
-const VERDICT_STYLE: Record<Verdict, string> = {
-  correct: "bg-correct",
-  partial: "bg-partial",
-  wrong: "bg-wrong",
-  higher: "bg-wrong",
-  lower: "bg-wrong",
-  unknown: "bg-surface-2 text-muted",
-};
-const VERDICT_EMOJI: Record<Verdict, string> = {
-  correct: "🟩",
-  partial: "🟧",
-  wrong: "🟥",
-  higher: "⬆️",
-  lower: "⬇️",
-  unknown: "⬛",
-};
-
-/** Portrait carré du perso, ou son initiale quand il n'a pas d'image. */
-export function Avatar({ character, size, className = "" }: { character: { name: string; image?: Value }; size: number; className?: string }) {
-  const style = { width: size, height: size };
-  if (typeof character.image !== "string") {
-    return (
-      <span
-        aria-hidden
-        style={style}
-        className={`headline grid shrink-0 place-items-center bg-surface-2 text-muted ${className}`}
-      >
-        {character.name[0]}
-      </span>
-    );
-  }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- portraits locaux de 160 px, déjà optimisés
-    <img
-      src={character.image}
-      alt=""
-      width={size}
-      height={size}
-      style={style}
-      className={`shrink-0 bg-surface-2 object-cover ${className}`}
-    />
-  );
-}
-
-function format(value: Value, unit: string | undefined, lang: Locale) {
-  // Une valeur par ligne : « Observation / Armement / Rois » sur une ligne déborde des cases.
-  if (Array.isArray(value)) return value.map((v) => <span key={v} className="block">{v}</span>);
-  if (typeof value === "number") {
-    // compact : « 4,05 Md » au lieu de « 4 048 900 000 », seulement à partir du million (« 1 187 cm » reste lisible).
-    const n = value.toLocaleString(lang, { notation: value >= 1e6 ? "compact" : "standard", maximumFractionDigits: 2 });
-    return `${n}${unit ? ` ${unit}` : ""}`;
-  }
-  return formatBirthday(value, lang);
-}
-
-function Board({ game, lang, day, today, answerId, universes }: { game: Game; lang: Locale; day: string; today: string; answerId: string; universes: UniverseMeta[] }) {
+function Board({ game, lang, day, today, universes, saved, initial }: BoardProps & { saved: Play; initial: GuessResponse }) {
   useSeenInit(universes);
   const t = dictionaries[lang];
   const past = day !== today;
   const indexByName = useMemo(() => new Map(game.characters.map((c, i) => [normalize(c.name), i])), [game]);
   const indexById = useMemo(() => new Map(game.characters.map((c, i) => [c.id, i])), [game]);
-  const answerIndex = indexById.get(answerId)!; // vérifié par AnswerLoader
-  const answer = game.characters[answerIndex];
 
-  const [saved] = useState(() => loadPlay(game.slug, day));
-  const [guesses, setGuesses] = useState(() => saved.guesses.flatMap((id) => indexById.get(id) ?? []));
-  const [revealed, setRevealed] = useState(saved.revealed === answerId);
+  const [guesses, setGuesses] = useState(() => (initial.guesses ?? saved.guesses).flatMap((id) => indexById.get(id) ?? []));
+  const [verdicts, setVerdicts] = useState<(Verdict[] | null)[]>(initial.rows);
+  const [answerId, setAnswerId] = useState(initial.answer);
+  const [ranked, setRanked] = useState(initial.ranked);
+  const [revealed, setRevealed] = useState(!!saved.revealed && !!initial.answer && !initial.won);
   const [kept, setKept] = useState(saved.kept);
+  const [pending, setPending] = useState(false);
   const [fresh, setFresh] = useState<number | null>(null); // essai à révéler en animation
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
@@ -134,22 +89,32 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
   const [copied, setCopied] = useState(false);
   const [manualShare, setManualShare] = useState(""); // résultat à copier à la main si le presse-papier est refusé
 
-  const won = guesses.includes(answerIndex);
+  const answerIndex = answerId === undefined ? undefined : indexById.get(answerId);
+  const answer = answerIndex === undefined ? undefined : game.characters[answerIndex];
+  const won = answerIndex !== undefined && guesses.includes(answerIndex);
   const guessed = new Set(guesses);
+  const ids = (list: number[]) => list.map((i) => game.characters[i].id);
 
   function persist(next: number[], extra: Partial<Play> = {}) {
     savePlay(game.slug, day, {
-      guesses: next.map((i) => game.characters[i].id),
-      won: next.includes(answerIndex),
+      guesses: ids(next),
+      won: answerIndex !== undefined && next.includes(answerIndex),
       late: past,
-      ...(revealed && { revealed: answerId, kept }),
+      ...(revealed && answerId && { revealed: answerId, kept }),
       ...extra,
     });
   }
 
-  function reveal() {
+  async function reveal() {
+    if (pending) return;
+    setPending(true);
+    const r = await check(game, lang, day, ids(guesses), true);
+    setPending(false);
+    if (!r?.answer) return setError(t.checkError);
+    setAnswerId(r.answer);
     setRevealed(true);
-    persist(guesses, { revealed: answerId });
+    if (r.ranked) setRanked(r.ranked);
+    savePlay(game.slug, day, { guesses: ids(guesses), won: false, late: past, revealed: r.answer });
     track("puzzle_reveal", game.slug, guesses.length);
   }
 
@@ -161,19 +126,39 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
   const suggestions = open ? suggest(remaining, input) : [];
   const active = Math.min(activeIndex, suggestions.length - 1);
 
-  function guess(name: string) {
+  async function guess(name: string) {
+    if (pending) return; // un essai à la fois : pas de double envoi sur double Entrée
     const index = indexByName.get(normalize(name));
     if (index === undefined) return setError(t.unknown);
     if (guesses.includes(index)) return setError(t.already);
     const next = [...guesses, index];
+    // Affiché tout de suite, en attente ; coloré à la réponse du serveur.
     setGuesses(next);
+    setVerdicts([...verdicts, null]);
     setFresh(index);
-    persist(next);
-    if (next.length === 1) track("puzzle_start", game.slug, 1);
-    if (index === answerIndex) track("puzzle_win", game.slug, next.length);
+    setPending(true);
     setInput("");
     setError("");
     setActiveIndex(0);
+    const r = await check(game, lang, day, ids(next));
+    setPending(false);
+    if (!r) {
+      // Rien n'est compté : l'essai est retiré et rendu au champ.
+      setGuesses(guesses);
+      setVerdicts(verdicts);
+      setFresh(null);
+      setInput(name);
+      return setError(t.checkError);
+    }
+    // Le serveur fait foi (joueur connecté sur l'énigme du jour : sa liste d'essais est celle du serveur).
+    const final = r.guesses ? r.guesses.flatMap((id) => indexById.get(id) ?? []) : next;
+    setGuesses(final);
+    setVerdicts(r.rows);
+    if (r.answer) setAnswerId(r.answer);
+    if (r.ranked) setRanked(r.ranked);
+    savePlay(game.slug, day, { guesses: ids(final), won: r.won, late: past });
+    if (final.length === 1) track("puzzle_start", game.slug, 1);
+    if (r.won) track("puzzle_win", game.slug, final.length);
   }
 
   function submit(e: React.FormEvent) {
@@ -195,9 +180,7 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
 
   // Texte partagé : titre, score, une ligne d'emojis par essai (sans la réponse), lien.
   function shareText() {
-    const rows = guesses.map((i) =>
-      game.attributes.map((a) => VERDICT_EMOJI[compare(a, game.characters[i], answer)]).join(""),
-    );
+    const rows = verdicts.map((row) => (row ?? []).map((v) => VERDICT_EMOJI[v]).join(""));
     // Au-delà de 8 essais : les 6 premiers, le nombre de lignes sautées, le dernier.
     const shown = rows.length > 8 ? [...rows.slice(0, 6), `⋯ +${rows.length - 7}`, rows[rows.length - 1]] : rows;
     const score = won ? t.shareFound(guesses.length) : t.shareLost(guesses.length);
@@ -281,7 +264,7 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
           </Link>
         </p>
       )}
-      {won ? (
+      {won && answer ? (
         <section
           role="status"
           className="pop flex flex-col items-center gap-4 border-t-8 border-accent bg-surface px-6 py-8 text-center"
@@ -295,7 +278,7 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
           {shareBlock}
           {footer}
         </section>
-      ) : revealed ? (
+      ) : revealed && answer ? (
         <section role="status" className="flex flex-col items-center gap-4 border-t-8 border-line bg-surface px-6 py-8 text-center">
           <Avatar character={answer} size={128} className="border-b-4 border-line" />
           <p className="headline max-w-lg text-4xl text-balance">{t.revealed(answer.name)}</p>
@@ -391,81 +374,13 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
         </form>
       )}
 
-      {guesses.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-            <span className="headline text-2xl text-text">{t.attempts(guesses.length)}</span>
-            <ul className="flex flex-wrap gap-3">
-              {(["correct", "partial", "wrong", "unknown"] as const).map((v) => (
-                <li key={v} className="flex items-center gap-1.5">
-                  <span aria-hidden className={`cut-sm h-3 w-4 ${VERDICT_STYLE[v]}`} />
-                  {t.legend[v]}
-                </li>
-              ))}
-              <li className="flex items-center gap-1.5">
-                <span aria-hidden className="font-bold text-text">↑↓</span>
-                {t.legend.arrows}
-              </li>
-            </ul>
-          </div>
-          {/* relative : sinon les sr-only (absolute) des cellules sortent du défilement et élargissent la page sur mobile. */}
-          <div className="relative -mx-5 overflow-x-auto px-5 pb-2 [scrollbar-color:var(--color-surface-2)_transparent] [scrollbar-width:thin]">
-            {/* Écarts en bordures (4 px de chaque côté) et pas en border-spacing : deux cases voisines partagent le même bord,
-                l'écart reste de 8 px même quand les colonnes ont des largeurs fractionnaires. */}
-            <table className="w-full border-separate border-spacing-0 text-center text-sm">
-              <thead>
-                <tr>
-                  <th scope="col" className="label border-x-4 border-transparent pb-1 pl-3 pr-2 text-left text-xs text-muted">
-                    {t.name}
-                  </th>
-                  {game.attributes.map((a) => (
-                    <th key={a.key} scope="col" className="label px-2 pb-1 text-xs text-muted">
-                      {a.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[...guesses].reverse().map((index) => {
-                  const c = game.characters[index];
-                  const animate = index === fresh;
-                  return (
-                    <tr key={index}>
-                      <th
-                        scope="row"
-                        className={`min-w-40 border-4 border-ink bg-clip-padding px-2 py-2 pl-3 text-left font-bold ${
-                          index === answerIndex ? "bg-accent/15 shadow-[inset_4px_0_0_var(--accent)]" : "bg-surface"
-                        }`}
-                      >
-                        <span className="flex items-center gap-3 pr-2">
-                          <Avatar character={c} size={44} />
-                          {/* min-w sur la cellule : Safari mobile calcule mal la largeur d'un flex dans une table et laissait le nom déborder. */}
-                          <span className="min-w-0 max-w-36 leading-tight [overflow-wrap:anywhere]">{c.name}</span>
-                        </span>
-                      </th>
-                      {game.attributes.map((a, i) => {
-                        const v = compare(a, c, answer);
-                        return (
-                          <td
-                            key={a.key}
-                            className={`h-[4.5rem] min-w-20 border-4 border-ink bg-clip-padding px-2 py-1.5 font-semibold leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
-                            style={{ "--i": i } as React.CSSProperties}
-                          >
-                            {format(c[a.key], a.unit, lang)}
-                            {v === "higher" && <span aria-hidden> ↑</span>}
-                            {v === "lower" && <span aria-hidden> ↓</span>}
-                            <span className="sr-only"> ({t.verdict[v]})</span>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
+      <GuessRows
+        game={game}
+        lang={lang}
+        rows={guesses.map((index, k) => ({ index, verdicts: verdicts[k] ?? null }))}
+        fresh={fresh}
+        highlight={answerIndex}
+      />
     </div>
   );
 }

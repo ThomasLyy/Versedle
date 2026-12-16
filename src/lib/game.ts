@@ -38,7 +38,7 @@ export type GameDef = {
 /** `id` : nom anglais, stable d'une langue à l'autre et quand la liste change. */
 export type Character = { name: string; id: string } & Record<string, Value>;
 
-/** Jeu traduit dans une langue, prêt à être envoyé au client : sans le calendrier (réponses via /api/answer). */
+/** Jeu traduit dans une langue, prêt à être envoyé au client : sans le calendrier (la réponse ne sort que par /api/guess, une fois trouvée ou révélée). */
 export type Game = {
   slug: string;
   title: string;

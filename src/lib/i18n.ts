@@ -156,6 +156,7 @@ export const dictionaries = {
     backToToday: "Énigme du jour →",
     notPlayed: "À jouer",
     noArchive: "Pas encore d'énigme passée : reviens demain.",
+    checkError: "Impossible de vérifier cet essai. Vérifie ta connexion et réessaie.",
     loadError: "Impossible de charger l'énigme. Vérifie ta connexion et recharge la page.",
   },
   en: {
@@ -293,6 +294,7 @@ export const dictionaries = {
     backToToday: "Today's puzzle →",
     notPlayed: "Not played",
     noArchive: "No past puzzle yet: come back tomorrow.",
+    checkError: "Couldn't check this guess. Check your connection and try again.",
     loadError: "Couldn't load the puzzle. Check your connection and reload the page.",
   },
 } satisfies Record<Locale, unknown>;

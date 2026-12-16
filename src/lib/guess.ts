@@ -4,7 +4,8 @@ import { hasLocale, type Locale } from "./i18n.ts";
 export type GuessRequest = { game: string; day: string; lang: Locale; guesses: string[]; reveal?: boolean };
 /** Pourquoi la partie compte ou non au classement du jour (seulement pour un joueur connecté sur l'énigme du jour). */
 export type RankState = "ranked" | "not-signed-in" | "started-signed-out" | "past" | "revealed";
-export type GuessResponse = { rows: Verdict[][]; won: boolean; answer?: string; ranked?: RankState };
+/** guesses : la liste du serveur, quand elle diffère de celle envoyée (joueur connecté : le serveur fait foi). */
+export type GuessResponse = { rows: Verdict[][]; won: boolean; answer?: string; ranked?: RankState; guesses?: string[] };
 
 const MAX_GUESSES = 500;
 
