@@ -5,7 +5,7 @@ import { issuesUrl, SITE } from "./site";
 export type Block = string | { list: string[] };
 export type InfoContent = { title: string; intro: string; sections: { heading: string; body: Block[] }[] };
 
-export const infoPages = ["how-to-play", "about", "updates", "support", "privacy", "terms", "copyright"] as const;
+export const infoPages = ["how-to-play", "about", "updates", "donate", "support", "privacy", "terms", "copyright"] as const;
 export type InfoPage = (typeof infoPages)[number];
 
 const N = SITE.name;
@@ -231,6 +231,54 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
   updates: {
     fr: { title: "Nouveautés", intro: `Les changements de ${N}, du plus récent au plus ancien.`, sections: [] },
     en: { title: "Updates", intro: `What changed on ${N}, newest first.`, sections: [] },
+  },
+  donate: {
+    fr: {
+      title: "Soutenir",
+      intro: `${N} est gratuit et sans publicité. Si le jeu te plaît, un don aide à le garder en ligne.`,
+      sections: [
+        {
+          heading: "À quoi sert un don",
+          body: [
+            { list: [
+              "Payer l'hébergement, la base de données et le nom de domaine.",
+              "Garder le site sans publicité, et toutes les énigmes gratuites.",
+              "Ajouter de nouveaux univers et de nouveaux modes de jeu.",
+            ] },
+          ],
+        },
+        {
+          heading: "Faire un don",
+          body: [
+            `Sur Ko-fi : ${SITE.donate}. Un don ponctuel ou mensuel, du montant que tu veux, sans créer de compte. Le paiement passe par PayPal ou par carte, chez Ko-fi : ${N} ne voit jamais tes coordonnées bancaires.`,
+            "Un don ne débloque rien dans le jeu : tout le monde joue avec les mêmes énigmes. Merci !",
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "Support us",
+      intro: `${N} is free and ad-free. If you enjoy it, a donation helps keep it online.`,
+      sections: [
+        {
+          heading: "What donations pay for",
+          body: [
+            { list: [
+              "Hosting, the database and the domain name.",
+              "Keeping the site ad-free, with every puzzle free.",
+              "New universes and new game modes.",
+            ] },
+          ],
+        },
+        {
+          heading: "Make a donation",
+          body: [
+            `On Ko-fi: ${SITE.donate}. A one-time or monthly donation, any amount, no account needed. Payment goes through PayPal or card, on Ko-fi: ${N} never sees your payment details.`,
+            "A donation doesn't unlock anything in the game: everyone plays the same puzzles. Thank you!",
+          ],
+        },
+      ],
+    },
   },
   support: {
     fr: {
