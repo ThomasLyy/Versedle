@@ -86,7 +86,11 @@ jobs:
               "${secrets[@]}" -o json | jq -r '.id')
           else
             # Changer l'image suffit à redéployer (pas de commande redeploy séparée : elle échoue si un déploiement est en cours).
-            scw container container update "$id" region="$REGION" image="$IMAGE" "${secrets[@]}" -o json > /dev/null
+            # En cas d'échec, scw écrit l'erreur sur la sortie standard : on la montre (les secrets restent masqués par GitHub).
+            out=$(scw container container update "$id" region="$REGION" image="$IMAGE" "${secrets[@]}" -o json) || {
+              jq -c 'del(.secret_environment_variables)' <<< "$out" 2>/dev/null || echo "$out"
+              exit 1
+            }
           fi
           sleep 10
           for _ in $(seq 60); do
