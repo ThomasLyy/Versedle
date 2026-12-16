@@ -135,7 +135,7 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
       </div>
       <div className="flex flex-col gap-2">
         <button disabled={busy} className="btn btn-brand">
-          {t.versusCreate} ▶
+          {t.versusCreate}
         </button>
         <p role="alert" className="min-h-5 text-sm text-wrong">
           {error}
@@ -338,7 +338,7 @@ function JoinForm({ code, lang, host, onJoined }: { code: string; lang: Locale; 
       </label>
       <input id="join-pseudo" value={pseudo} onChange={(e) => setPseudo(e.target.value)} maxLength={32} className={field} />
       <p className="text-xs text-muted">{t.pseudoHint}</p>
-      <button className="btn btn-brand">{t.versusJoin} ▶</button>
+      <button className="btn btn-brand">{t.versusJoin}</button>
       <p role="alert" className="min-h-5 text-sm text-wrong">
         {error}
       </p>
@@ -547,7 +547,7 @@ function Finished({ state, lang, title }: { state: VersusState; lang: Locale; ti
         </p>
         <p className="text-sm text-muted">{last && title(last.slug)}</p>
         <button onClick={rematch} className="btn btn-brand">
-          {state.rematch ? t.versusJoinRematch : t.versusRematch} ▶
+          {state.rematch ? t.versusJoinRematch : t.versusRematch}
         </button>
         <p role="alert" className="min-h-5 text-sm text-wrong">
           {error}

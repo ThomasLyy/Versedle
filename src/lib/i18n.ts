@@ -35,6 +35,9 @@ export const dictionaries = {
     refuse: "Refuser",
     heroTag: (n: number) => `Round du jour · ${n} univers`,
     ogTag: "Un perso à trouver par univers, chaque jour",
+    updateNotice: "Nouveautés",
+    updateSee: "Voir les nouveautés",
+    updateSkip: "Passer",
     heroLines: ["Un perso.", "Un jour.", "Trouve-le."],
     start: "Choisir un univers",
     heroText:
@@ -231,6 +234,9 @@ export const dictionaries = {
     refuse: "Refuse",
     heroTag: (n: number) => `Today's round · ${plural(n, "universe")}`,
     ogTag: "One character to find per universe, every day",
+    updateNotice: "What's new",
+    updateSee: "See what's new",
+    updateSkip: "Skip",
     heroLines: ["One character.", "One day.", "Find them."],
     start: "Pick a universe",
     heroText:

@@ -47,7 +47,7 @@ async function Content({ params, locale }: { params: PageProps<"/[lang]/[game]/c
       <div className="flex flex-wrap items-center justify-between gap-x-6">
         <BackLink href={`/${locale}/collection`}>{t.collectionTitle}</BackLink>
         <Link href={`/${locale}/${game.slug}`} className="btn btn-accent">
-          {t.play} ▶
+          {t.play}
         </Link>
       </div>
       <PageHeader eyebrow={t.collectionTitle} title={game.title} bar />
