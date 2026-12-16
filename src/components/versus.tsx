@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { displayName, useSession } from "@/components/account";
@@ -9,7 +9,7 @@ import { Avatar, GuessRows, VERDICT_STYLE } from "@/components/guess-rows";
 import { normalize, suggest, type Game } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
-import { BEST_OF, MAX_UNIVERSES, type BestOf } from "@/lib/versus";
+import { BEST_OF, MAX_UNIVERSES, defaultPseudo, type BestOf } from "@/lib/versus";
 import type { RoundView, VersusState } from "@/lib/versus-db";
 
 export type UniverseCard = { slug: string; title: string; accent: string; image?: string };
@@ -18,6 +18,7 @@ const field =
   "min-h-11 w-full border-b-2 border-line bg-surface px-4 py-2.5 text-sm placeholder:text-muted focus:border-brand focus:outline-none";
 const PSEUDO_KEY = "versus:pseudo";
 
+const noSubscribe = () => () => {};
 function rememberedPseudo() {
   try {
     return localStorage.getItem(PSEUDO_KEY) ?? "";
@@ -35,8 +36,9 @@ function rememberPseudo(p: string) {
 function usePseudo(): [string, (p: string) => void] {
   const { data } = useSession();
   const [typed, setTyped] = useState<string | null>(null);
-  const [stored] = useState(rememberedPseudo);
-  return [typed ?? (data ? displayName(data.user) : "") ?? stored, setTyped];
+  // Lu après l'hydratation (la page est prérendue sans localStorage).
+  const stored = useSyncExternalStore(noSubscribe, rememberedPseudo, () => "");
+  return [defaultPseudo(typed, data && displayName(data.user), stored), setTyped];
 }
 
 /** Création d'un salon : 1 à 5 univers, Best of 5/7/9, pseudo. */

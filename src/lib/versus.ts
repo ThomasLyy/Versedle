@@ -68,3 +68,7 @@ export function parsePseudo(raw: unknown): string | null {
   const p = raw.normalize("NFC").trim();
   return isValidPseudo(p) ? p : null;
 }
+
+/** Pseudo proposé : ce qui a été tapé (même vide), sinon celui du compte, sinon le dernier utilisé en versus. */
+export const defaultPseudo = (typed: string | null, account: string | null | undefined, stored: string) =>
+  typed ?? (account || stored);

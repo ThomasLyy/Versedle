@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CODE_ALPHABET, matchWinner, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
+import { CODE_ALPHABET, defaultPseudo, matchWinner, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
 
 const playing = (attempts: number): Side => ({ attempts, gaveUp: false });
 const found = (attempts: number, foundAt: number): Side => ({ attempts, foundAt, gaveUp: false });
@@ -63,4 +63,11 @@ test("parseCreate : réglages valides, sinon null", () => {
   ]) {
     assert.equal(parseCreate(bad, slugs), null, JSON.stringify(bad));
   }
+});
+
+test("defaultPseudo : saisi, sinon celui du compte, sinon le dernier utilisé", () => {
+  assert.equal(defaultPseudo(null, "", "Lydo"), "Lydo");
+  assert.equal(defaultPseudo(null, null, "Lydo"), "Lydo");
+  assert.equal(defaultPseudo(null, "Compte", "Lydo"), "Compte");
+  assert.equal(defaultPseudo("", "Compte", "Lydo"), "");
 });

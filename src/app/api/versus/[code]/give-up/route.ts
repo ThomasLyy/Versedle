@@ -12,13 +12,14 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
   const result = await withRoom(room.pool, room.code, async (c, r) => {
     const seat = await seatOf(c, r.code, tokenOf(request, r.code));
     if (seat === null) return { status: 403 };
+    if (r.status !== "playing") return { status: 409 };
     const updated = await c.query(
       `update versus_rounds set gave_up[$3 + 1] = true
        where code = $1 and n = $2 and ended_at is null and started_at <= now()
          and n = (select max(n) from versus_rounds where code = $1)`,
       [r.code, n, seat],
     );
-    if (!updated.rowCount || r.status !== "playing") return { status: 409 };
+    if (!updated.rowCount) return { status: 409 };
     await settle(c, r);
     return { state: await view(c, r.code, seat, lang) };
   });
