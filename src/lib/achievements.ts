@@ -15,6 +15,22 @@ export const ACHIEVEMENT_IDS = [
 export type AchievementId = (typeof ACHIEVEMENT_IDS)[number];
 export type Achievement = { id: AchievementId; progress: number; goal: number; unlocked: boolean };
 
+const KNOWN = new Set<string>(ACHIEVEMENT_IDS);
+
+/** Succès déjà annoncés, tels que gardés en local ; null : jamais enregistrés (ou illisibles). */
+export function parseSeen(raw: string | null): Set<AchievementId> | null {
+  try {
+    const list = JSON.parse(raw ?? "null");
+    return Array.isArray(list) ? new Set(list.filter((id): id is AchievementId => KNOWN.has(id))) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Débloqués pas encore annoncés. Sans liste de vus (premier passage, stockage refusé) : rien, pour ne pas tout annoncer d'un coup. */
+export const newlyUnlocked = (list: Achievement[], seen: Set<AchievementId> | null): AchievementId[] =>
+  seen ? list.filter((a) => a.unlocked && !seen.has(a.id)).map((a) => a.id) : [];
+
 /** Avancement de chaque succès, recalculé à partir des parties : rien d'autre à stocker ni à synchroniser. */
 export function achievements(universes: UniverseLog[], today: string): Achievement[] {
   let wins = 0, oneShot = 0, twoOrLess = 0, lateWins = 0, played = 0, streak = 0, collection = 0;

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { achievements, type AchievementId, type UniverseLog } from "./achievements.ts";
+import { achievements, newlyUnlocked, parseSeen, type AchievementId, type UniverseLog } from "./achievements.ts";
 import { addDays, type Play } from "./game.ts";
 
 const EMPTY: Play = { guesses: [], won: false, late: false };
@@ -88,4 +88,17 @@ test("achievements : collection compte les ids distincts", () => {
   const list = achievements([uni("a", { "2026-12-01": won(["A"]), "2026-12-02": won(["A"], true) }, 4)], "2026-12-02");
   assert.equal(get(list, "collection-25").progress, 25);
   assert.equal(get(list, "collection-50").unlocked, false);
+});
+
+test("parseSeen : absent ou illisible → null, ids inconnus ignorés", () => {
+  assert.equal(parseSeen(null), null);
+  assert.equal(parseSeen("{"), null);
+  assert.equal(parseSeen('{"a":1}'), null);
+  assert.deepEqual(parseSeen('["win-1","zzz"]'), new Set(["win-1"]));
+});
+
+test("newlyUnlocked : rien au premier passage, sinon les débloqués pas encore vus", () => {
+  const list = achievements([uni("a", { "2026-12-01": won(["A"]) })], "2026-12-01");
+  assert.deepEqual(newlyUnlocked(list, null), []);
+  assert.deepEqual(newlyUnlocked(list, new Set<AchievementId>(["win-1"])), ["one-shot", "universes-all"]);
 });
