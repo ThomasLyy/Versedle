@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import type { Entry } from "@/lib/sync";
 
 const everySecond = (tick: () => void) => {
   const id = setInterval(tick, 1000);
@@ -38,10 +39,48 @@ const onPlays = (listener: () => void) => {
 /** À appeler dans tout composant qui lit les parties : il se redessine quand l'une d'elles change. */
 export const usePlays = () => useSyncExternalStore(onPlays, () => playsVersion, () => 0);
 
-export function savePlay(slug: string, day: string, play: Play) {
-  localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+const bump = () => {
   playsVersion++;
   playsListeners.forEach((listener) => listener());
+};
+
+const savedListeners = new Set<(e: Entry) => void>();
+/** Prévenu à chaque partie enregistrée (synchronisation avec le compte). */
+export function onPlaySaved(cb: (e: Entry) => void) {
+  savedListeners.add(cb);
+  return () => void savedListeners.delete(cb);
+}
+
+export function savePlay(slug: string, day: string, play: Play) {
+  localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+  bump();
+  savedListeners.forEach((cb) => cb({ slug, day, play }));
+}
+
+const PLAY_KEY = /^play:([a-z0-9-]+):(\d{4}-\d{2}-\d{2})$/;
+
+/** Toutes les parties du navigateur. */
+export function allLocalPlays(): Entry[] {
+  const out: Entry[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const m = PLAY_KEY.exec(localStorage.key(i) ?? "");
+    if (m) out.push({ slug: m[1], day: m[2], play: loadPlay(m[1], m[2]) });
+  }
+  return out;
+}
+
+/** Remplace les parties du navigateur par celles du compte (après fusion côté serveur). */
+export function replaceLocalPlays(entries: Entry[]) {
+  for (const { slug, day, play } of entries) localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+  bump();
+}
+
+/** Déconnexion : rien ne reste sur un appareil partagé (le compte garde tout). */
+export function clearLocalPlays() {
+  for (const key of Object.keys(localStorage)) {
+    if (PLAY_KEY.test(key) || key === "achievements:seen") localStorage.removeItem(key);
+  }
+  bump();
 }
 
 export const loadStats = (slug: string, start: string, today: string) =>

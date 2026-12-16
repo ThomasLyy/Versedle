@@ -7,6 +7,16 @@ import { isValidPseudo, normalizePseudo } from "@/lib/pseudo";
 const env = process.env;
 /** Fournisseur gardé seulement si ses deux identifiants sont fournis. */
 const provider = (id?: string, secret?: string) => (id && secret ? { clientId: id, clientSecret: secret } : undefined);
+const providers = Object.fromEntries(
+  Object.entries({
+    google: provider(env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET),
+    discord: provider(env.DISCORD_CLIENT_ID, env.DISCORD_CLIENT_SECRET),
+    facebook: provider(env.FACEBOOK_CLIENT_ID, env.FACEBOOK_CLIENT_SECRET),
+  }).filter(([, v]) => v),
+);
+
+/** Fournisseurs configurés, dans l'ordre d'affichage ; vide sans base (comptes désactivés). */
+export const enabledProviders = (db() ? Object.keys(providers) : []) as ("google" | "discord" | "facebook")[];
 
 function createAuth() {
   const database = db();
@@ -16,13 +26,7 @@ function createAuth() {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL,
     // Pas de mot de passe : seulement Google, Discord et Facebook.
-    socialProviders: Object.fromEntries(
-      Object.entries({
-        google: provider(env.GOOGLE_CLIENT_ID, env.GOOGLE_CLIENT_SECRET),
-        discord: provider(env.DISCORD_CLIENT_ID, env.DISCORD_CLIENT_SECRET),
-        facebook: provider(env.FACEBOOK_CLIENT_ID, env.FACEBOOK_CLIENT_SECRET),
-      }).filter(([, v]) => v),
-    ),
+    socialProviders: providers,
     plugins: [
       username({
         minUsernameLength: 4,

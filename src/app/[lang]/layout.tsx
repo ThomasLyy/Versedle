@@ -1,3 +1,4 @@
+import { AccountButton } from "@/components/account";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Barlow, Big_Shoulders } from "next/font/google";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <Link href={`/${locale}/achievements`} className={`${nav} max-sm:hidden`}>
               {t.achievementsNav}
             </Link>
+            <AccountButton lang={locale} className={`${nav} max-sm:hidden`} />
             <LangSwitch current={locale} />
           </div>
         </header>
@@ -85,6 +87,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <a href={SITE.repo} className="flex min-h-11 items-center transition hover:text-text">
               GitHub
             </a>
+            <Link href={`/${locale}/account`} className="flex min-h-11 items-center transition hover:text-text">
+              {t.accountNav}
+            </Link>
             <CookieSettings lang={locale} />
           </nav>
           <p className="text-xs">
