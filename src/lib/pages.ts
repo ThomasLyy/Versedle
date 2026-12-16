@@ -10,79 +10,84 @@ export type InfoPage = (typeof infoPages)[number];
 
 const N = SITE.name;
 
+/** Types d'entrée du journal, affichés en étiquette. */
+export const changeKinds = {
+  universe: { fr: "Nouvel univers", en: "New universe" },
+  update: { fr: "Mise à jour d'univers", en: "Universe update" },
+  feature: { fr: "Fonctionnalité", en: "Feature" },
+} satisfies Record<string, Record<Locale, string>>;
+export type ChangeKind = keyof typeof changeKinds;
+
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
-export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
+export const changelog: { date: string; title: Record<Locale, string>; items: { kind: ChangeKind; fr: string; en: string }[] }[] = [
   {
     date: "2026-12-16",
     title: { fr: "Succès, comptes, classement et versus", en: "Achievements, accounts, leaderboard and versus" },
-    items: {
-      fr: [
-        "Succès : 20 objectifs à décrocher en jouant, sur la page Succès.",
-        "Comptes facultatifs : connecte-toi avec Google, Discord ou Facebook pour retrouver ta progression sur tous tes appareils.",
-        "Classement du jour par univers : moins d'essais d'abord, puis le plus rapide. Réservé aux joueurs connectés.",
-        "Versus : défie un ami en direct sur des persos tirés au hasard, jusqu'à 5 univers, en Best of 5, 7 ou 9. Sans compte, par simple lien.",
-      ],
-      en: [
-        "Achievements: 20 goals to unlock as you play, on the Achievements page.",
-        "Optional accounts: sign in with Google, Discord or Facebook to keep your progress on all your devices.",
-        "Daily leaderboard for each universe: fewest guesses first, then fastest. For signed-in players.",
-        "Versus: challenge a friend live on random characters, up to 5 universes, Best of 5, 7 or 9. No account needed, just a link.",
-      ],
-    },
+    items: [
+      { kind: "feature", fr: "Succès : 20 objectifs à décrocher en jouant, sur la page Succès.", en: "Achievements: 20 goals to unlock as you play, on the Achievements page." },
+      { kind: "feature", fr: "Comptes facultatifs : connecte-toi avec Google ou Discord pour retrouver ta progression sur tous tes appareils.", en: "Optional accounts: sign in with Google or Discord to keep your progress on all your devices." },
+      { kind: "feature", fr: "Classement du jour par univers : moins d'essais d'abord, puis le plus rapide. Réservé aux joueurs connectés.", en: "Daily leaderboard for each universe: fewest guesses first, then fastest. For signed-in players." },
+      { kind: "feature", fr: "Versus : défie un ami en direct sur des persos tirés au hasard, jusqu'à 5 univers, en Best of 5, 7 ou 9. Sans compte, par simple lien.", en: "Versus: challenge a friend live on random characters, up to 5 universes, Best of 5, 7 or 9. No account needed, just a link." },
+    ],
   },
   {
     date: "2026-12-15",
     title: { fr: "Terre du Milieu", en: "Middle-earth" },
-    items: {
-      fr: ["Nouvel univers : la Terre du Milieu, avec 69 personnages des trilogies du Hobbit et du Seigneur des Anneaux."],
-      en: ["New universe: Middle-earth, with 69 characters from The Hobbit and The Lord of the Rings film trilogies."],
-    },
+    items: [
+      { kind: "universe", fr: "La Terre du Milieu, avec 69 personnages des trilogies du Hobbit et du Seigneur des Anneaux.", en: "Middle-earth, with 69 characters from The Hobbit and The Lord of the Rings film trilogies." },
+    ],
   },
   {
     date: "2026-12-15",
     title: { fr: "Disney, Monster Hunter et Harry Potter", en: "Disney, Monster Hunter and Harry Potter" },
-    items: {
-      fr: ["Nouvel univers : Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants.", "Nouvel univers : Monster Hunter, avec 211 grands monstres des jeux principaux.", "Nouvel univers : Harry Potter, avec 171 sorciers, moldus et créatures des 7 livres et des films Animaux fantastiques."],
-      en: ["New universe: Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains.", "New universe: Monster Hunter, with 211 large monsters from the main games.", "New universe: Harry Potter, with 171 wizards, Muggles and creatures from the 7 books and the Fantastic Beasts films."],
-    },
+    items: [
+      { kind: "universe", fr: "Disney, avec 148 personnages de 30 grands classiques : princesses, princes charmants, héros, acolytes et méchants.", en: "Disney, with 148 characters from 30 classics: princesses, Prince Charmings, heroes, sidekicks and villains." },
+      { kind: "universe", fr: "Monster Hunter, avec 211 grands monstres des jeux principaux.", en: "Monster Hunter, with 211 large monsters from the main games." },
+      { kind: "universe", fr: "Harry Potter, avec 171 sorciers, moldus et créatures des 7 livres et des films Animaux fantastiques.", en: "Harry Potter, with 171 wizards, Muggles and creatures from the 7 books and the Fantastic Beasts films." },
+    ],
+  },
+  {
+    date: "2026-12-15",
+    title: { fr: "Énigmes précédentes et partage", en: "Past puzzles and sharing" },
+    items: [
+      { kind: "feature", fr: "Deux boutons sous la bannière de chaque univers : énigmes précédentes et collection.", en: "Two buttons under each universe banner: past puzzles and collection." },
+      { kind: "feature", fr: "Partage retravaillé : la feuille de partage du téléphone, ou le presse-papier sur ordinateur.", en: "Reworked sharing: your phone's share sheet, or the clipboard on a computer." },
+    ],
   },
   {
     date: "2026-12-13",
     title: { fr: "Dota 2, Animal Crossing et Guilty Gear", en: "Dota 2, Animal Crossing and Guilty Gear" },
-    items: {
-      fr: ["Nouvel univers : Dota 2, avec ses 128 héros.", "Nouvel univers : Animal Crossing, avec 413 villageois de New Horizons.", "Nouvel univers : Guilty Gear, avec 44 personnages."],
-      en: ["New universe: Dota 2, with all 128 heroes.", "New universe: Animal Crossing, with 413 villagers from New Horizons.", "New universe: Guilty Gear, with 44 characters."],
-    },
+    items: [
+      { kind: "universe", fr: "Dota 2, avec ses 128 héros.", en: "Dota 2, with all 128 heroes." },
+      { kind: "universe", fr: "Animal Crossing, avec 413 villageois de New Horizons.", en: "Animal Crossing, with 413 villagers from New Horizons." },
+      { kind: "universe", fr: "Guilty Gear, avec 44 personnages.", en: "Guilty Gear, with 44 characters." },
+    ],
   },
   {
     date: "2026-12-11",
     title: { fr: "Réclamation", en: "Copyright claims" },
-    items: {
-      fr: ["Nouvelle page Réclamation pour les ayants droit."],
-      en: ["New Copyright claims page for rights holders."],
-    },
+    items: [
+      { kind: "feature", fr: "Nouvelle page Réclamation pour les ayants droit.", en: "New Copyright claims page for rights holders." },
+    ],
+  },
+  {
+    date: "2026-12-10",
+    title: { fr: "Pokémon", en: "Pokémon" },
+    items: [
+      { kind: "update", fr: "Un type proposé qui correspond à l'autre type de la réponse s'affiche désormais en orange.", en: "A guessed type that matches the answer's other type now shows in orange." },
+    ],
   },
   {
     date: "2026-12-01",
     title: { fr: "Lancement", en: "Launch" },
-    items: {
-      fr: [
-        "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).",
-        "Univers jeu vidéo, anime / manga, gacha, comics et films & séries, avec un filtre par catégorie et une recherche.",
-        "Énigmes précédentes rejouables, statistiques et série de victoires par univers.",
-        "Une collection par univers : chaque perso trouvé y prend sa place.",
-        "Partage du résultat sans dévoiler la réponse.",
-        "Site en français et en anglais.",
-      ],
-      en: [
-        "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time).",
-        "Video game, anime / manga, gacha, comics and films & series universes, with a category filter and a search bar.",
-        "Replayable past puzzles, stats and win streak for each universe.",
-        "A collection for each universe: every character you find takes their place in it.",
-        "Share your result without spoiling the answer.",
-        "Site available in French and English.",
-      ],
-    },
+    items: [
+      { kind: "feature", fr: "Une énigme par jour pour chaque univers, la même pour tout le monde, renouvelée à minuit (heure de Paris).", en: "One puzzle a day for each universe, the same for everyone, renewed at midnight (Paris time)." },
+      { kind: "feature", fr: "Univers jeu vidéo, anime / manga, gacha, comics et films & séries, avec un filtre par catégorie et une recherche.", en: "Video game, anime / manga, gacha, comics and films & series universes, with a category filter and a search bar." },
+      { kind: "feature", fr: "Énigmes précédentes rejouables, statistiques et série de victoires par univers.", en: "Replayable past puzzles, stats and win streak for each universe." },
+      { kind: "feature", fr: "Une collection par univers : chaque perso trouvé y prend sa place.", en: "A collection for each universe: every character you find takes their place in it." },
+      { kind: "feature", fr: "Partage du résultat sans dévoiler la réponse.", en: "Share your result without spoiling the answer." },
+      { kind: "feature", fr: "Site en français et en anglais.", en: "Site available in French and English." },
+    ],
   },
 ];
 
@@ -196,10 +201,6 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "Crédits",
           body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
         },
-        {
-          heading: "Open source",
-          body: [`Le code est public sur GitHub : ${SITE.repo}. Les contributions sont bienvenues, en particulier pour ajouter un univers.`],
-        },
       ],
     },
     en: {
@@ -223,10 +224,6 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Credits",
           body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
-        },
-        {
-          heading: "Open source",
-          body: [`The code is public on GitHub: ${SITE.repo}. Contributions are welcome, especially new universes.`],
         },
       ],
     },

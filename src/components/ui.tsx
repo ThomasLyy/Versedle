@@ -4,7 +4,7 @@ import Link from "next/link";
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href} className="label flex min-h-11 w-fit items-center text-muted transition hover:text-text">
-      ← {children}
+      {children}
     </Link>
   );
 }
