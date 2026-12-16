@@ -29,7 +29,7 @@ export default async function CollectionPage() {
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-12 pt-10 sm:pt-14">
       <PageHeader title={t.collectionTitle} text={t.collectionText} />
       <Link href={`/${locale}/achievements`} className="btn btn-ghost w-fit">
-        {t.achievementsAll} ▶
+        {t.achievementsAll}
       </Link>
       <CollectionIndex universes={universes} lang={locale} />
     </main>

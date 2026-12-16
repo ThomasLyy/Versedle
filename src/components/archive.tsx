@@ -51,7 +51,6 @@ export function Archive({ slug, start, people, lang }: { slug: string; start: st
                           : t.notPlayed}
                     </span>
                   </span>
-                  {!answer && <span aria-hidden className="text-sm text-accent">▶</span>}
                 </Link>
               </li>
             );

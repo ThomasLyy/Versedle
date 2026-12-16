@@ -90,7 +90,7 @@ export function RankNote({ slug, lang, state }: { slug: string; lang: Locale; st
   if (!state || state === "past") return null;
   const link = (
     <Link href={`/${lang}/${slug}/leaderboard`} className="label flex min-h-11 items-center text-accent hover:text-text">
-      {t.leaderboardLink} ▶
+      {t.leaderboardLink}
     </Link>
   );
   if (state !== "ranked") {

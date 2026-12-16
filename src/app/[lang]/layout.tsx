@@ -8,8 +8,9 @@ import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CookieBanner, CookieSettings } from "@/components/cookie-banner";
 import { LangLinks, LangSwitch } from "@/components/lang-switch";
+import { UpdateNotice } from "@/components/update-notice";
 import { dictionaries, hasLocale, locales } from "@/lib/i18n";
-import { infoPages, pages } from "@/lib/pages";
+import { changelog, infoPages, pages } from "@/lib/pages";
 import { SITE } from "@/lib/site";
 import "../globals.css";
 
@@ -105,6 +106,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </p>
         </footer>
         <CookieBanner lang={locale} />
+        <UpdateNotice id={`${changelog[0].date}:${changelog[0].title.en}`} title={changelog[0].title[locale]} lang={locale} />
         <Sync />
       </body>
     </html>

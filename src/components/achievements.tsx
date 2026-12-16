@@ -111,7 +111,7 @@ export function NewAchievements({ universes, lang }: { universes: UniverseMeta[]
         ))}
       </ul>
       <Link href={`/${lang}/achievements`} className="label flex min-h-11 items-center text-accent hover:text-text">
-        {t.achievementsAll} ▶
+        {t.achievementsAll}
       </Link>
     </div>
   );

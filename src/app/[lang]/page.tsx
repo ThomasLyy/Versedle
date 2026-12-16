@@ -50,7 +50,7 @@ export default async function Home() {
           <p className="max-w-md text-lg text-muted">{t.heroText}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href={`/${locale}/games`} className="btn btn-brand">
-              {t.start} <span aria-hidden>▶</span>
+              {t.start}
             </Link>
             <Link href={`/${locale}/versus`} className="btn btn-ghost">
               {t.versusHome}
@@ -86,7 +86,7 @@ export default async function Home() {
           </h2>
           <p className="max-w-md text-lg text-muted">{t.collectionText}</p>
           <Link href={`/${locale}/collection`} className="btn btn-ghost">
-            {t.collectionTitle} <span aria-hidden>▶</span>
+            {t.collectionTitle}
           </Link>
         </div>
         {/* Aperçu : quelques persos trouvés parmi des cases encore vides. */}
