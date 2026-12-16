@@ -10,7 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/games",
     "/collection",
-    ...games.flatMap(({ slug }) => [`/${slug}`, `/${slug}/archive`, `/${slug}/collection`]),
+    "/achievements",
+    "/versus",
+    ...games.flatMap(({ slug }) => [`/${slug}`, `/${slug}/archive`, `/${slug}/collection`, `/${slug}/leaderboard`]),
     ...infoPages.map((slug) => `/${slug}`),
     "/feedback",
   ];

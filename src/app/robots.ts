@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // /api/answer donne la réponse du jour : rien à indexer.
+    // Routes du jeu et des comptes : rien à indexer.
     rules: { userAgent: "*", allow: "/", disallow: "/api/" },
     sitemap: `${SITE.url}/sitemap.xml`,
   };

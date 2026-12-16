@@ -10,7 +10,7 @@ type Person = { id: string; name: string; image?: Value };
 
 const Placeholder = ({ className }: { className: string }) => <div aria-hidden className={`bg-surface ${className}`} />;
 
-function Bar({ value, total }: { value: number; total: number }) {
+export function Bar({ value, total }: { value: number; total: number }) {
   return (
     <div aria-hidden className="h-1.5 bg-surface-2">
       <div className="h-full bg-accent" style={{ width: `${(100 * value) / total}%` }} />

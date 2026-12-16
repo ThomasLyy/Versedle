@@ -4,6 +4,8 @@ name: Deploy
 # Réglages à créer dans GitHub (Settings → Secrets and variables → Actions), voir CONTRIBUTING.md :
 # - secrets : SCW_ACCESS_KEY, SCW_SECRET_KEY, SCW_DEFAULT_PROJECT_ID, SCW_DEFAULT_ORGANIZATION_ID, SCW_REGISTRY_NAMESPACE
 # - secret facultatif : GA_ID (identifiant Google Analytics « G-… » ; absent : pas de mesure d'audience ni de bandeau)
+# - secrets facultatifs des comptes : DATABASE_URL, BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID/SECRET, DISCORD_CLIENT_ID/SECRET,
+#   FACEBOOK_CLIENT_ID/SECRET (absents : le site marche sans compte, classement ni versus)
 # Tout en secrets, jamais en variables : les logs sont publics, seuls les secrets y sont masqués.
 on:
   push:
@@ -50,8 +52,27 @@ jobs:
       # Crée le conteneur au premier déploiement, sinon lui donne la nouvelle image, puis attend qu'il réponde.
       # 0 instance sans visite (rien n'est facturé), 2 au plus pour plafonner la facture.
       - name: Mise en production
+        # Secrets passés au conteneur en variables d'environnement secrètes (chiffrées chez Scaleway, jamais dans l'image).
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+          DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
+          FACEBOOK_CLIENT_ID: ${{ secrets.FACEBOOK_CLIENT_ID }}
+          FACEBOOK_CLIENT_SECRET: ${{ secrets.FACEBOOK_CLIENT_SECRET }}
         run: |
           set -o pipefail
+          # Variables secrètes non vides seulement ; BETTER_AUTH_URL n'a rien de secret mais n'a de sens qu'avec la base.
+          secrets=()
+          i=0
+          if [ -n "$DATABASE_URL" ]; then export BETTER_AUTH_URL=https://versedle.net; fi
+          for name in DATABASE_URL BETTER_AUTH_SECRET BETTER_AUTH_URL GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET DISCORD_CLIENT_ID DISCORD_CLIENT_SECRET FACEBOOK_CLIENT_ID FACEBOOK_CLIENT_SECRET; do
+            [ -n "${!name:-}" ] || continue
+            secrets+=("secret-environment-variables.$i.key=$name" "secret-environment-variables.$i.value=${!name}")
+            i=$((i + 1))
+          done
           # La console ne crée plus de namespace seul : on le crée au premier déploiement.
           ns=$(scw container namespace list name="$CONTAINER" region="$REGION" -o json | jq -r --arg n "$CONTAINER" 'map(select(.name == $n))[0].id // empty')
           if [ -z "$ns" ]; then
@@ -62,10 +83,10 @@ jobs:
             id=$(scw container container create namespace-id="$ns" name="$CONTAINER" region="$REGION" \
               image="$IMAGE" port=8080 min-scale=0 max-scale=2 \
               memory-limit-bytes=1GB mvcpu-limit=560 privacy=public https-connections-only=true \
-              -o json | jq -r '.id')
+              "${secrets[@]}" -o json | jq -r '.id')
           else
             # Changer l'image suffit à redéployer (pas de commande redeploy séparée : elle échoue si un déploiement est en cours).
-            scw container container update "$id" region="$REGION" image="$IMAGE" -o json > /dev/null
+            scw container container update "$id" region="$REGION" image="$IMAGE" "${secrets[@]}" -o json > /dev/null
           fi
           sleep 10
           for _ in $(seq 60); do

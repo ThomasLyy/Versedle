@@ -38,7 +38,7 @@ export type GameDef = {
 /** `id` : nom anglais, stable d'une langue à l'autre et quand la liste change. */
 export type Character = { name: string; id: string } & Record<string, Value>;
 
-/** Jeu traduit dans une langue, prêt à être envoyé au client : sans le calendrier (réponses via /api/answer). */
+/** Jeu traduit dans une langue, prêt à être envoyé au client : sans le calendrier (la réponse ne sort que par /api/guess, une fois trouvée ou révélée). */
 export type Game = {
   slug: string;
   title: string;
@@ -191,6 +191,19 @@ export function answerId(schedule: Schedule, day: string): string | undefined {
 /** Partie d'un jour : ids essayés dans l'ordre, trouvée ou non, jouée après coup (depuis l'historique) ou non.
  * revealed : id de la réponse, si le joueur l'a fait révéler ; kept : il a choisi de la garder dans sa collection. */
 export type Play = { guesses: string[]; won: boolean; late: boolean; revealed?: string; kept?: boolean };
+
+/** Partie lue d'une source non sûre (localStorage, requête) : champs mal formés ignorés, null si inutilisable. */
+export function parsePlay(p: unknown): Play | null {
+  if (!p || typeof p !== "object" || !Array.isArray((p as Play).guesses)) return null;
+  const { guesses, won, late, revealed, kept } = p as Record<string, unknown> & { guesses: unknown[] };
+  return {
+    guesses: guesses.filter((g): g is string => typeof g === "string"),
+    won: won === true,
+    late: late === true,
+    ...(typeof revealed === "string" && { revealed }),
+    ...(typeof kept === "boolean" && { kept }),
+  };
+}
 
 /** Essais avant de proposer « Révéler la réponse » sur l'énigme du jour (les passées la proposent d'emblée). */
 export const REVEAL_AFTER = 5;

@@ -13,6 +13,24 @@ const N = SITE.name;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
+    date: "2026-12-16",
+    title: { fr: "Succès, comptes, classement et versus", en: "Achievements, accounts, leaderboard and versus" },
+    items: {
+      fr: [
+        "Succès : 20 objectifs à décrocher en jouant, sur la page Succès.",
+        "Comptes facultatifs : connecte-toi avec Google, Discord ou Facebook pour retrouver ta progression sur tous tes appareils.",
+        "Classement du jour par univers : moins d'essais d'abord, puis le plus rapide. Réservé aux joueurs connectés.",
+        "Versus : défie un ami en direct sur des persos tirés au hasard, jusqu'à 5 univers, en Best of 5, 7 ou 9. Sans compte, par simple lien.",
+      ],
+      en: [
+        "Achievements: 20 goals to unlock as you play, on the Achievements page.",
+        "Optional accounts: sign in with Google, Discord or Facebook to keep your progress on all your devices.",
+        "Daily leaderboard for each universe: fewest guesses first, then fastest. For signed-in players.",
+        "Versus: challenge a friend live on random characters, up to 5 universes, Best of 5, 7 or 9. No account needed, just a link.",
+      ],
+    },
+  },
+  {
     date: "2026-12-15",
     title: { fr: "Terre du Milieu", en: "Middle-earth" },
     items: {
@@ -107,7 +125,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Statistiques et partage",
           body: [
-            "Tes parties, ta série et ton record sont enregistrés dans ton navigateur, sans compte. Le bouton Partager copie ton score sans dévoiler la réponse.",
+            "Tes parties, ta série et ton record sont enregistrés dans ton navigateur. Le compte est facultatif : il les garde sur tous tes appareils. Le bouton Partager copie ton score sans dévoiler la réponse.",
           ],
         },
       ],
@@ -149,7 +167,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Stats and sharing",
           body: [
-            "Your games, streak and best are stored in your browser, no account needed. The Share button copies your score without spoiling the answer.",
+            "Your games, streak and best are stored in your browser. An account is optional: it keeps them on all your devices. The Share button copies your score without spoiling the answer.",
           ],
         },
       ],
@@ -158,7 +176,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
   about: {
     fr: {
       title: `À propos de ${N}`,
-      intro: `${N} est un jeu de devinettes quotidien, gratuit et sans compte, inspiré de Wordle, autour des personnages de jeux vidéo, d'anime, de manga, de gachas, de comics, de films et de séries.`,
+      intro: `${N} est un jeu de devinettes quotidien, gratuit et sans compte obligatoire, inspiré de Wordle, autour des personnages de jeux vidéo, d'anime, de manga, de gachas, de comics, de films et de séries.`,
       sections: [
         {
           heading: "Le projet",
@@ -186,7 +204,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
     },
     en: {
       title: `About ${N}`,
-      intro: `${N} is a free daily guessing game, no account needed, inspired by Wordle, about characters from video games, anime, manga, gachas, comics, films and series.`,
+      intro: `${N} is a free daily guessing game, no account required, inspired by Wordle, about characters from video games, anime, manga, gachas, comics, films and series.`,
       sections: [
         {
           heading: "The project",
@@ -232,7 +250,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "Avant d'écrire",
           body: [
             { list: [
-              "Ta progression a disparu ? Elle est enregistrée dans ton navigateur : elle ne suit pas d'un appareil à l'autre et disparaît si tu effaces les données du site ou navigues en privé.",
+              "Ta progression a disparu ? Sans compte, elle est enregistrée dans ton navigateur : elle ne suit pas d'un appareil à l'autre et disparaît si tu effaces les données du site ou navigues en privé. Connecte-toi (page Compte) pour la garder partout.",
               "L'énigme n'a pas changé ? Elle change à minuit, heure de Paris : recharge la page.",
             ] },
           ],
@@ -253,7 +271,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "Before you write",
           body: [
             { list: [
-              "Lost your progress? It's stored in your browser: it doesn't follow you across devices and is lost if you clear the site's data or browse privately.",
+              "Lost your progress? Without an account, it's stored in your browser: it doesn't follow you across devices and is lost if you clear the site's data or browse privately. Sign in (Account page) to keep it everywhere.",
               "Puzzle didn't change? It changes at midnight, Paris time: reload the page.",
             ] },
           ],
@@ -264,12 +282,34 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
   privacy: {
     fr: {
       title: "Confidentialité",
-      intro: `${N} ne demande ni compte ni e-mail, et ne mesure sa fréquentation qu'avec ton accord.`,
+      intro: `${N} se joue sans compte. Le compte est facultatif, et la fréquentation n'est mesurée qu'avec ton accord.`,
       sections: [
         {
           heading: "Ce qui est enregistré",
           body: [
-            "Tes parties (essais, victoires, série, collection) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage). Elles ne sont jamais envoyées à nos serveurs. Ton choix sur les cookies y est aussi gardé, pendant 6 mois. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+            "Sans compte, tes parties (essais, victoires, série, collection, succès) sont enregistrées uniquement dans le stockage local de ton navigateur (localStorage) et ne sont pas envoyées à nos serveurs. Ton choix sur les cookies y est aussi gardé, pendant 6 mois. Tu peux les effacer à tout moment en supprimant les données du site dans ton navigateur.",
+          ],
+        },
+        {
+          heading: "Si tu joues en versus",
+          body: [
+            "Le versus fonctionne sans compte. Pour faire jouer la partie, nous gardons le pseudo que tu choisis (visible par ton adversaire), tes essais et leur heure, et un cookie propre au salon, strictement nécessaire pour te reconnaître pendant la partie. Le salon et tout son contenu sont effacés après une heure sans activité. Ton navigateur garde seulement le résultat (gagné ou perdu) pour les succès, et le pseudo utilisé, pour le proposer la prochaine fois.",
+          ],
+        },
+        {
+          heading: "Si tu crées un compte",
+          body: [
+            "Le compte est facultatif. Il sert à retrouver ta progression sur tous tes appareils, à figurer au classement du jour et à garder tes résultats de versus.",
+            { list: [
+              "Connexion : avec Google, Discord ou Facebook. Nous ne recevons aucun mot de passe. Nous gardons l'identifiant de ton compte chez ce service, ton adresse e-mail et le nom transmis par ce service. Ce nom et ton e-mail ne sont jamais affichés sur le site.",
+              "Pseudo : celui que tu choisis. Il est public, dans les classements et en versus.",
+              "Parties : essais, victoires, collection, avec leur date, et pour l'énigme du jour l'heure de tes essais (pour départager le classement).",
+              "Sécurité : l'adresse IP et le navigateur liés à tes sessions de connexion, et des compteurs anti-abus.",
+              "Cookies : un cookie de session, strictement nécessaire à la connexion. Il n'est pas soumis à ton accord et ne sert à rien d'autre.",
+              "Hébergement : base de données Scaleway, en France. Aucune revente, aucun partage, aucune publicité.",
+              "Durée : jusqu'à la suppression de ton compte.",
+            ] },
+            "Tu peux supprimer ton compte à tout moment depuis la page Compte : tout est effacé, définitivement. Cette page sert aussi de procédure de suppression des données pour les connexions via Facebook. Tu as aussi un droit d'accès, de rectification et d'opposition : écris-nous via la page Support.",
           ],
         },
         {
@@ -277,8 +317,8 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           body: [
             "Aucun cookie publicitaire. Si tu l'acceptes, et seulement dans ce cas, nous utilisons Google Analytics 4 pour savoir combien de personnes jouent et à quels univers :",
             { list: [
-              "Ce qui est mesuré : pages vues, provenance de la visite, type d'appareil et de navigateur, pays ou ville approximatifs, parties commencées, trouvées, révélées ou partagées, avec l'univers et le nombre d'essais.",
-              "Cookies déposés : _ga et _ga_…, un identifiant aléatoire gardé 13 mois au plus.",
+              "Ce qui est mesuré : pages vues, provenance de la visite, type d'appareil et de navigateur, pays ou ville approximatifs, parties commencées, trouvées, révélées ou partagées, avec l'univers, le nombre d'essais et s'il s'agit de l'énigme du jour ou d'une énigme passée ; créations de compte, avec le service de connexion utilisé ; versus créés (nombre d'univers et de manches), rejoints et terminés (gagné ou perdu) ; succès débloqués. Jamais ton pseudo ni ton compte.",
+              "Cookies déposés : _ga et _ga_…, un identifiant aléatoire gardé 13 mois au plus. Google conserve ensuite les données de mesure 14 mois.",
               "Destinataire : Google, qui peut traiter ces données hors de l'Union européenne, notamment aux États-Unis. Les fonctions publicitaires sont désactivées.",
               "Si tu refuses : rien n'est chargé ni envoyé à Google, et le jeu fonctionne pareil.",
             ] },
@@ -299,12 +339,34 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
     },
     en: {
       title: "Privacy",
-      intro: `${N} asks for no account and no email, and only measures its traffic with your consent.`,
+      intro: `${N} can be played without an account. Accounts are optional, and traffic is only measured with your consent.`,
       sections: [
         {
           heading: "What is stored",
           body: [
-            "Your games (guesses, wins, streak, collection) are stored only in your browser's local storage (localStorage). They are never sent to our servers. Your cookie choice is kept there too, for 6 months. You can erase them at any time by clearing the site's data in your browser.",
+            "Without an account, your games (guesses, wins, streak, collection, achievements) are stored only in your browser's local storage (localStorage) and aren't sent to our servers. Your cookie choice is kept there too, for 6 months. You can erase them at any time by clearing the site's data in your browser.",
+          ],
+        },
+        {
+          heading: "If you play versus",
+          body: [
+            "Versus works without an account. To run the game, we keep the username you choose (shown to your opponent), your guesses and their time, and a cookie for that room, strictly needed to recognize you during the game. The room and everything in it are erased after one hour without activity. Your browser only keeps the result (won or lost) for achievements, and the username you used, to suggest it next time.",
+          ],
+        },
+        {
+          heading: "If you create an account",
+          body: [
+            "Accounts are optional. They keep your progress on all your devices, put you on the daily leaderboard and keep your versus results.",
+            { list: [
+              "Sign-in: with Google, Discord or Facebook. We never receive a password. We keep your account identifier at that service, your email address and the name that service sends. That name and your email are never shown on the site.",
+              "Username: the one you choose. It is public, on leaderboards and in versus.",
+              "Games: guesses, wins, collection, with their date, and for today's puzzle the time of your guesses (to break leaderboard ties).",
+              "Security: the IP address and browser tied to your sign-in sessions, and anti-abuse counters.",
+              "Cookies: one session cookie, strictly needed to stay signed in. It doesn't require your consent and is used for nothing else.",
+              "Hosting: Scaleway database, in France. No selling, no sharing, no advertising.",
+              "Retention: until you delete your account.",
+            ] },
+            "You can delete your account at any time from the Account page: everything is erased, for good. That page is also the data deletion procedure for Facebook sign-ins. You also have a right of access, correction and objection: write to us through the Support page.",
           ],
         },
         {
@@ -312,8 +374,8 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           body: [
             "No advertising cookies. If you accept, and only then, we use Google Analytics 4 to know how many people play and which universes they pick:",
             { list: [
-              "What is measured: page views, where the visit came from, device and browser type, approximate country or city, games started, found, revealed or shared, with the universe and the number of guesses.",
-              "Cookies set: _ga and _ga_…, a random identifier kept for 13 months at most.",
+              "What is measured: page views, where the visit came from, device and browser type, approximate country or city, games started, found, revealed or shared, with the universe, the number of guesses and whether it was today's puzzle or a past one; account sign-ups, with the sign-in service used; versus games created (number of universes and rounds), joined and finished (won or lost); achievements unlocked. Never your username or your account.",
+              "Cookies set: _ga and _ga_…, a random identifier kept for 13 months at most. Google then keeps the measurement data for 14 months.",
               "Recipient: Google, which may process this data outside the European Union, including in the United States. Advertising features are turned off.",
               "If you refuse: nothing is loaded from or sent to Google, and the game works the same.",
             ] },

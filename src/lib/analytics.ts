@@ -96,9 +96,25 @@ function stopAnalytics() {
   }
 }
 
-type PuzzleEvent = "puzzle_start" | "puzzle_win" | "puzzle_reveal" | "puzzle_share";
+// Chaque paramètre a sa dimension personnalisée dans GA4 (portée événement), sauf method, reconnu d'office avec sign_up.
+// Tout nouvel événement est à décrire aussi dans la page Confidentialité (src/lib/pages.ts).
+type Events = {
+  puzzle_start: Puzzle;
+  puzzle_win: Puzzle;
+  puzzle_reveal: Puzzle;
+  puzzle_share: Puzzle;
+  sign_up: { method: string };
+  versus_create: { universes: number; best_of: number };
+  versus_join: Record<string, never>;
+  versus_end: { result: "win" | "loss" };
+  achievement_unlock: { achievement: string };
+};
+type Puzzle = { universe: string; attempts: number; mode: "daily" | "archive" };
 
-/** Événement de jeu. Sans effet tant que le visiteur n'a pas accepté. */
-export function track(event: PuzzleEvent, universe: string, attempts: number) {
-  window.gtag?.("event", event, { universe, attempts });
+/** Événement mesuré. Sans effet tant que le visiteur n'a pas accepté. */
+export function track<E extends keyof Events>(event: E, params: Events[E]) {
+  window.gtag?.("event", event, params);
 }
+
+/** Service choisi au clic « Continuer avec … », relu au retour pour sign_up (la connexion quitte le site entre les deux). */
+export const SIGN_UP_METHOD = "sign-up-method";

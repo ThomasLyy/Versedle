@@ -1,10 +1,13 @@
+import { Suspense } from "react";
+import { AccountButton } from "@/components/account";
+import { Sync } from "@/components/sync";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Barlow, Big_Shoulders } from "next/font/google";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CookieBanner, CookieSettings } from "@/components/cookie-banner";
-import { LangSwitch } from "@/components/lang-switch";
+import { LangLinks, LangSwitch } from "@/components/lang-switch";
 import { dictionaries, hasLocale, locales } from "@/lib/i18n";
 import { infoPages, pages } from "@/lib/pages";
 import { SITE } from "@/lib/site";
@@ -64,7 +67,18 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <Link href={`/${locale}/collection`} className={nav}>
               {t.collectionNav}
             </Link>
-            <LangSwitch current={locale} />
+            <Link href={`/${locale}/versus`} className={`${nav} max-sm:hidden`}>
+              {t.versusNav}
+            </Link>
+            {/* Caché sur mobile : l'en-tête n'a pas la place ; accès par la page Collection et l'annonce de victoire. */}
+            <Link href={`/${locale}/achievements`} className={`${nav} max-sm:hidden`}>
+              {t.achievementsNav}
+            </Link>
+            <AccountButton lang={locale} className={`${nav} max-sm:hidden`} />
+            {/* Suspense : usePathname n'est pas connu au prérendu des pages dont le paramètre n'est pas listé (salon versus). */}
+            <Suspense fallback={<LangLinks current={locale} rest="" />}>
+              <LangSwitch current={locale} />
+            </Suspense>
           </div>
         </header>
         {children}
@@ -81,6 +95,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <a href={SITE.repo} className="flex min-h-11 items-center transition hover:text-text">
               GitHub
             </a>
+            <Link href={`/${locale}/account`} className="flex min-h-11 items-center transition hover:text-text">
+              {t.accountNav}
+            </Link>
             <CookieSettings lang={locale} />
           </nav>
           <p className="text-xs">
@@ -91,6 +108,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </p>
         </footer>
         <CookieBanner lang={locale} />
+        <Sync />
       </body>
     </html>
   );
