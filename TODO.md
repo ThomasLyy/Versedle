@@ -6,7 +6,7 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 
 - Le site est en ligne sur `https://versedle.net` (Scaleway, déployé à chaque merge sur `main`).
 - Le SEO est en production : sitemap, robots, hreflang, images de partage, données structurées.
-- Google Analytics est codé mais **inactif** : sans le secret `GA_ID`, il n'y a ni bandeau ni mesure.
+- Google Analytics est actif depuis le 16 décembre (bandeau cookies, mesure après accord) ; la Search Console est en place.
 - Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Nikke, Bleach.
 - Sortis le 15 décembre : Disney (148), Monster Hunter (211), Harry Potter (171), Terre du Milieu (69).
 - Boutons « Énigmes précédentes » / « Ta collection » sous la bannière et partage retravaillé : en ligne, **pas testés sur téléphone**.
@@ -40,15 +40,11 @@ Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est co
 
 ## Analytics et référencement
 
-À faire dans l'ordre, sauf la Search Console, qui peut se faire tout de suite.
+Fait le 16 décembre : Search Console (domaine validé, sitemap envoyé, liée à GA4), propriété GA4 (sans partage, conservation 14 mois), dimensions personnalisées, secret `GA_ID`, mise en ligne. Les mesures supplémentaires (mode, inscriptions, versus, succès) sont sur `feat/succes`.
 
-- [ ] **Search Console :** ajouter la propriété « Domaine » `versedle.net`, la valider par un enregistrement DNS TXT chez Scaleway, puis envoyer `https://versedle.net/sitemap.xml`.
-- [ ] **Relire la page Confidentialité** (`src/lib/pages.ts`) avant d'activer la mesure. Elle parle déjà de GA4 et du lien « Cookies », et n'a pas été relue par un juriste.
-- [ ] **GA4, propriété :** la créer pour `https://versedle.net`, avec les « mesures améliorées » activées.
-- [ ] **GA4, dimensions personnalisées** (portée événement) : `universe` et `attempts`. Événements envoyés : `puzzle_start`, `puzzle_win`, `puzzle_reveal`, `puzzle_share`.
-- [ ] **GitHub :** Settings → Environments → `production`, ajouter le secret `GA_ID` (`G-…`).
-- [ ] **Relancer le déploiement :** Actions → Deploy → Run workflow, sur `main`. L'identifiant est lu au build, le secret seul ne suffit pas.
-- [ ] **Contrôler la mesure :** accepter le bandeau, jouer une partie, vérifier le rapport « Temps réel » de GA4. Vérifier aussi qu'un refus n'envoie rien.
+- [ ] **Événements de jeu absents du « Temps réel »** : `page_view` arrive, mais pas `puzzle_start` ni `puzzle_win` (16 décembre). Le site les envoie bien (vérifié dans le navigateur). À trancher avec F12 → Réseau → filtre `collect` : requête avec `en=puzzle_start` ou pas (bloqueur, protection anti-pistage).
+- [ ] **Refus :** cliquer Refuser, jouer, vérifier qu'aucune requête ne part vers `google-analytics.com`.
+- [ ] **Événements clés :** marquer `puzzle_win` (Admin → Événements, une fois reçu), puis `sign_up` après la sortie de `feat/succes`. Pas de valeur monétaire.
 
 ## À vérifier en ligne
 
