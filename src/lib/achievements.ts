@@ -11,6 +11,7 @@ export const ACHIEVEMENT_IDS = [
   "same-day-5",
   "collection-25", "collection-50", "collection-100",
   "archive-win",
+  "versus-1", "versus-win-1", "versus-win-10",
 ] as const;
 export type AchievementId = (typeof ACHIEVEMENT_IDS)[number];
 export type Achievement = { id: AchievementId; progress: number; goal: number; unlocked: boolean };
@@ -31,8 +32,13 @@ export function parseSeen(raw: string | null): Set<AchievementId> | null {
 export const newlyUnlocked = (list: Achievement[], seen: Set<AchievementId> | null): AchievementId[] =>
   seen ? list.filter((a) => a.unlocked && !seen.has(a.id)).map((a) => a.id) : [];
 
-/** Avancement de chaque succès, recalculé à partir des parties : rien d'autre à stocker ni à synchroniser. */
-export function achievements(universes: UniverseLog[], today: string): Achievement[] {
+/** Une partie de versus finie, gardée pour les succès. */
+export type VersusResult = { code: string; won: boolean };
+
+/** Avancement de chaque succès, recalculé à partir des parties (et des versus finis) : rien d'autre à stocker. */
+export function achievements(universes: UniverseLog[], today: string, versus: VersusResult[] = []): Achievement[] {
+  const matches = new Map(versus.map((v) => [v.code, v.won]));
+  const versusWins = [...matches.values()].filter(Boolean).length;
   let wins = 0, oneShot = 0, twoOrLess = 0, lateWins = 0, played = 0, streak = 0, collection = 0;
   const sameDay = new Map<string, number>();
   for (const u of universes) {
@@ -58,6 +64,7 @@ export function achievements(universes: UniverseLog[], today: string): Achieveme
     "same-day-5": [Math.max(0, ...sameDay.values()), 5],
     "collection-25": [collection, 25], "collection-50": [collection, 50], "collection-100": [collection, 100],
     "archive-win": [lateWins, 1],
+    "versus-1": [matches.size, 1], "versus-win-1": [versusWins, 1], "versus-win-10": [versusWins, 10],
   };
   return ACHIEVEMENT_IDS.map((id) => {
     const [value, goal] = progress[id];

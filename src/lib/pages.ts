@@ -14,10 +14,20 @@ const N = SITE.name;
 export const changelog: { date: string; title: Record<Locale, string>; items: Record<Locale, string[]> }[] = [
   {
     date: "2026-12-16",
-    title: { fr: "Succès et comptes", en: "Achievements and accounts" },
+    title: { fr: "Succès, comptes, classement et versus", en: "Achievements, accounts, leaderboard and versus" },
     items: {
-      fr: ["Succès : 17 objectifs à décrocher en jouant, sur la page Succès.", "Comptes facultatifs : connecte-toi avec Google, Discord ou Facebook pour retrouver ta progression sur tous tes appareils."],
-      en: ["Achievements: 17 goals to unlock as you play, on the Achievements page.", "Optional accounts: sign in with Google, Discord or Facebook to keep your progress on all your devices."],
+      fr: [
+        "Succès : 20 objectifs à décrocher en jouant, sur la page Succès.",
+        "Comptes facultatifs : connecte-toi avec Google, Discord ou Facebook pour retrouver ta progression sur tous tes appareils.",
+        "Classement du jour par univers : moins d'essais d'abord, puis le plus rapide. Réservé aux joueurs connectés.",
+        "Versus : défie un ami en direct sur des persos tirés au hasard, jusqu'à 5 univers, en Best of 5, 7 ou 9. Sans compte, par simple lien.",
+      ],
+      en: [
+        "Achievements: 20 goals to unlock as you play, on the Achievements page.",
+        "Optional accounts: sign in with Google, Discord or Facebook to keep your progress on all your devices.",
+        "Daily leaderboard for each universe: fewest guesses first, then fastest. For signed-in players.",
+        "Versus: challenge a friend live on random characters, up to 5 universes, Best of 5, 7 or 9. No account needed, just a link.",
+      ],
     },
   },
   {
@@ -281,6 +291,12 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           ],
         },
         {
+          heading: "Si tu joues en versus",
+          body: [
+            "Le versus fonctionne sans compte. Pour faire jouer la partie, nous gardons le pseudo que tu choisis (visible par ton adversaire), tes essais et leur heure, et un cookie propre au salon, strictement nécessaire pour te reconnaître pendant la partie. Le salon et tout son contenu sont effacés après une heure sans activité. Ton navigateur garde seulement le résultat (gagné ou perdu) pour les succès, et le pseudo utilisé, pour le proposer la prochaine fois.",
+          ],
+        },
+        {
           heading: "Si tu crées un compte",
           body: [
             "Le compte est facultatif. Il sert à retrouver ta progression sur tous tes appareils, à figurer au classement du jour et à garder tes résultats de versus.",
@@ -329,6 +345,12 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "What is stored",
           body: [
             "Without an account, your games (guesses, wins, streak, collection, achievements) are stored only in your browser's local storage (localStorage) and aren't sent to our servers. Your cookie choice is kept there too, for 6 months. You can erase them at any time by clearing the site's data in your browser.",
+          ],
+        },
+        {
+          heading: "If you play versus",
+          body: [
+            "Versus works without an account. To run the game, we keep the username you choose (shown to your opponent), your guesses and their time, and a cookie for that room, strictly needed to recognize you during the game. The room and everything in it are erased after one hour without activity. Your browser only keeps the result (won or lost) for achievements, and the username you used, to suggest it next time.",
           ],
         },
         {

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bar } from "@/components/collection";
-import { loadPlay, usePlays, useToday } from "@/components/daily";
+import { loadPlay, localVersus, usePlays, useToday } from "@/components/daily";
 import { achievements, newlyUnlocked, parseSeen, type Achievement, type AchievementId } from "@/lib/achievements";
 import { todayKey } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -17,6 +17,7 @@ function compute(universes: UniverseMeta[], today: string): Achievement[] {
   return achievements(
     universes.map((u) => ({ ...u, load: (day: string) => loadPlay(u.slug, day) })),
     today,
+    localVersus(),
   );
 }
 

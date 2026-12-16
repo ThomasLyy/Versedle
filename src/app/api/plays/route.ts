@@ -1,7 +1,8 @@
 import { games } from "@/games";
 import { db } from "@/lib/db";
 import { parsePlay, todayKey, type Play } from "@/lib/game";
-import { MAX_BODY_BYTES, parseEntries } from "@/lib/plays-api";
+import { MAX_BODY_BYTES, parseEntries, parseVersus } from "@/lib/plays-api";
+import type { VersusResult } from "@/lib/achievements";
 import { userId } from "@/lib/session";
 import { mergePlay, type Entry } from "@/lib/sync";
 
@@ -22,7 +23,8 @@ export async function GET(request: Request) {
   const user = await userId(request);
   if (!pool || !user) return json({ error: "unauthorized" }, 401);
   const { rows } = await pool.query<Row>("select slug, to_char(day, 'YYYY-MM-DD') as day, play from plays where user_id = $1", [user]);
-  return json({ entries: toEntries(rows) });
+  const versus = await pool.query<VersusResult>("select code, won from versus_results where user_id = $1", [user]);
+  return json({ entries: toEntries(rows), versus: versus.rows });
 }
 
 /** Verse des parties dans le compte (fusion avec l'existant, la meilleure gagne) et renvoie toutes les parties du compte. */
@@ -42,7 +44,8 @@ export async function PUT(request: Request) {
     return json({ error: "bad json" }, 400);
   }
   const entries = parseEntries(body, todayKey(), SLUGS);
-  if (!entries) return json({ error: "bad entries" }, 400);
+  const versus = parseVersus(body);
+  if (!entries || !versus) return json({ error: "bad entries" }, 400);
 
   const client = await pool.connect();
   try {
@@ -70,8 +73,18 @@ export async function PUT(request: Request) {
         [user, changed.map((e) => e.slug), changed.map((e) => e.day), changed.map((e) => JSON.stringify(e.play))],
       );
     }
+    // Un versus fini ne change plus : le premier résultat reçu reste.
+    if (versus.length) {
+      await client.query(
+        `insert into versus_results (user_id, code, won)
+         select $1, c, w from unnest($2::text[], $3::boolean[]) as t(c, w)
+         on conflict do nothing`,
+        [user, versus.map((v) => v.code), versus.map((v) => v.won)],
+      );
+    }
+    const allVersus = await client.query<VersusResult>("select code, won from versus_results where user_id = $1", [user]);
     await client.query("commit");
-    return json({ entries: [...merged.values()] });
+    return json({ entries: [...merged.values()], versus: allVersus.rows });
   } catch (e) {
     await client.query("rollback").catch(() => {});
     throw e;

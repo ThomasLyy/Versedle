@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { displayName, useSession } from "@/components/account";
+import { saveVersusResult } from "@/components/daily";
 import { Avatar, GuessRows, VERDICT_STYLE } from "@/components/guess-rows";
 import { normalize, suggest, type Game } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -16,7 +17,6 @@ export type UniverseCard = { slug: string; title: string; accent: string; image?
 const field =
   "min-h-11 w-full border-b-2 border-line bg-surface px-4 py-2.5 text-sm placeholder:text-muted focus:border-brand focus:outline-none";
 const PSEUDO_KEY = "versus:pseudo";
-const RESULTS_KEY = "versus:results";
 
 function rememberedPseudo() {
   try {
@@ -168,15 +168,6 @@ function useGame(slug: string | undefined, lang: Locale) {
   return game?.slug === slug ? game : null;
 }
 
-/** Résultat d'une partie finie, gardé une fois pour les succès (synchronisé avec le compte). */
-function recordResult(code: string, won: boolean) {
-  try {
-    const list = JSON.parse(localStorage.getItem(RESULTS_KEY) ?? "[]") as { code: string; won: boolean }[];
-    if (!Array.isArray(list) || list.some((r) => r.code === code)) return;
-    localStorage.setItem(RESULTS_KEY, JSON.stringify([...list, { code, won }]));
-    window.dispatchEvent(new Event("versus-result"));
-  } catch {}
-}
 
 type Load = { state: VersusState } | { error: "not-found" | "network" } | null;
 
@@ -217,7 +208,7 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   }, [refresh, stop]);
 
   useEffect(() => {
-    if (finished && state && state.seat !== null && state.winner !== null) recordResult(state.code, state.winner === state.seat);
+    if (finished && state && state.seat !== null && state.winner !== null) saveVersusResult({ code: state.code, won: state.winner === state.seat });
   }, [finished, state]);
 
   if (!load) return <div aria-hidden className="h-96 bg-surface" />;

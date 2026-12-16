@@ -102,3 +102,14 @@ test("newlyUnlocked : rien au premier passage, sinon les débloqués pas encore 
   assert.deepEqual(newlyUnlocked(list, null), []);
   assert.deepEqual(newlyUnlocked(list, new Set<AchievementId>(["win-1"])), ["one-shot", "universes-all"]);
 });
+
+test("succès du versus : partie finie, première victoire, 10 victoires", () => {
+  const pick = (versus: { code: string; won: boolean }[]) =>
+    Object.fromEntries(achievements([], "2026-12-16", versus).filter((a) => a.id.startsWith("versus")).map((a) => [a.id, a.unlocked]));
+  assert.deepEqual(pick([]), { "versus-1": false, "versus-win-1": false, "versus-win-10": false });
+  assert.deepEqual(pick([{ code: "AAAAAAAA", won: false }]), { "versus-1": true, "versus-win-1": false, "versus-win-10": false });
+  const ten = Array.from({ length: 10 }, (_, i) => ({ code: `AAAAAAA${"23456789AB"[i]}`, won: true }));
+  assert.deepEqual(pick(ten), { "versus-1": true, "versus-win-1": true, "versus-win-10": true });
+  // Un même salon compté une fois.
+  assert.equal(achievements([], "2026-12-16", [ten[0], ten[0]]).find((a) => a.id === "versus-win-1")!.progress, 1);
+});

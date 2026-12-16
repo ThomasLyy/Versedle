@@ -73,6 +73,15 @@ export const migrations: { id: number; sql: string }[] = [
       foreign key (code, n) references versus_rounds on delete cascade
     )`,
   },
+  {
+    id: 5,
+    sql: `create table versus_results (
+      user_id text not null references "user"(id) on delete cascade,
+      code text not null,
+      won boolean not null,
+      primary key (user_id, code)
+    )`,
+  },
 ];
 
 /** Joue les migrations manquantes, une instance à la fois (verrou consultatif : le conteneur peut démarrer 2 instances). */

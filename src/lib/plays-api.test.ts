@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseEntries, MAX_ENTRIES } from "./plays-api.ts";
+import { parseEntries, parseVersus, MAX_ENTRIES, MAX_VERSUS } from "./plays-api.ts";
 
 const slugs = new Set(["pokemon", "naruto"]);
 const ok = { slug: "pokemon", day: "2026-12-10", play: { guesses: ["a"], won: true, late: false } };
@@ -25,4 +25,19 @@ test("parseEntries : refuse tout corps douteux", () => {
     { entries: [{ ...ok, play: { guesses: ["x".repeat(201)], won: false, late: false } }] },
   ];
   for (const body of bad) assert.equal(parseEntries(body, "2026-12-16", slugs), null, JSON.stringify(body)?.slice(0, 80));
+});
+
+test("parseVersus : résultats valides, absents, ou douteux", () => {
+  assert.deepEqual(parseVersus({}), []);
+  assert.deepEqual(parseVersus({ versus: [{ code: "ABCDEFGH", won: true }] }), [{ code: "ABCDEFGH", won: true }]);
+  for (const versus of [
+    "x",
+    [{ code: "abcdefgh", won: true }],
+    [{ code: "ABCDEFG0", won: true }],
+    [{ code: "ABCDEFGH", won: "yes" }],
+    [null],
+    Array(MAX_VERSUS + 1).fill({ code: "ABCDEFGH", won: true }),
+  ]) {
+    assert.equal(parseVersus({ versus }), null, JSON.stringify(versus)?.slice(0, 60));
+  }
 });

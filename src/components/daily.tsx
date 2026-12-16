@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
+import type { VersusResult } from "@/lib/achievements";
 import { mergePlay, type Entry } from "@/lib/sync";
 
 const everySecond = (tick: () => void) => {
@@ -77,10 +78,52 @@ export function replaceLocalPlays(entries: Entry[]) {
   bump();
 }
 
+const VERSUS_KEY = "versus:results";
+
+/** Versus finis de ce navigateur (pour les succès). */
+export function localVersus(): VersusResult[] {
+  try {
+    const list = JSON.parse(localStorage.getItem(VERSUS_KEY) ?? "[]");
+    return Array.isArray(list) ? list.filter((v): v is VersusResult => typeof v?.code === "string" && typeof v?.won === "boolean") : [];
+  } catch {
+    return [];
+  }
+}
+
+const versusListeners = new Set<(list: VersusResult[]) => void>();
+/** Prévenu à chaque versus fini (synchronisation avec le compte). */
+export function onVersusSaved(cb: (list: VersusResult[]) => void) {
+  versusListeners.add(cb);
+  return () => void versusListeners.delete(cb);
+}
+
+/** Garde un versus fini, une fois par salon. */
+export function saveVersusResult(result: VersusResult) {
+  const list = localVersus();
+  if (list.some((v) => v.code === result.code)) return;
+  try {
+    localStorage.setItem(VERSUS_KEY, JSON.stringify([...list, result]));
+  } catch {
+    return;
+  }
+  bump();
+  versusListeners.forEach((cb) => cb([result]));
+}
+
+/** Range les versus du compte avec ceux du navigateur. */
+export function replaceLocalVersus(list: VersusResult[]) {
+  const mine = new Map(localVersus().map((v) => [v.code, v]));
+  for (const v of list) if (!mine.has(v.code)) mine.set(v.code, v);
+  try {
+    localStorage.setItem(VERSUS_KEY, JSON.stringify([...mine.values()]));
+  } catch {}
+  bump();
+}
+
 /** Déconnexion : rien ne reste sur un appareil partagé (le compte garde tout). */
 export function clearLocalPlays() {
   for (const key of Object.keys(localStorage)) {
-    if (PLAY_KEY.test(key) || key === "achievements:seen") localStorage.removeItem(key);
+    if (PLAY_KEY.test(key) || key === "achievements:seen" || key === VERSUS_KEY) localStorage.removeItem(key);
   }
   bump();
 }
