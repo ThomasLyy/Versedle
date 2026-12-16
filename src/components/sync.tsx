@@ -10,6 +10,12 @@ import type { Entry } from "@/lib/sync";
 const put = (entries: Entry[], versus: VersusResult[] = [], full = false) =>
   fetch("/api/plays", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entries, versus, full }) });
 
+/** Verse tout ce que le navigateur a dans le compte ; false si l'envoi a échoué (rien ne doit alors être effacé). */
+export const pushAll = () =>
+  put(allLocalPlays(), localVersus(), true)
+    .then((r) => r.ok)
+    .catch(() => false);
+
 /** Connecté : verse les parties du navigateur dans le compte et récupère celles des autres appareils, puis envoie chaque nouvelle partie.
  * En échec (hors ligne, base endormie), rien n'est perdu : le localStorage reste la référence et le prochain chargement rattrape. */
 export function Sync() {

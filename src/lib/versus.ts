@@ -1,4 +1,4 @@
-import { daysBetween, type Schedule } from "./game.ts";
+import { answerId, daysBetween, type Schedule } from "./game.ts";
 import { isValidPseudo } from "./pseudo.ts";
 
 export type Seat = 0 | 1;
@@ -75,5 +75,8 @@ export const defaultPseudo = (typed: string | null, account: string | null | und
   typed ?? (account || stored);
 
 /** Persos que le versus peut tirer : réponses des jours déjà passés, pour ne jamais dévoiler celle du jour ni une à venir. */
-export const pastAnswers = (schedule: Schedule, today: string) =>
-  [...new Set(schedule.days.slice(0, Math.max(0, daysBetween(schedule.start, today))))];
+export function pastAnswers(schedule: Schedule, today: string): string[] {
+  const todays = answerId(schedule, today);
+  // Les calendriers repassent par les mêmes persos : celui du jour est souvent déjà sorti un jour passé.
+  return [...new Set(schedule.days.slice(0, Math.max(0, daysBetween(schedule.start, today))))].filter((id) => id !== todays);
+}

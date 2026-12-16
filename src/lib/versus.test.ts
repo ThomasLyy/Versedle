@@ -77,6 +77,12 @@ test("pastAnswers : réponses des jours passés seulement (ni celle du jour, ni 
   assert.deepEqual(pastAnswers(schedule, "2026-12-14"), ["a", "b", "c"]); // 10→a 11→b 12→a 13→c ; 14→d est celle du jour
   assert.deepEqual(pastAnswers(schedule, "2026-12-10"), []);
   assert.deepEqual(pastAnswers(schedule, "2026-12-01"), []);
-  // Calendrier épuisé (il reboucle) : tout est passé.
-  assert.deepEqual(pastAnswers(schedule, "2027-06-01"), ["a", "b", "c", "d", "e", "f"]);
+  // Calendrier épuisé (il reboucle) : tout est passé, sauf la réponse du jour (173 jours → indice 5, « e »).
+  assert.deepEqual(pastAnswers(schedule, "2027-06-01"), ["a", "b", "c", "d", "f"]);
+});
+
+test("pastAnswers : calendrier qui se répète, la réponse du jour déjà sortie un jour passé reste exclue", () => {
+  const schedule = { start: "2026-12-10", days: ["a", "b", "c", "a"] };
+  // 10→a 11→b 12→c ; 13→a est la réponse du jour : « a » ne doit pas sortir, même s'il est déjà passé.
+  assert.deepEqual(pastAnswers(schedule, "2026-12-13"), ["b", "c"]);
 });

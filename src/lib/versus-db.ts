@@ -128,7 +128,12 @@ export async function startRound(c: PoolClient, room: Room, n: number, delayMs: 
 
 /** Crée un salon : le créateur prend le siège 0. Supprime au passage les salons abandonnés. */
 export async function createRoom(pool: Pool, slugs: string[], bestOf: BestOf, pseudo: string, userId: string | null) {
-  await pool.query(`delete from versus_rooms where updated_at < now() - interval '${ROOM_TTL}'`);
+  // skip locked : un salon verrouillé est en cours d'usage (une revanche demandée longtemps après le tient) ; l'attendre
+  // bloquerait la requête qui le tient, pour toujours.
+  await pool.query(
+    `delete from versus_rooms where code in
+       (select code from versus_rooms where updated_at < now() - interval '${ROOM_TTL}' for update skip locked)`,
+  );
   const token = newToken();
   for (let tries = 0; tries < 5; tries++) {
     const code = newCode();

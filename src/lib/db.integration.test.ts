@@ -78,10 +78,18 @@ test("compte : fusion des parties (la meilleure gagne) et versus (le premier ré
   const worse = await saveToAccount(pool, "u1", [{ slug: "pokemon", day: "2026-12-01", play: play(["a", "z", "y", "c"], true) }], [], false);
   assert.deepEqual(worse.entries, []);
 
+  // Deux envois simultanés pour un jour encore absent du compte : la victoire ne doit pas être écrasée.
+  await Promise.all([
+    saveToAccount(pool, "u1", [{ slug: "pokemon", day: "2026-12-02", play: play(["a", "b"], false) }], [], true),
+    saveToAccount(pool, "u1", [{ slug: "pokemon", day: "2026-12-02", play: play(["a", "b", "c"], true) }], [], false),
+  ]);
+  const raced = (await loadAccount(pool, "u1")).entries.find((e) => e.day === "2026-12-02")!;
+  assert.equal(raced.play.won, true);
+
   await saveToAccount(pool, "u1", [], [{ code: "ABCDEFGH", won: true }], false);
   await saveToAccount(pool, "u1", [], [{ code: "ABCDEFGH", won: false }], false);
   const account = await loadAccount(pool, "u1");
-  assert.equal(account.entries.length, 2);
+  assert.equal(account.entries.length, 3);
   assert.deepEqual(account.entries.find((e) => e.slug === "pokemon")!.play.guesses, ["b", "c"]);
   assert.deepEqual(account.versus, [{ code: "ABCDEFGH", won: true }]);
 });
@@ -109,15 +117,16 @@ test("classement : essais comptés par le serveur, égalités, partie commencée
                     values ('u5', 'Eve', 'u5@test.invalid', true, now(), now(), 'eve', 'Eve')`);
   assert.equal((await recordRanked(pool, "u5", req([w1, p.answer]), p, today)).ranked, "started-signed-out");
 
-  // Triche : déjà trouvé du premier coup les 2 jours précédents, puis aujourd'hui.
-  for (const back of [1, 2]) {
+  // Triche : déjà trouvé en 2 essais ou moins 3 des jours précédents (un faux essai puis la réponse), puis aujourd'hui pareil.
+  for (const back of [1, 2, 4]) {
     await pool.query(
       `insert into ranked (user_id, slug, day, guesses, eligible, started_at, won_at)
-       values ('u3', 'pokemon', $1::date - $2::int, array['x'], true, now(), now())`,
+       values ('u3', 'pokemon', $1::date - $2::int, array['w', 'x'], true, now(), now())`,
       [today, back],
     );
   }
-  assert.equal((await recordRanked(pool, "u3", req([p.answer]), p, today)).won, true);
+  assert.equal((await recordRanked(pool, "u3", req([w2]), p, today)).ranked, "ranked");
+  assert.equal((await recordRanked(pool, "u3", req([w2, p.answer]), p, today)).won, true);
 
   const board = await mods.board.leaderboard(pool, "pokemon", today, "u1");
   assert.deepEqual(board.top.map((e) => [e.pseudo, e.rank, e.attempts]), [["Bob", 1, 1], ["Alice", 2, 2]]);
@@ -125,7 +134,7 @@ test("classement : essais comptés par le serveur, égalités, partie commencée
   assert.equal(board.me?.rank, 2);
 });
 
-test("versus : partie complète à deux, spectateur, salon complet, abandon refusé après la fin, revanche", { skip }, async () => {
+test("versus : partie complète à deux, spectateur, salon complet, abandon refusé après la fin, revanche", { skip, timeout: 30_000 }, async () => {
   const call = async (handler: (r: Request, ctx: never) => Promise<Response>, path: string, opts: { body?: unknown; cookie?: string; code?: string } = {}) => {
     const res = await handler(
       new Request(`http://localhost${path}`, {
@@ -177,6 +186,9 @@ test("versus : partie complète à deux, spectateur, salon complet, abandon refu
   assert.equal(typeof end.body.round.answer, "string");
   assert.equal((await call(mods.giveUp.POST, `/api/versus/${code}/give-up`, { code, cookie: a, body: { n: 3, lang: "en" } })).status, 409);
 
+  // Revanche demandée longtemps après (salon inactif depuis plus d'une heure) : le ménage des vieux salons ne doit pas
+  // attendre le salon que la revanche tient verrouillé (sinon la requête ne finit jamais).
+  await pool.query("update versus_rooms set updated_at = now() - interval '2 hours' where code = $1", [code]);
   const r1 = await call(mods.rematch.POST, `/api/versus/${code}/rematch`, { code, cookie: a, body: {} });
   const r2 = await call(mods.rematch.POST, `/api/versus/${code}/rematch`, { code, cookie: b, body: {} });
   assert.equal(r1.status, 200);

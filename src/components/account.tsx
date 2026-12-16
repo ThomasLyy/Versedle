@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { clearLocalPlays } from "@/components/daily";
+import { pushAll } from "@/components/sync";
 import { authClient } from "@/lib/auth-client";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
@@ -145,6 +146,7 @@ export function AccountPanel({ lang }: { lang: Locale }) {
   const { data, isPending, refetch } = useSession();
   const [confirming, setConfirming] = useState(false);
   const [notice, setNotice] = useState("");
+  const [signOutNotice, setSignOutNotice] = useState("");
 
   if (isPending) return <div aria-hidden className="h-40 bg-surface" />;
 
@@ -168,9 +170,14 @@ export function AccountPanel({ lang }: { lang: Locale }) {
     );
   }
 
+  // Le navigateur peut avoir des parties que le compte n'a pas encore (envoi raté) : on les verse avant d'effacer,
+  // et on n'efface qu'une fois déconnecté.
   async function signOut() {
+    setSignOutNotice("");
+    if (!(await pushAll())) return setSignOutNotice(t.signOutError);
+    const { error } = await authClient.signOut();
+    if (error) return setSignOutNotice(t.accountError);
     clearLocalPlays();
-    await authClient.signOut();
   }
 
   async function remove() {
@@ -191,9 +198,16 @@ export function AccountPanel({ lang }: { lang: Locale }) {
         <span className="label text-muted">{t.signedInAs}</span> <span className="headline text-3xl">{name}</span>
       </p>
       <PseudoForm lang={lang} initial={name} onSaved={() => refetch()} />
-      <button onClick={signOut} className="btn btn-ghost">
-        {t.signOut}
-      </button>
+      <div className="flex flex-col gap-2">
+        <button onClick={signOut} className="btn btn-ghost">
+          {t.signOut}
+        </button>
+        {signOutNotice && (
+          <p role="alert" className="text-sm text-wrong">
+            {signOutNotice}
+          </p>
+        )}
+      </div>
       <section className="flex flex-col gap-3 border-l-4 border-wrong bg-surface p-5">
         {notice && <p role="status">{notice}</p>}
         {confirming ? (

@@ -26,6 +26,9 @@ export async function saveToAccount(pool: Pool, user: string, entries: Entry[], 
   const client = await pool.connect();
   try {
     await client.query("begin");
+    // Un envoi à la fois par compte : sans ce verrou, deux envois pour un jour pas encore en base s'écraseraient sans fusion
+    // (il n'y a pas de ligne à verrouiller).
+    await client.query("select pg_advisory_xact_lock(727002, hashtext($1))", [user]);
     const { rows } = await client.query<Row>(
       full
         ? "select slug, to_char(day, 'YYYY-MM-DD') as day, play from plays where user_id = $1 for update"

@@ -193,21 +193,22 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   const state = load && "state" in load ? load.state : null;
   const finished = state?.status === "finished";
   const gone = !!load && "error" in load && load.error === "not-found";
-  const stop = finished || gone;
+  // Partie finie : on ralentit (5 s) jusqu'à voir la revanche de l'adversaire, puis on s'arrête.
+  const every = gone || (finished && state?.rematch) ? 0 : finished ? 5000 : 1000;
 
   useEffect(() => {
     let live = true;
     const tick = () => live && refresh();
     tick();
     // Toutes les secondes, même onglet caché : c'est aussi le signe de vie (60 s sans nouvelle = partie perdue).
-    const id = stop ? undefined : setInterval(tick, 1000);
+    const id = every ? setInterval(tick, every) : undefined;
     const clock = setInterval(() => setNow(Date.now()), 250);
     return () => {
       live = false;
       clearInterval(id);
       clearInterval(clock);
     };
-  }, [refresh, stop]);
+  }, [refresh, every]);
 
   useEffect(() => {
     if (finished && state && state.seat !== null && state.winner !== null) saveVersusResult({ code: state.code, won: state.winner === state.seat });
