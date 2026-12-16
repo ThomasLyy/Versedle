@@ -28,6 +28,51 @@ export const migrations: { id: number; sql: string }[] = [
     );
     create index ranked_board on ranked (slug, day) where eligible and won_at is not null and not revealed`,
   },
+  {
+    id: 4,
+    sql: `create table versus_rooms (
+      code text primary key,
+      slugs text[] not null,
+      best_of int not null,
+      status text not null default 'waiting',
+      wins int[] not null default '{0,0}',
+      winner int,
+      rematch text,
+      created_at timestamptz not null default now(),
+      updated_at timestamptz not null default now()
+    );
+    create index versus_rooms_updated on versus_rooms (updated_at);
+    create table versus_players (
+      code text not null references versus_rooms on delete cascade,
+      seat int not null,
+      token_hash text not null,
+      pseudo text not null,
+      user_id text references "user"(id) on delete set null,
+      last_seen timestamptz not null default now(),
+      primary key (code, seat)
+    );
+    create table versus_rounds (
+      code text not null references versus_rooms on delete cascade,
+      n int not null,
+      slug text not null,
+      answer text not null,
+      started_at timestamptz not null,
+      ended_at timestamptz,
+      winner int,
+      gave_up boolean[] not null default '{false,false}',
+      primary key (code, n)
+    );
+    create table versus_guesses (
+      code text not null,
+      n int not null,
+      seat int not null,
+      k int not null,
+      guess text not null,
+      at timestamptz not null default now(),
+      primary key (code, n, seat, k),
+      foreign key (code, n) references versus_rounds on delete cascade
+    )`,
+  },
 ];
 
 /** Joue les migrations manquantes, une instance à la fois (verrou consultatif : le conteneur peut démarrer 2 instances). */

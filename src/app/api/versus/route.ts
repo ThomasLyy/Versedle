@@ -1,0 +1,19 @@
+import { games } from "@/games";
+import { db } from "@/lib/db";
+import { userId } from "@/lib/session";
+import { parseCreate } from "@/lib/versus";
+import { createRoom } from "@/lib/versus-db";
+import { json, readJson, tokenCookie } from "@/lib/versus-http";
+
+const SLUGS = new Set(games.map((g) => g.slug));
+
+/** Crée un salon : POST { slugs, bestOf, pseudo } → { code }, et le cookie du siège 0.
+ * shortcut: pas de limite de créations par IP ; ajouter un compteur si des salons vides s'accumulent. */
+export async function POST(request: Request) {
+  const pool = db();
+  if (!pool) return json({ error: "not found" }, 404);
+  const settings = parseCreate(await readJson(request), SLUGS);
+  if (!settings) return json({ error: "bad request" }, 400);
+  const { code, token } = await createRoom(pool, settings.slugs, settings.bestOf, settings.pseudo, await userId(request));
+  return json({ code }, 200, tokenCookie(code, token));
+}

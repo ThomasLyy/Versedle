@@ -11,7 +11,14 @@ export function puzzle(slug: string, day: string, lang: Locale): { game: Game; a
   if (!def || !isPlayable(day, def.schedule.start)) return null;
   const answer = answerId(def.schedule, day);
   if (!answer) return null;
+  return { game: localGame(slug, lang)!, answer };
+}
+
+/** Jeu traduit (gardé en mémoire) ; undefined si l'univers n'existe pas ou est masqué. */
+export function localGame(slug: string, lang: Locale): Game | undefined {
+  const def = getGame(slug);
+  if (!def) return undefined;
   const key = `${slug}:${lang}`;
   if (!localized.has(key)) localized.set(key, localizeGame(def, lang));
-  return { game: localized.get(key)!, answer };
+  return localized.get(key);
 }

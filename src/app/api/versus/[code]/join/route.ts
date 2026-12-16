@@ -1,0 +1,29 @@
+import { userId } from "@/lib/session";
+import { parsePseudo } from "@/lib/versus";
+import { hashToken, newToken, seatOf, startRound, view, withRoom } from "@/lib/versus-db";
+import { json, langOf, readJson, roomContext, tokenCookie, tokenOf } from "@/lib/versus-http";
+
+/** Rejoindre un salon : POST { pseudo, lang } → siège 1 et lancement de la 1re manche ; 409 si le salon est complet. */
+export async function POST(request: Request, ctx: RouteContext<"/api/versus/[code]/join">) {
+  const room = await roomContext(ctx);
+  if ("error" in room) return room.error;
+  const body = await readJson(request);
+  const pseudo = parsePseudo(body?.pseudo);
+  if (!pseudo) return json({ error: "bad pseudo" }, 400);
+  const lang = langOf(body?.lang);
+  const user = await userId(request);
+  const token = newToken();
+  const result = await withRoom(room.pool, room.code, async (c, r) => {
+    const already = await seatOf(c, r.code, tokenOf(request, r.code));
+    if (already !== null) return { state: await view(c, r.code, already, lang) };
+    const taken = await c.query("select 1 from versus_players where code = $1 and seat = 1", [r.code]);
+    if (taken.rowCount) return { full: true };
+    await c.query("insert into versus_players (code, seat, token_hash, pseudo, user_id) values ($1, 1, $2, $3, $4)", [r.code, hashToken(token), pseudo, user]);
+    await c.query("update versus_rooms set status = 'playing' where code = $1", [r.code]);
+    await startRound(c, r, 1, 3000);
+    return { state: await view(c, r.code, 1, lang), joined: true };
+  });
+  if (!result) return json({ error: "not found" }, 404);
+  if ("full" in result) return json({ error: "full" }, 409);
+  return json(result.state, 200, result.joined ? tokenCookie(room.code, token) : {});
+}
