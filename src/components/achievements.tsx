@@ -68,7 +68,7 @@ export function AchievementList({ universes, lang }: { universes: UniverseMeta[]
               </span>
               {!a.unlocked && (
                 <span className="shrink-0 text-sm font-bold tabular-nums">
-                  {a.progress} / {a.goal}
+                  {a.id.startsWith("collection-") ? `${a.progress} % / ${a.goal} %` : `${a.progress} / ${a.goal}`}
                 </span>
               )}
             </span>

@@ -64,6 +64,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <Link href={`/${locale}/collection`} className={nav}>
               {t.collectionNav}
             </Link>
+            {/* Caché sur mobile : l'en-tête n'a pas la place ; accès par la page Collection et l'annonce de victoire. */}
+            <Link href={`/${locale}/achievements`} className={`${nav} max-sm:hidden`}>
+              {t.achievementsNav}
+            </Link>
             <LangSwitch current={locale} />
           </div>
         </header>

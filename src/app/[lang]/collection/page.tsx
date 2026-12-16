@@ -1,4 +1,5 @@
 import { lang } from "next/root-params";
+import Link from "next/link";
 import { CollectionIndex } from "@/components/collection";
 import { PageHeader } from "@/components/ui";
 import { games } from "@/games";
@@ -27,6 +28,9 @@ export default async function CollectionPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-12 pt-10 sm:pt-14">
       <PageHeader title={t.collectionTitle} text={t.collectionText} />
+      <Link href={`/${locale}/achievements`} className="btn btn-ghost w-fit">
+        {t.achievementsAll} ▶
+      </Link>
       <CollectionIndex universes={universes} lang={locale} />
     </main>
   );

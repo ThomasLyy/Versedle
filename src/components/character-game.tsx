@@ -16,11 +16,12 @@ import {
   type Value,
   type Verdict,
 } from "@/lib/game";
+import { NewAchievements, useSeenInit, type UniverseMeta } from "@/components/achievements";
 import { track } from "@/lib/analytics";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
 /** Énigme du jour, ou d'un jour passé avec ?day=AAAA-MM-JJ (depuis l'historique). */
-export function CharacterGame({ game, lang }: { game: Game; lang: Locale }) {
+export function CharacterGame({ game, lang, universes }: { game: Game; lang: Locale; universes: UniverseMeta[] }) {
   // null côté serveur : la date et le localStorage n'existent que dans le navigateur.
   // À minuit la date change, et key={day} recrée le plateau sur la nouvelle énigme.
   const today = useToday();
@@ -28,11 +29,12 @@ export function CharacterGame({ game, lang }: { game: Game; lang: Locale }) {
   if (!today) return <div aria-hidden className="h-16 bg-surface" />;
   // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (l'API refuse aussi demain).
   const day = asked && isDay(asked) && asked >= game.start && asked < today ? asked : today;
-  return <AnswerLoader key={day} game={game} lang={lang} day={day} today={today} />;
+  return <AnswerLoader key={day} game={game} lang={lang} day={day} today={today} universes={universes} />;
 }
 
 /** Demande au serveur le perso à trouver ce jour-là : le calendrier n'est jamais envoyé au navigateur. */
-function AnswerLoader({ game, lang, day, today }: { game: Game; lang: Locale; day: string; today: string }) {
+function AnswerLoader(props: { game: Game; lang: Locale; day: string; today: string; universes: UniverseMeta[] }) {
+  const { game, lang, day } = props;
   const [answer, setAnswer] = useState<string | null>(); // undefined : en cours, null : échec
   useEffect(() => {
     let live = true;
@@ -52,7 +54,7 @@ function AnswerLoader({ game, lang, day, today }: { game: Game; lang: Locale; da
       </p>
     );
   }
-  return <Board game={game} lang={lang} day={day} today={today} answerId={answer} />;
+  return <Board {...props} answerId={answer} />;
 }
 
 const VERDICT_STYLE: Record<Verdict, string> = {
@@ -110,7 +112,8 @@ function format(value: Value, unit: string | undefined, lang: Locale) {
   return formatBirthday(value, lang);
 }
 
-function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale; day: string; today: string; answerId: string }) {
+function Board({ game, lang, day, today, answerId, universes }: { game: Game; lang: Locale; day: string; today: string; answerId: string; universes: UniverseMeta[] }) {
+  useSeenInit(universes);
   const t = dictionaries[lang];
   const past = day !== today;
   const indexByName = useMemo(() => new Map(game.characters.map((c, i) => [normalize(c.name), i])), [game]);
@@ -286,6 +289,7 @@ function Board({ game, lang, day, today, answerId }: { game: Game; lang: Locale;
           <Avatar character={answer} size={128} className="border-b-4 border-accent" />
           <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
           {collectionLink}
+          <NewAchievements universes={universes} lang={lang} />
           {shareBlock}
           {footer}
         </section>
