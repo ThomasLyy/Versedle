@@ -2,6 +2,7 @@ import { BackLink, PageHeader } from "@/components/ui";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 import { changeKinds, changelog, pages, type Block, type InfoPage as Slug } from "@/lib/pages";
 import { alternates } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 
 /** Texte avec ses URL rendues cliquables. */
 function Text({ children }: { children: string }) {
@@ -43,6 +44,11 @@ export function InfoPage({ slug, lang }: { slug: Slug; lang: Locale }) {
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-5 pb-8 pt-6">
       <BackLink href={`/${lang}`}>{t.home}</BackLink>
       <PageHeader title={page.title} text={page.intro} />
+      {slug === "donate" && (
+        <a href={SITE.donate} className="btn btn-brand w-fit">
+          {lang === "fr" ? "Faire un don sur Ko-fi" : "Donate on Ko-fi"}
+        </a>
+      )}
       {slug === "updates"
         ? changelog.map((e) => (
             <section key={e.date + e.title.en} className="flex flex-col gap-3 border-l-4 border-brand pl-5">
