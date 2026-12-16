@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
-import type { Entry } from "@/lib/sync";
+import { mergePlay, type Entry } from "@/lib/sync";
 
 const everySecond = (tick: () => void) => {
   const id = setInterval(tick, 1000);
@@ -69,9 +69,11 @@ export function allLocalPlays(): Entry[] {
   return out;
 }
 
-/** Remplace les parties du navigateur par celles du compte (après fusion côté serveur). */
+/** Range dans le navigateur les parties du compte. Fusionnées avec la partie locale : un essai joué pendant la requête n'est pas écrasé. */
 export function replaceLocalPlays(entries: Entry[]) {
-  for (const { slug, day, play } of entries) localStorage.setItem(playKey(slug, day), JSON.stringify(play));
+  for (const { slug, day, play } of entries) {
+    localStorage.setItem(playKey(slug, day), JSON.stringify(mergePlay(loadPlay(slug, day), play)));
+  }
   bump();
 }
 

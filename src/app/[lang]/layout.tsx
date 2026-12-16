@@ -1,4 +1,5 @@
 import { AccountButton } from "@/components/account";
+import { Sync } from "@/components/sync";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Barlow, Big_Shoulders } from "next/font/google";
@@ -100,6 +101,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </p>
         </footer>
         <CookieBanner lang={locale} />
+        <Sync />
       </body>
     </html>
   );
