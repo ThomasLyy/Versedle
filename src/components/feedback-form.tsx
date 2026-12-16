@@ -31,7 +31,7 @@ const TEXT = {
     title: "Titre",
     titlePlaceholder: "En une phrase",
     details: {
-      data: "Valeur actuelle → valeur attendue",
+      data: "Valeur actuelle et valeur attendue",
       bug: "Que s'est-il passé ? (date de l'énigme, ce que tu attendais)",
       universe: "Indices proposés (5 à 8 caractéristiques)",
       criteria: "Changement proposé, et pourquoi",
@@ -56,7 +56,7 @@ const TEXT = {
     title: "Title",
     titlePlaceholder: "In one sentence",
     details: {
-      data: "Current value → expected value",
+      data: "Current value and expected value",
       bug: "What happened? (puzzle date, what you expected)",
       universe: "Suggested clues (5 to 8 traits)",
       criteria: "Suggested change, and why",
@@ -156,7 +156,6 @@ export function FeedbackForm({ lang, universes }: { lang: Locale; universes: str
           className="btn btn-brand"
         >
           {t.submit}
-          <span aria-hidden>↗</span>
         </button>
         <p className="text-sm text-muted">{t.note}</p>
       </div>
