@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { NewAchievements, useSeenInit, type UniverseMeta } from "@/components/achievements";
 import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
 import { Avatar, GuessRows, VERDICT_EMOJI } from "@/components/guess-rows";
+import { RankNote } from "@/components/leaderboard";
 import { SignupPrompt } from "@/components/signup-prompt";
 import { track } from "@/lib/analytics";
 import { isDay, normalize, REVEAL_AFTER, suggest, type Game, type Play, type Verdict } from "@/lib/game";
@@ -273,6 +274,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
           <Avatar character={answer} size={128} className="border-b-4 border-accent" />
           <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
           {collectionLink}
+          <RankNote slug={game.slug} lang={lang} state={ranked} />
           <NewAchievements universes={universes} lang={lang} />
           <SignupPrompt lang={lang} />
           {shareBlock}
@@ -282,6 +284,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
         <section role="status" className="flex flex-col items-center gap-4 border-t-8 border-line bg-surface px-6 py-8 text-center">
           <Avatar character={answer} size={128} className="border-b-4 border-line" />
           <p className="headline max-w-lg text-4xl text-balance">{t.revealed(answer.name)}</p>
+          <RankNote slug={game.slug} lang={lang} state={ranked} />
           {kept === undefined ? (
             <div className="flex flex-col items-center gap-3">
               <p className="label">{t.keepQuestion}</p>

@@ -81,6 +81,9 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
         <Link href={`/${locale}/${game.slug}/collection`} className={nav}>
           {t.collectionTitle}
         </Link>
+        <Link href={`/${locale}/${game.slug}/leaderboard`} className={`${nav} col-span-2`}>
+          {t.leaderboardTitle}
+        </Link>
       </nav>
       {/* ?day= n'est lu que dans le navigateur : seul le plateau attend, l'en-tête reste prérendu. */}
       <Suspense fallback={<div aria-hidden className="h-16 bg-surface" />}>
