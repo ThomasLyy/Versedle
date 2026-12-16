@@ -212,7 +212,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
   const link = "label flex min-h-11 items-center text-accent hover:text-text";
   const collectionLink = (
     <Link href={`/${lang}/${game.slug}/collection`} className={link}>
-      {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)} ▶
+      {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)}
     </Link>
   );
   // Partage : aperçu du résultat, puis le bouton (et le texte à copier à la main si le presse-papier refuse).
