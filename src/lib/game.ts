@@ -192,6 +192,19 @@ export function answerId(schedule: Schedule, day: string): string | undefined {
  * revealed : id de la réponse, si le joueur l'a fait révéler ; kept : il a choisi de la garder dans sa collection. */
 export type Play = { guesses: string[]; won: boolean; late: boolean; revealed?: string; kept?: boolean };
 
+/** Partie lue d'une source non sûre (localStorage, requête) : champs mal formés ignorés, null si inutilisable. */
+export function parsePlay(p: unknown): Play | null {
+  if (!p || typeof p !== "object" || !Array.isArray((p as Play).guesses)) return null;
+  const { guesses, won, late, revealed, kept } = p as Record<string, unknown> & { guesses: unknown[] };
+  return {
+    guesses: guesses.filter((g): g is string => typeof g === "string"),
+    won: won === true,
+    late: late === true,
+    ...(typeof revealed === "string" && { revealed }),
+    ...(typeof kept === "boolean" && { kept }),
+  };
+}
+
 /** Essais avant de proposer « Révéler la réponse » sur l'énigme du jour (les passées la proposent d'emblée). */
 export const REVEAL_AFTER = 5;
 

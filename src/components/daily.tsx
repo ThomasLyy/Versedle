@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
+import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
 const everySecond = (tick: () => void) => {
@@ -21,16 +21,7 @@ const EMPTY: Play = { guesses: [], won: false, late: false };
 
 export function loadPlay(slug: string, day: string): Play {
   try {
-    const p = JSON.parse(localStorage.getItem(playKey(slug, day)) ?? "null");
-    return p && Array.isArray(p.guesses)
-      ? {
-          guesses: p.guesses.filter((g: unknown) => typeof g === "string"),
-          won: p.won === true,
-          late: p.late === true,
-          ...(typeof p.revealed === "string" && { revealed: p.revealed }),
-          ...(typeof p.kept === "boolean" && { kept: p.kept }),
-        }
-      : EMPTY;
+    return parsePlay(JSON.parse(localStorage.getItem(playKey(slug, day)) ?? "null")) ?? EMPTY;
   } catch {
     return EMPTY;
   }
