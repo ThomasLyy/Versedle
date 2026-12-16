@@ -7,8 +7,11 @@ import { locales, type Locale } from "@/lib/i18n";
 /** Liens FR / EN vers la même page dans l'autre langue. */
 export function LangSwitch({ current }: { current: Locale }) {
   const pathname = usePathname();
-  const rest = pathname.replace(/^\/[^/]+/, ""); // retire le préfixe de langue
+  return <LangLinks current={current} rest={pathname.replace(/^\/[^/]+/, "")} />; // retire le préfixe de langue
+}
 
+/** rest : chemin après la langue ; vide dans la version prérendue des pages à paramètre libre (salon versus). */
+export function LangLinks({ current, rest }: { current: Locale; rest: string }) {
   return (
     <nav aria-label="Language" className="flex text-xs font-bold">
       {locales.map((l) => (
