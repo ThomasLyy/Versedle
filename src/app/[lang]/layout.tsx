@@ -106,7 +106,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           </p>
         </footer>
         <CookieBanner lang={locale} />
-        <UpdateNotice id={`${changelog[0].date}:${changelog[0].title.en}`} title={changelog[0].title[locale]} lang={locale} />
+        {/* usePathname : à envelopper sur les routes dynamiques (versus/[code]). */}
+        <Suspense>
+          <UpdateNotice id={`${changelog[0].date}:${changelog[0].title.en}`} title={changelog[0].title[locale]} lang={locale} />
+        </Suspense>
         <Sync />
       </body>
     </html>
