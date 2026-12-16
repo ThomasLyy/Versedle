@@ -40,6 +40,8 @@ Avant d'ouvrir une pull request :
 npm run lint && npm test && npm run build
 ```
 
+Les tests SQL (`src/lib/db.integration.test.ts`) ne tournent qu'avec `TEST_DATABASE_URL`, une base **jetable** : ils la vident. La CI en fournit une ; en local, sans elle, ils sont sautés.
+
 ## Ajouter un univers
 
 1. **Choisir les indices.** Prévoir 5 à 8 colonnes qui permettent de raisonner :

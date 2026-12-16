@@ -59,7 +59,7 @@ function format(value: Value, unit: string | undefined, lang: Locale) {
 }
 
 /** Une ligne par essai, la plus récente en haut. verdicts null : essai en attente de la réponse du serveur. */
-export type GuessRow = { index: number; verdicts: Verdict[] | null };
+type GuessRow = { index: number; verdicts: Verdict[] | null };
 
 /** Tableau des essais (plateau du jour et versus). highlight : index de la réponse, une fois connue. */
 export function GuessRows({

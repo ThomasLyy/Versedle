@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CODE_ALPHABET, defaultPseudo, matchWinner, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
+import { CODE_ALPHABET, defaultPseudo, matchWinner, pastAnswers, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
 
 const playing = (attempts: number): Side => ({ attempts, gaveUp: false });
 const found = (attempts: number, foundAt: number): Side => ({ attempts, foundAt, gaveUp: false });
@@ -70,4 +70,13 @@ test("defaultPseudo : saisi, sinon celui du compte, sinon le dernier utilisé", 
   assert.equal(defaultPseudo(null, null, "Lydo"), "Lydo");
   assert.equal(defaultPseudo(null, "Compte", "Lydo"), "Compte");
   assert.equal(defaultPseudo("", "Compte", "Lydo"), "");
+});
+
+test("pastAnswers : réponses des jours passés seulement (ni celle du jour, ni les suivantes), sans doublon", () => {
+  const schedule = { start: "2026-12-10", days: ["a", "b", "a", "c", "d", "e", "f"] };
+  assert.deepEqual(pastAnswers(schedule, "2026-12-14"), ["a", "b", "c"]); // 10→a 11→b 12→a 13→c ; 14→d est celle du jour
+  assert.deepEqual(pastAnswers(schedule, "2026-12-10"), []);
+  assert.deepEqual(pastAnswers(schedule, "2026-12-01"), []);
+  // Calendrier épuisé (il reboucle) : tout est passé.
+  assert.deepEqual(pastAnswers(schedule, "2027-06-01"), ["a", "b", "c", "d", "e", "f"]);
 });

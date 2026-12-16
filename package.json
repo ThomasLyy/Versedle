@@ -13,7 +13,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
+    "test": "node --import ./scripts/alias.mjs --test \"src/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
     "schedule": "node scripts/schedule.mjs",
     "data:animal-crossing": "node scripts/fetch-animal-crossing.mjs",
     "data:arknights": "node scripts/fetch-arknights.mjs",

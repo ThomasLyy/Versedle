@@ -3,7 +3,7 @@ import { addDays, playerStats, type Play } from "./game.ts";
 /** Un univers vu par les succès : ses parties (`load(day)`) et sa taille de collection. */
 export type UniverseLog = { slug: string; start: string; total: number; load: (day: string) => Play };
 
-export const ACHIEVEMENT_IDS = [
+const ACHIEVEMENT_IDS = [
   "win-1", "win-10", "win-100", "win-500",
   "one-shot", "two-or-less-10",
   "streak-7", "streak-30", "streak-100",

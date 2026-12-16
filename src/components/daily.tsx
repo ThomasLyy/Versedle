@@ -128,7 +128,7 @@ export function clearLocalPlays() {
   bump();
 }
 
-export const loadStats = (slug: string, start: string, today: string) =>
+const loadStats = (slug: string, start: string, today: string) =>
   playerStats(start, today, (day) => loadPlay(slug, day));
 
 /** Ids des persos trouvés dans cet univers (sa collection). */

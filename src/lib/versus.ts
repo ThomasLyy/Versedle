@@ -1,10 +1,11 @@
+import { daysBetween, type Schedule } from "./game.ts";
 import { isValidPseudo } from "./pseudo.ts";
 
 export type Seat = 0 | 1;
 export type BestOf = 5 | 7 | 9;
 /** Un joueur dans une manche. foundAt : ms depuis le début de la manche, s'il a trouvé. */
 export type Side = { attempts: number; foundAt?: number; gaveUp: boolean };
-export type RoundResult = { done: false } | { done: true; winner: Seat | null }; // null : manche nulle (deux abandons)
+type RoundResult = { done: false } | { done: true; winner: Seat | null }; // null : manche nulle (deux abandons)
 
 const other = (s: Seat): Seat => (s === 0 ? 1 : 0);
 
@@ -72,3 +73,7 @@ export function parsePseudo(raw: unknown): string | null {
 /** Pseudo proposé : ce qui a été tapé (même vide), sinon celui du compte, sinon le dernier utilisé en versus. */
 export const defaultPseudo = (typed: string | null, account: string | null | undefined, stored: string) =>
   typed ?? (account || stored);
+
+/** Persos que le versus peut tirer : réponses des jours déjà passés, pour ne jamais dévoiler celle du jour ni une à venir. */
+export const pastAnswers = (schedule: Schedule, today: string) =>
+  [...new Set(schedule.days.slice(0, Math.max(0, daysBetween(schedule.start, today))))];

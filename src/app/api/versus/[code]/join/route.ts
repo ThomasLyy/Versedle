@@ -1,12 +1,13 @@
 import { userId } from "@/lib/session";
 import { parsePseudo } from "@/lib/versus";
 import { hashToken, newToken, seatOf, startRound, view, withRoom } from "@/lib/versus-db";
-import { json, langOf, readJson, roomContext, tokenCookie, tokenOf } from "@/lib/versus-http";
+import { json } from "@/lib/http";
+import { langOf, readJson, roomContext, tokenCookie, tokenOf } from "@/lib/versus-http";
 
 /** Rejoindre un salon : POST { pseudo, lang } → siège 1 et lancement de la 1re manche ; 409 si le salon est complet. */
 export async function POST(request: Request, ctx: RouteContext<"/api/versus/[code]/join">) {
   const room = await roomContext(ctx);
-  if ("error" in room) return room.error;
+  if (room.error) return room.error;
   const body = await readJson(request);
   const pseudo = parsePseudo(body?.pseudo);
   if (!pseudo) return json({ error: "bad pseudo" }, 400);

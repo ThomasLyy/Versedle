@@ -1,10 +1,11 @@
 import { seatOf, settle, view, withRoom } from "@/lib/versus-db";
-import { json, langOf, readJson, roomContext, tokenOf } from "@/lib/versus-http";
+import { json } from "@/lib/http";
+import { langOf, readJson, roomContext, tokenOf } from "@/lib/versus-http";
 
 /** Abandonner la manche n : POST { n, lang }. Elle est perdue (nulle si les deux abandonnent). */
 export async function POST(request: Request, ctx: RouteContext<"/api/versus/[code]/give-up">) {
   const room = await roomContext(ctx);
-  if ("error" in room) return room.error;
+  if (room.error) return room.error;
   const body = await readJson(request);
   if (typeof body?.n !== "number") return json({ error: "bad request" }, 400);
   const n = body.n;

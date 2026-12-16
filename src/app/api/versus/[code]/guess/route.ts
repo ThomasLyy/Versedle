@@ -1,11 +1,12 @@
 import { localGame } from "@/lib/answers";
 import { heartbeat, seatOf, settle, view, withRoom } from "@/lib/versus-db";
-import { json, langOf, readJson, roomContext, tokenOf } from "@/lib/versus-http";
+import { json } from "@/lib/http";
+import { langOf, readJson, roomContext, tokenOf } from "@/lib/versus-http";
 
 /** Un essai dans la manche n : POST { n, guess, lang }. Refusé hors de la manche en cours ou après avoir trouvé/abandonné. */
 export async function POST(request: Request, ctx: RouteContext<"/api/versus/[code]/guess">) {
   const room = await roomContext(ctx);
-  if ("error" in room) return room.error;
+  if (room.error) return room.error;
   const body = await readJson(request);
   const n = body?.n;
   const guess = body?.guess;

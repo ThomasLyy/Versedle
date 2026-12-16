@@ -1,11 +1,12 @@
 import { userId } from "@/lib/session";
 import { createRoom, seatOf, withRoom } from "@/lib/versus-db";
-import { json, roomContext, tokenCookie, tokenOf } from "@/lib/versus-http";
+import { json } from "@/lib/http";
+import { roomContext, tokenCookie, tokenOf } from "@/lib/versus-http";
 
 /** Revanche : POST → { code } d'un nouveau salon aux mêmes réglages (créé une seule fois ; l'autre joueur le rejoint). */
 export async function POST(request: Request, ctx: RouteContext<"/api/versus/[code]/rematch">) {
   const room = await roomContext(ctx);
-  if ("error" in room) return room.error;
+  if (room.error) return room.error;
   const user = await userId(request);
   const result = await withRoom(room.pool, room.code, async (c, r) => {
     const seat = await seatOf(c, r.code, tokenOf(request, r.code));

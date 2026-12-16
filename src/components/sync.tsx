@@ -6,8 +6,9 @@ import { allLocalPlays, localVersus, onPlaySaved, onVersusSaved, replaceLocalPla
 import type { VersusResult } from "@/lib/achievements";
 import type { Entry } from "@/lib/sync";
 
-const put = (entries: Entry[], versus: VersusResult[] = []) =>
-  fetch("/api/plays", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entries, versus }) });
+/** full : synchro du chargement, le serveur renvoie tout le compte ; sinon il ne renvoie que ce qui a changé. */
+const put = (entries: Entry[], versus: VersusResult[] = [], full = false) =>
+  fetch("/api/plays", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entries, versus, full }) });
 
 /** Connecté : verse les parties du navigateur dans le compte et récupère celles des autres appareils, puis envoie chaque nouvelle partie.
  * En échec (hors ligne, base endormie), rien n'est perdu : le localStorage reste la référence et le prochain chargement rattrape. */
@@ -18,7 +19,7 @@ export function Sync() {
   useEffect(() => {
     if (!user) return;
     let live = true;
-    put(allLocalPlays(), localVersus())
+    put(allLocalPlays(), localVersus(), true)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j: { entries?: Entry[]; versus?: VersusResult[] }) => {
         if (!live) return;

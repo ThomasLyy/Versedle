@@ -2,14 +2,14 @@ import { createHash, randomBytes, randomInt } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { getGame } from "@/games";
 import { localGame } from "@/lib/answers";
-import { compare, type Verdict } from "@/lib/game";
+import { answerId, compare, localize, todayKey, type Verdict } from "@/lib/game";
 import type { Locale } from "@/lib/i18n";
-import { matchWinner, newCode, roundResult, type BestOf, type Seat, type Side } from "@/lib/versus";
+import { matchWinner, newCode, pastAnswers, roundResult, type BestOf, type Seat, type Side } from "@/lib/versus";
 
 /** Pause entre deux manches : le temps de voir la réponse. */
-export const BETWEEN_ROUNDS_MS = 5000;
+const BETWEEN_ROUNDS_MS = 5000;
 /** Sans nouvelle d'un joueur depuis ce délai, l'autre gagne la partie. */
-export const TIMEOUT_MS = 60_000;
+const TIMEOUT_MS = 60_000;
 /** Salon sans activité depuis ce délai : supprimé. */
 const ROOM_TTL = "1 hour";
 
@@ -48,6 +48,35 @@ type Guess = { n: number; seat: Seat; k: number; guess: string; at: Date };
 export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 export const newToken = () => randomBytes(32).toString("base64url");
 
+/** Connexion ou client : ce qu'il faut pour lancer une requête. */
+type Queryable = Pick<PoolClient, "query">;
+
+/** Lecture cohérente du salon, sans verrou ni écriture (l'interrogation de chaque seconde) ; null si le salon n'existe pas. */
+export async function snapshot<T>(pool: Pool, code: string, fn: (c: PoolClient) => Promise<T>): Promise<T | null> {
+  const client = await pool.connect();
+  try {
+    await client.query("begin transaction isolation level repeatable read read only");
+    const exists = await client.query("select 1 from versus_rooms where code = $1", [code]);
+    const out = exists.rowCount ? await fn(client) : null;
+    await client.query("commit");
+    return out;
+  } catch (e) {
+    await client.query("rollback").catch(() => {});
+    throw e;
+  } finally {
+    client.release();
+  }
+}
+
+/** Signe de vie, écrit au plus toutes les 10 s (garde aussi le salon en vie). Seuil « en ligne » : 15 s, voir view. */
+export async function touch(pool: Pool, code: string, seat: Seat) {
+  const { rowCount } = await pool.query(
+    "update versus_players set last_seen = now() where code = $1 and seat = $2 and last_seen < now() - interval '10 seconds'",
+    [code, seat],
+  );
+  if (rowCount) await pool.query("update versus_rooms set updated_at = now() where code = $1", [code]);
+}
+
 /** Exécute fn dans une transaction, le salon verrouillé (deux essais simultanés ne peuvent pas décider deux issues). */
 export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, room: Room) => Promise<T>): Promise<T | null> {
   const client = await pool.connect();
@@ -70,16 +99,22 @@ export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, 
   }
 }
 
-/** Tire l'univers puis le perso d'une manche, parmi les réponses du calendrier (persos connus), sans répéter ceux du salon. */
-function draw(slugs: string[], used: Set<string>): { slug: string; answer: string } {
-  for (let tries = 0; tries < 20; tries++) {
-    const slug = slugs[randomInt(slugs.length)];
-    const pool = [...new Set(getGame(slug)?.schedule.days ?? [])].filter((id) => !used.has(`${slug}:${id}`));
-    if (pool.length) return { slug, answer: pool[randomInt(pool.length)] };
-  }
-  const slug = slugs[0];
-  const days = getGame(slug)!.schedule.days;
-  return { slug, answer: days[randomInt(days.length)] };
+/** Tire l'univers puis le perso d'une manche parmi les réponses déjà passées (jamais celle du jour ni une à venir), sans répéter
+ * ceux du salon. Univers ouvert aujourd'hui (rien de passé) : tiré seulement si aucun autre ne peut l'être. */
+function draw(slugs: string[], used: Set<string>, today = todayKey()): { slug: string; answer: string } {
+  const pools = slugs.map((slug) => {
+    const def = getGame(slug)!;
+    const past = pastAnswers(def.schedule, today);
+    const todays = answerId(def.schedule, today);
+    return { slug, ids: past, fallback: def.characters.map((c) => String(localize(c.name, "en"))).filter((id) => id !== todays) };
+  });
+  const fresh = (list: string[], slug: string) => list.filter((id) => !used.has(`${slug}:${id}`));
+  const candidates =
+    [pools.map((p) => ({ slug: p.slug, ids: fresh(p.ids, p.slug) })), pools.map((p) => ({ slug: p.slug, ids: p.ids })), pools.map((p) => ({ slug: p.slug, ids: p.fallback }))]
+      .map((level) => level.filter((p) => p.ids.length))
+      .find((level) => level.length) ?? [];
+  const pick = candidates[randomInt(candidates.length)];
+  return { slug: pick.slug, answer: pick.ids[randomInt(pick.ids.length)] };
 }
 
 export async function startRound(c: PoolClient, room: Room, n: number, delayMs: number) {
@@ -118,7 +153,7 @@ export async function createRoom(pool: Pool, slugs: string[], bestOf: BestOf, ps
   throw new Error("no free room code");
 }
 
-async function load(c: PoolClient, code: string) {
+async function load(c: Queryable, code: string) {
   const [players, rounds, guesses] = await Promise.all([
     c.query<Player>("select seat, token_hash, pseudo, last_seen from versus_players where code = $1 order by seat", [code]),
     c.query<Round>("select n, slug, answer, started_at, ended_at, winner, gave_up from versus_rounds where code = $1 order by n", [code]),
@@ -128,7 +163,7 @@ async function load(c: PoolClient, code: string) {
 }
 
 /** Siège du porteur du jeton, ou null. */
-export async function seatOf(c: PoolClient, code: string, token: string | undefined): Promise<Seat | null> {
+export async function seatOf(c: Queryable, code: string, token: string | undefined): Promise<Seat | null> {
   if (!token) return null;
   const { rows } = await c.query<{ seat: Seat }>("select seat from versus_players where code = $1 and token_hash = $2", [code, hashToken(token)]);
   return rows[0]?.seat ?? null;
@@ -176,7 +211,7 @@ export async function heartbeat(c: PoolClient, room: Room, seat: Seat | null) {
 }
 
 /** État du salon vu par un siège : couleurs de l'adversaire, mais ni ses persos ni la réponse avant la fin de la manche. */
-export async function view(c: PoolClient, code: string, seat: Seat | null, lang: Locale): Promise<VersusState> {
+export async function view(c: Queryable, code: string, seat: Seat | null, lang: Locale): Promise<VersusState> {
   const { rows } = await c.query<Room & { now: Date }>("select code, slugs, best_of, status, wins, winner, rematch, now() as now from versus_rooms where code = $1", [code]);
   const room = rows[0];
   const { players, rounds, guesses } = await load(c, code);

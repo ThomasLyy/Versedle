@@ -3,7 +3,8 @@ import { db } from "@/lib/db";
 import { userId } from "@/lib/session";
 import { parseCreate } from "@/lib/versus";
 import { createRoom } from "@/lib/versus-db";
-import { json, readJson, tokenCookie } from "@/lib/versus-http";
+import { json } from "@/lib/http";
+import { readJson, tokenCookie } from "@/lib/versus-http";
 
 const SLUGS = new Set(games.map((g) => g.slug));
 

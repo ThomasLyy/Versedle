@@ -1,10 +1,8 @@
 import { db } from "@/lib/db";
+import { json, parseJson, readBody } from "@/lib/http";
 import { hasLocale, type Locale } from "@/lib/i18n";
 import { isCode } from "@/lib/versus";
 
-export const NO_STORE = { "Cache-Control": "no-store" };
-export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
-  Response.json(body, { status, headers: { ...NO_STORE, ...headers } });
 
 const cookieName = (code: string) => `vs_${code}`;
 
@@ -34,7 +32,7 @@ export async function roomContext(ctx: { params: Promise<{ code: string }> }) {
 export const langOf = (v: unknown): Locale => (typeof v === "string" && hasLocale(v) ? v : "en");
 
 export async function readJson(request: Request): Promise<Record<string, unknown> | null> {
-  if (Number(request.headers.get("content-length") ?? 0) > 10_000) return null;
-  const body = await request.json().catch(() => null);
+  const text = await readBody(request, 10_000);
+  const body = text === null ? null : parseJson(text);
   return body && typeof body === "object" ? (body as Record<string, unknown>) : null;
 }
