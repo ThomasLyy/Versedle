@@ -46,6 +46,11 @@ Fait le 16 décembre : Search Console (domaine validé, sitemap envoyé, liée �
 - [ ] **Refus :** cliquer Refuser, jouer, vérifier qu'aucune requête ne part vers `google-analytics.com`.
 - [ ] **Événements clés :** marquer `puzzle_win` (Admin → Événements, une fois reçu), puis `sign_up` après la sortie de `feat/succes`. Pas de valeur monétaire.
 
+## Connexion Facebook (en attente)
+
+- [ ] **Vérification d'entreprise Meta** (en tant que particulier, via Meta Business Suite) : obligatoire pour publier l'app en mode Live. L'app est créée et configurée (redirection, URL de confidentialité, icône), en mode Développement.
+- [ ] Ensuite : remettre `FACEBOOK_CLIENT_ID` et `FACEBOOK_CLIENT_SECRET` dans les secrets `production` (valeurs dans la console Meta), puis redéployer.
+
 ## À vérifier en ligne
 
 - [ ] Bandeau cookies sur mobile (pas encore testé ; demande `GA_ID`).
