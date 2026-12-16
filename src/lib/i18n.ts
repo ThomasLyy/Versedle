@@ -24,7 +24,7 @@ export const dictionaries = {
   fr: {
     tagline: "Un personnage à deviner par jour, pour chaque univers.",
     homeTitle: "Devine le personnage du jour",
-    homeDescription: (n: number) => `Le jeu de devinettes quotidien, façon Wordle : un personnage à trouver chaque jour dans ${n} univers de jeux vidéo, anime, comics et films. Gratuit, sans compte.`,
+    homeDescription: (n: number) => `Le jeu de devinettes quotidien, façon Wordle : un personnage à trouver chaque jour dans ${n} univers de jeux vidéo, anime, comics et films. Gratuit, sans compte obligatoire.`,
     gameTitle: (title: string) => `${title} : devine le personnage du jour`,
     archiveDescription: (title: string) => `Rejoue les énigmes ${title} des jours passés et rattrape celles que tu as manquées.`,
     collectionDescription: (title: string) => `Tous les personnages ${title} à trouver et ceux déjà dans ta collection.`,
@@ -161,7 +161,7 @@ export const dictionaries = {
   en: {
     tagline: "One character to guess every day, for each universe.",
     homeTitle: "Guess today's character",
-    homeDescription: (n: number) => `The daily Wordle-style guessing game: one character to find every day in ${n} universes from video games, anime, comics and films. Free, no account.`,
+    homeDescription: (n: number) => `The daily Wordle-style guessing game: one character to find every day in ${n} universes from video games, anime, comics and films. Free, no account required.`,
     gameTitle: (title: string) => `${title}: guess today's character`,
     archiveDescription: (title: string) => `Replay past ${title} puzzles and catch up on the ones you missed.`,
     collectionDescription: (title: string) => `Every ${title} character to find, and the ones already in your collection.`,

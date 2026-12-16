@@ -17,6 +17,7 @@ import {
   type Verdict,
 } from "@/lib/game";
 import { NewAchievements, useSeenInit, type UniverseMeta } from "@/components/achievements";
+import { SignupPrompt } from "@/components/signup-prompt";
 import { track } from "@/lib/analytics";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
@@ -290,6 +291,7 @@ function Board({ game, lang, day, today, answerId, universes }: { game: Game; la
           <p className="headline max-w-lg text-4xl text-balance">{t.won(answer.name, guesses.length)}</p>
           {collectionLink}
           <NewAchievements universes={universes} lang={lang} />
+          <SignupPrompt lang={lang} />
           {shareBlock}
           {footer}
         </section>
