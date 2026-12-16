@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { clearLocalPlays } from "@/components/daily";
 import { pushAll } from "@/components/sync";
+import { SIGN_UP_METHOD, track } from "@/lib/analytics";
 import { authClient } from "@/lib/auth-client";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
@@ -54,6 +55,9 @@ export function SignInButtons({ lang, callbackURL }: { lang: Locale; callbackURL
   if (!providers.length) return <p className="text-sm text-muted">{t.accountsOff}</p>;
   async function signIn(provider: Provider) {
     setError("");
+    try {
+      sessionStorage.setItem(SIGN_UP_METHOD, provider);
+    } catch {}
     const { error } = await authClient.signIn.social({ provider, callbackURL: callbackURL ?? location.pathname });
     if (error) setError(t.accountError);
   }
@@ -85,6 +89,15 @@ export function AccountButton({ lang, className }: { lang: Locale; className: st
       {data ? displayName(data.user) || t.accountNav : t.accountNav}
     </Link>
   );
+}
+
+/** Premier pseudo choisi : c'est la fin de l'inscription, mesurée avec le service retenu au clic. */
+function signedUp() {
+  let method = "unknown";
+  try {
+    method = sessionStorage.getItem(SIGN_UP_METHOD) ?? method;
+  } catch {}
+  track("sign_up", { method });
 }
 
 /** Choix ou changement du pseudo. Vérifié aussi côté serveur (Better Auth + hook). */
@@ -165,7 +178,7 @@ export function AccountPanel({ lang }: { lang: Locale }) {
       <section className="flex flex-col gap-3 border-l-4 border-brand bg-surface p-5">
         <h2 className="headline text-3xl">{t.pseudoChoose}</h2>
         <p className="text-muted">{t.pseudoChooseText}</p>
-        <PseudoForm lang={lang} initial={suggestPseudo(data.user.id)} onSaved={() => refetch()} />
+        <PseudoForm lang={lang} initial={suggestPseudo(data.user.id)} onSaved={() => (signedUp(), refetch())} />
       </section>
     );
   }

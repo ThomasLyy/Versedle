@@ -72,6 +72,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
   useSeenInit(universes);
   const t = dictionaries[lang];
   const past = day !== today;
+  const mode = past ? "archive" : "daily";
   const indexByName = useMemo(() => new Map(game.characters.map((c, i) => [normalize(c.name), i])), [game]);
   const indexById = useMemo(() => new Map(game.characters.map((c, i) => [c.id, i])), [game]);
 
@@ -116,7 +117,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
     setRevealed(true);
     if (r.ranked) setRanked(r.ranked);
     savePlay(game.slug, day, { guesses: ids(guesses), won: false, late: past, revealed: r.answer });
-    track("puzzle_reveal", game.slug, guesses.length);
+    track("puzzle_reveal", { universe: game.slug, attempts: guesses.length, mode });
   }
 
   function keep(choice: boolean) {
@@ -158,8 +159,8 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
     if (r.answer) setAnswerId(r.answer);
     if (r.ranked) setRanked(r.ranked);
     savePlay(game.slug, day, { guesses: ids(final), won: r.won, late: past });
-    if (final.length === 1) track("puzzle_start", game.slug, 1);
-    if (r.won) track("puzzle_win", game.slug, final.length);
+    if (final.length === 1) track("puzzle_start", { universe: game.slug, attempts: 1, mode });
+    if (r.won) track("puzzle_win", { universe: game.slug, attempts: final.length, mode });
   }
 
   function submit(e: React.FormEvent) {
@@ -189,7 +190,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
   }
 
   async function share() {
-    track("puzzle_share", game.slug, guesses.length);
+    track("puzzle_share", { universe: game.slug, attempts: guesses.length, mode });
     const url = `${location.origin}/${lang}/${game.slug}${past ? `?day=${day}` : ""}`;
     const text = `${shareText()}\n${url}`;
     try {

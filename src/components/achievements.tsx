@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Bar } from "@/components/collection";
 import { loadPlay, localVersus, usePlays, useToday } from "@/components/daily";
 import { achievements, newlyUnlocked, parseSeen, type Achievement, type AchievementId } from "@/lib/achievements";
+import { track } from "@/lib/analytics";
 import { todayKey } from "@/lib/game";
 import { dictionaries, type Locale } from "@/lib/i18n";
 
@@ -92,7 +93,9 @@ export function NewAchievements({ universes, lang }: { universes: UniverseMeta[]
     return { seen, fresh: newlyUnlocked(compute(universes, todayKey()), seen) };
   });
   useEffect(() => {
-    if (seen && fresh.length) writeSeen([...seen, ...fresh]);
+    if (!seen || !fresh.length) return;
+    writeSeen([...seen, ...fresh]);
+    fresh.forEach((achievement) => track("achievement_unlock", { achievement }));
   }, [seen, fresh]);
   if (!fresh.length) return null;
 

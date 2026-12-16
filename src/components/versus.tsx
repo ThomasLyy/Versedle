@@ -4,9 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { displayName, useSession } from "@/components/account";
-import { saveVersusResult } from "@/components/daily";
+import { localVersus, saveVersusResult } from "@/components/daily";
 import { Avatar, GuessRows, VERDICT_STYLE } from "@/components/guess-rows";
 import { normalize, suggest, type Game } from "@/lib/game";
+import { track } from "@/lib/analytics";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
 import { BEST_OF, MAX_UNIVERSES, defaultPseudo, type BestOf } from "@/lib/versus";
@@ -75,6 +76,7 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
       return setError(r?.status === 404 ? t.versusOff : t.versusCreateError);
     }
     rememberPseudo(p);
+    track("versus_create", { universes: chosen.length, best_of: bestOf });
     const { code } = (await r.json()) as { code: string };
     router.push(`/${lang}/versus/${code}`);
   }
@@ -211,7 +213,11 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   }, [refresh, every]);
 
   useEffect(() => {
-    if (finished && state && state.seat !== null && state.winner !== null) saveVersusResult({ code: state.code, won: state.winner === state.seat });
+    if (!finished || !state || state.seat === null || state.winner === null) return;
+    const won = state.winner === state.seat;
+    // Mesuré une seule fois par salon : le résultat n'est enregistré qu'au premier passage.
+    if (!localVersus().some((v) => v.code === state.code)) track("versus_end", { result: won ? "win" : "loss" });
+    saveVersusResult({ code: state.code, won });
   }, [finished, state]);
 
   if (!load) return <div aria-hidden className="h-96 bg-surface" />;
@@ -319,6 +325,7 @@ function JoinForm({ code, lang, host, onJoined }: { code: string; lang: Locale; 
     }).catch(() => null);
     if (!r?.ok) return setError(r?.status === 409 ? t.versusFull : t.versusError);
     rememberPseudo(p);
+    track("versus_join", {});
     onJoined();
   }
   return (

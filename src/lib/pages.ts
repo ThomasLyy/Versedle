@@ -317,7 +317,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           body: [
             "Aucun cookie publicitaire. Si tu l'acceptes, et seulement dans ce cas, nous utilisons Google Analytics 4 pour savoir combien de personnes jouent et à quels univers :",
             { list: [
-              "Ce qui est mesuré : pages vues, provenance de la visite, type d'appareil et de navigateur, pays ou ville approximatifs, parties commencées, trouvées, révélées ou partagées, avec l'univers et le nombre d'essais.",
+              "Ce qui est mesuré : pages vues, provenance de la visite, type d'appareil et de navigateur, pays ou ville approximatifs, parties commencées, trouvées, révélées ou partagées, avec l'univers, le nombre d'essais et s'il s'agit de l'énigme du jour ou d'une énigme passée ; créations de compte, avec le service de connexion utilisé ; versus créés (nombre d'univers et de manches), rejoints et terminés (gagné ou perdu) ; succès débloqués. Jamais ton pseudo ni ton compte.",
               "Cookies déposés : _ga et _ga_…, un identifiant aléatoire gardé 13 mois au plus. Google conserve ensuite les données de mesure 14 mois.",
               "Destinataire : Google, qui peut traiter ces données hors de l'Union européenne, notamment aux États-Unis. Les fonctions publicitaires sont désactivées.",
               "Si tu refuses : rien n'est chargé ni envoyé à Google, et le jeu fonctionne pareil.",
@@ -374,7 +374,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           body: [
             "No advertising cookies. If you accept, and only then, we use Google Analytics 4 to know how many people play and which universes they pick:",
             { list: [
-              "What is measured: page views, where the visit came from, device and browser type, approximate country or city, games started, found, revealed or shared, with the universe and the number of guesses.",
+              "What is measured: page views, where the visit came from, device and browser type, approximate country or city, games started, found, revealed or shared, with the universe, the number of guesses and whether it was today's puzzle or a past one; account sign-ups, with the sign-in service used; versus games created (number of universes and rounds), joined and finished (won or lost); achievements unlocked. Never your username or your account.",
               "Cookies set: _ga and _ga_…, a random identifier kept for 13 months at most. Google then keeps the measurement data for 14 months.",
               "Recipient: Google, which may process this data outside the European Union, including in the United States. Advertising features are turned off.",
               "If you refuse: nothing is loaded from or sent to Google, and the game works the same.",
