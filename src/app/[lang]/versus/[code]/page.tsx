@@ -17,7 +17,7 @@ export default async function VersusRoomPage({ params }: PageProps<"/[lang]/vers
   const locale = (await lang()) as Locale; // validé par le layout
   const t = dictionaries[locale];
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 pb-12 pt-6">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pb-12 pt-6">
       <BackLink href={`/${locale}/versus`}>{t.versusTitle}</BackLink>
       <Suspense fallback={<div aria-hidden className="h-96 bg-surface" />}>
         <Room params={params} locale={locale} />
