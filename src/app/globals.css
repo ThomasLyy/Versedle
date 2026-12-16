@@ -23,6 +23,8 @@
 :root {
   --accent: #ffd400;
   color-scheme: dark;
+  /* Place de la barre de défilement toujours réservée : les pages courtes (Compte…) ne se décalent pas. */
+  scrollbar-gutter: stable;
 }
 
 body {
