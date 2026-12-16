@@ -13,6 +13,21 @@ export const migrations: { id: number; sql: string }[] = [
       primary key (user_id, slug, day)
     )`,
   },
+  {
+    id: 3,
+    sql: `create table ranked (
+      user_id text not null references "user"(id) on delete cascade,
+      slug text not null,
+      day date not null,
+      guesses text[] not null,
+      eligible boolean not null,
+      started_at timestamptz not null default now(),
+      won_at timestamptz,
+      revealed boolean not null default false,
+      primary key (user_id, slug, day)
+    );
+    create index ranked_board on ranked (slug, day) where eligible and won_at is not null and not revealed`,
+  },
 ];
 
 /** Joue les migrations manquantes, une instance à la fois (verrou consultatif : le conteneur peut démarrer 2 instances). */
