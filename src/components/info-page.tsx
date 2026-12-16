@@ -1,6 +1,6 @@
 import { BackLink, PageHeader } from "@/components/ui";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
-import { changelog, pages, type Block, type InfoPage as Slug } from "@/lib/pages";
+import { changeKinds, changelog, pages, type Block, type InfoPage as Slug } from "@/lib/pages";
 import { alternates } from "@/lib/seo";
 
 /** Texte avec ses URL rendues cliquables. */
@@ -38,23 +38,35 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 export function InfoPage({ slug, lang }: { slug: Slug; lang: Locale }) {
   const t = dictionaries[lang];
   const page = pages[slug][lang];
-  const sections =
-    slug === "updates"
-      ? changelog.map((e) => ({ heading: `${formatDay(e.date, lang)} · ${e.title[lang]}`, body: [{ list: e.items[lang] }] }))
-      : page.sections;
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-5 pb-8 pt-6">
       <BackLink href={`/${lang}`}>{t.home}</BackLink>
       <PageHeader title={page.title} text={page.intro} />
-      {sections.map((s) => (
-        <section key={s.heading} className="flex flex-col gap-3 border-l-4 border-brand pl-5">
-          <h2 className="headline text-3xl">{s.heading}</h2>
-          <div className="flex flex-col gap-3 leading-relaxed text-muted">
-            <Blocks blocks={s.body} />
-          </div>
-        </section>
-      ))}
+      {slug === "updates"
+        ? changelog.map((e) => (
+            <section key={e.date + e.title.en} className="flex flex-col gap-3 border-l-4 border-brand pl-5">
+              <h2 className="headline text-3xl">
+                {formatDay(e.date, lang)} · {e.title[lang]}
+              </h2>
+              <ul className="flex flex-col gap-2 leading-relaxed text-muted">
+                {e.items.map((item) => (
+                  <li key={item.en}>
+                    <span className="label mr-2 text-brand">{changeKinds[item.kind][lang]}</span>
+                    {item[lang]}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        : page.sections.map((s) => (
+            <section key={s.heading} className="flex flex-col gap-3 border-l-4 border-brand pl-5">
+              <h2 className="headline text-3xl">{s.heading}</h2>
+              <div className="flex flex-col gap-3 leading-relaxed text-muted">
+                <Blocks blocks={s.body} />
+              </div>
+            </section>
+          ))}
     </main>
   );
 }

@@ -92,9 +92,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <Link href={`/${locale}/feedback`} className="flex min-h-11 items-center transition hover:text-text">
               {t.feedbackTitle}
             </Link>
-            <a href={SITE.repo} className="flex min-h-11 items-center transition hover:text-text">
-              GitHub
-            </a>
             <Link href={`/${locale}/account`} className="flex min-h-11 items-center transition hover:text-text">
               {t.accountNav}
             </Link>

@@ -247,7 +247,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
       <div>
         {past ? (
           <Link href={`/${lang}/${game.slug}/archive`} className={link}>
-            {t.archive} →
+            {t.archive}
           </Link>
         ) : (
           <Countdown lang={lang} />

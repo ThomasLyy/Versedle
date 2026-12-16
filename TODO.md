@@ -32,6 +32,11 @@ Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est co
   - Portraits : champ `image` de l'infobox, à contrôler sur planche contact.
 - [ ] Noms français : les jeux gardent les noms anglais, sauf exceptions à relever.
 
+## Univers demandés (16 décembre 2026)
+
+- [ ] **Final Fantasy :** les jeux principaux, du I au dernier, sans les MMO (XI, XIV) ni Brave Exvius. Indices et source à étudier.
+- [ ] **Super Smash Bros. :** le roster complet, pour réunir les persos Nintendo (et invités) au même endroit. Indices et source à étudier.
+
 ## Débloqués par les images Fandom
 
 - [ ] **Dragon Ball :** décommenter `IMAGE_WIKI` dans `scripts/data/dragon-ball.mjs` et relancer : les 47 portraits par forme sont déjà choisis.
