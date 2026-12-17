@@ -6,7 +6,7 @@
 import { randomInt } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { addDays, daysBetween, normalize, todayKey, twinIds } from "../src/lib/game.ts";
+import { addDays, daysBetween, isUnknown, normalize, orderable, todayKey, twinIds } from "../src/lib/game.ts";
 import { allGames } from "../src/games/index.ts";
 
 const START = "2026-12-01"; // 1re énigme : l'historique remonte jusque-là
@@ -89,9 +89,26 @@ export function duplicateNames(characters) {
   });
 }
 
+// Valeurs hors échelle voulues : elles donnent une case rouge sans flèche.
+const OFF_SCALE_OK = { naruto: ["Nukenin", "Missing-nin", "Aucun", "None"] };
+
+/** Valeurs d'une colonne triée (↑↓) qui ne commencent pas par un chiffre ni ne sont « Inconnu » : case rouge sans flèche. */
+export function offScale(attributes, characters, allowed = []) {
+  return attributes
+    .filter((a) => a.kind === "ordered")
+    .flatMap((a) =>
+      characters.flatMap((c) =>
+        [c[a.key]].flat().flatMap((v) => (v && typeof v === "object" ? Object.values(v) : [v])),
+      ).filter((v) => v !== undefined && !orderable(v) && !isUnknown(v) && !allowed.includes(v)),
+    );
+}
+
 async function check(slug, characters) {
   const dup = duplicateNames(characters);
   if (dup.length) return `${slug} : noms en double : ${[...new Set(dup)].slice(0, 5).join(", ")}`;
+  const attributes = allGames.find((g) => g.slug === slug)?.attributes ?? [];
+  const off = offScale(attributes, characters, OFF_SCALE_OK[slug]);
+  if (off.length) return `${slug} : valeurs hors échelle dans une colonne triée (case rouge sans flèche) : ${[...new Set(off)].slice(0, 5).join(", ")}`;
   const schedule = await read(new URL(`${slug}/schedule.json`, games), null);
   if (!schedule) return `${slug} : pas de schedule.json (node scripts/schedule.mjs)`;
   const ids = new Set(characters.map(idOf));

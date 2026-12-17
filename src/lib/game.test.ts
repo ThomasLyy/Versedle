@@ -115,9 +115,10 @@ test("pickLocale", () => {
   assert.equal(pickLocale(null), "en");
 });
 
-test("compare : valeur inconnue = case neutre, même si les deux sont inconnues", () => {
+test("compare : valeur inconnue d'un seul côté = case neutre, des deux côtés = juste", () => {
   const n: Attribute = { key: "n", label: "Natures", kind: "exact" };
-  assert.equal(compare(n, { name: "A", id: "A", n: ["Inconnue"] }, { name: "B", id: "B", n: ["Inconnue"] }), "unknown");
+  assert.equal(compare(n, { name: "A", id: "A", n: ["Inconnue"] }, { name: "B", id: "B", n: ["Inconnue"] }), "correct");
+  assert.equal(compare(n, { name: "A", id: "A", n: "Inconnu" }, { name: "B", id: "B", n: "Unknown" }), "correct");
   assert.equal(compare(n, { name: "A", id: "A", n: ["Feu"] }, { name: "B", id: "B", n: "Unknown" }), "unknown");
   assert.equal(compare(num, { name: "A", id: "A", h: "Inconnue" }, { name: "B", id: "B", h: 3 }), "unknown");
   const rank: Attribute = { key: "r", label: "Rang", kind: "ordered" };

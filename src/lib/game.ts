@@ -73,15 +73,16 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
 
 // partial : listes qui se recoupent sans être identiques (ex. genre « Féminin / Masculin » contre « Féminin »).
 // higher : la réponse a une valeur plus grande que l'essai.
-// unknown : l'un des deux persos a une valeur inconnue, la case n'apprend rien.
+// unknown : un seul des deux persos a une valeur inconnue, la case n'apprend rien (inconnue des deux côtés = correct).
 export type Verdict = "correct" | "partial" | "wrong" | "higher" | "lower" | "unknown";
 
 const UNKNOWN = new Set(["Inconnu", "Inconnue", "Unknown"]);
-const isUnknown = (v: Value) => [v].flat().every((x) => UNKNOWN.has(String(x)));
+export const isUnknown = (v: Value) => [v].flat().every((x) => UNKNOWN.has(String(x)));
 
 export function compare(attr: Attribute, guess: Record<string, Value>, answer: Record<string, Value>): Verdict {
   const g = guess[attr.key];
   const a = answer[attr.key];
+  if (isUnknown(g) && isUnknown(a)) return "correct";
   if (isUnknown(g) || isUnknown(a)) return "unknown";
   if (Array.isArray(g) || Array.isArray(a)) {
     const gs = [g].flat();
@@ -97,7 +98,7 @@ export function compare(attr: Attribute, guess: Record<string, Value>, answer: R
   return "wrong";
 }
 
-const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" && /^\d/.test(v));
+export const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" && /^\d/.test(v));
 
 // numeric: true → "2.10" > "2.9" ; les dates ISO se trient aussi correctement.
 const order = (a: string | number, b: string | number) =>
