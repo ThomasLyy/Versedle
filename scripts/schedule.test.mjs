@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { duplicateNames, extend } from "./schedule.mjs";
+import { duplicateNames, extend, offScale } from "./schedule.mjs";
 
 const ids = ["A", "B", "C", "D", "E"];
 
@@ -31,4 +31,11 @@ test("extend : les jumeaux ne sont plus tirés, les jours figés gardent leur r�
   const { days } = extend(s, ids, "2026-12-01", ["C", "D", "E"]);
   assert.deepEqual(days.slice(0, 3), ["A", "B", "C"]);
   assert.ok(days.slice(4).every((id) => ["C", "D", "E"].includes(id)));
+});
+
+test("offScale : valeur sans chiffre dans une colonne triée, sauf Inconnu et exceptions", () => {
+  const attrs = [{ key: "h", kind: "ordered" }, { key: "t", kind: "exact" }];
+  const chars = [{ h: 170, t: "Eau" }, { h: "-" }, { h: { fr: "Inconnue", en: "Unknown" } }, { h: { fr: "2 · Chûnin", en: "Nukenin" } }];
+  assert.deepEqual(offScale(attrs, chars), ["-", "Nukenin"]);
+  assert.deepEqual(offScale(attrs, chars, ["-", "Nukenin"]), []);
 });
