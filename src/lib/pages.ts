@@ -26,6 +26,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: { 
     items: [
       { kind: "feature", fr: "Valeur « Inconnu » pour ta proposition et pour la réponse : la case est verte.", en: "\"Unknown\" for both your guess and the answer: the cell is green." },
       { kind: "update", fr: "One Piece : Haki complétés pour 27 personnages, primes absentes affichées « Aucune », Yamato classé Homme, Marco apparaît à Skypiea.", en: "One Piece: Haki filled in for 27 characters, missing bounties shown as \"None\", Yamato listed as Male, Marco debuts in Sky Island." },
+      { kind: "update", fr: "Marvel, DC et X-Men : deux nouveaux indices, la couleur des cheveux et la taille (avec flèches).", en: "Marvel, DC and X-Men: two new clues, hair color and height (with arrows)." },
       { kind: "update", fr: "Pokémon : couleur corrigée pour 60 Méga-Évolutions et formes régionales, qui reprenaient celle de l'espèce (Goupix d'Alola est blanc, Méga-Dracaufeu X noir…).", en: "Pokémon: color fixed for 60 Mega Evolutions and regional forms that used their species' color (Alolan Vulpix is white, Mega Charizard X black…)." },
       { kind: "update", fr: "Dragon Ball : chaque forme a son propre portrait (Super Saiyan, Ultra Instinct, formes de Freezer et de Cell…).", en: "Dragon Ball: every form has its own portrait (Super Saiyan, Ultra Instinct, Frieza and Cell forms…)." },
       { kind: "update", fr: "Naruto : les personnages sans rang sont classés sous Genin, avec flèche.", en: "Naruto: characters without a rank sit below Genin, with an arrow." },

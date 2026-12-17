@@ -57,9 +57,9 @@ const firstTeam = (h) =>
   teamsOf(h).sort((a, b) => h.connections.groupAffiliation.indexOf(a.match) - h.connections.groupAffiliation.indexOf(b.match))[0];
 const mutants = known.filter((h) => h.appearance.race?.startsWith("Mutant") || MUTANT_TEAMS.has(firstTeam(h)?.match));
 const xmen = mutants.map((h) => {
-  const { name, gender, side, powers, image } = sheet(h);
+  const { name, gender, side, height, hair, powers, image } = sheet(h);
   const teams = teamsOf(h).filter((t) => MUTANT_TEAMS.has(t.match));
-  return { name, gender, side, powers, teams: teamList(teams), image };
+  return { name, gender, side, height, hair, powers, teams: teamList(teams), image };
 });
 
 await save("marvel", marvel, { resize });
