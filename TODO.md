@@ -84,7 +84,7 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 
 ### Catégories d'indices
 Répartition des valeurs des gachas (17 décembre). Retirées du jeu car elles n'aidaient presque jamais : Collab (Genshin, HSR, WuWa, Arknights, HI3 ; gardée pour Summoners War), HI3 Augment, Summoners War 2e éveil, Azur Lane Rétrofit, GFL Neural Upgrade. Les scripts `data:*` produisent encore ces valeurs, sans effet.
-- [ ] Azur Lane : 471 persos sur 895 ont les mêmes indices qu'un autre (jumeaux, jamais tirés). Ajouter un indice ?
+- [ ] **Azur Lane et GFL : ajouter un ou deux indices.** Trop de persos ont les mêmes indices qu'un autre (jumeaux, jamais tirés comme réponse) : 471 sur 895 pour Azur Lane, 106 sur 460 pour GFL. Chercher dans les sources des champs qui les départagent (classe de coque, faction, date de sortie, rareté…).
 - [ ] Umamusume : rareté « 3 » pour 84 % des persos, à garder ou non.
 - [ ] Revoir celles de chaque gacha une par une, à partir de la répartition des valeurs (déjà fait pour les univers anime / manga).
 
@@ -130,7 +130,7 @@ Planète natale, espèce et genre relus sur Wookieepedia le 17 décembre : Ventr
 
 ### League of Legends (`scripts/fetch-lol.mjs`)
 
-Espèces relues sur le wiki LoL (Fandom) le 17 décembre : Amumu devient Yordle et mort-vivant. À trancher : Kayle et Morgana (Humaines selon le wiki, Célestes chez nous), Jax (espèce inconnue selon le wiki), Cassiopeia et Ivern (Humains altérés), Shaco (inconnu).
+Espèces relues sur le wiki LoL (Fandom) le 17 décembre : Amumu devient Yordle et mort-vivant. Kayle et Morgana : Humaines et Célestes (17 décembre). À trancher : Jax (espèce inconnue selon le wiki), Cassiopeia et Ivern (Humains altérés), Shaco (inconnu).
 - [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
 - [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
 - [ ] Espèce écrite à la main (`SPECIES` dans le script, une ou deux valeurs par champion) : faire relire par un joueur.
@@ -143,7 +143,7 @@ Pays : présentation officielle de chaque agent, rien à comparer sur le wiki (1
 - [ ] Pays inconnu pour Omen, KAY/O et Vyse ; Clove est non-binaire.
 
 ### Dota 2 (`scripts/fetch-dota2.mjs`)
-- [ ] Genre déduit des pronoms de la biographie : relire. « Aucun » pour Puck, Jakiro, Io, Phoenix et Arc Warden. Bex & Bogg (un duo) est classé « Féminin ».
+- Genre déduit des pronoms de la biographie : gardé tel quel (17 décembre), les joueurs signaleront les erreurs. « Aucun » pour Puck, Jakiro, Io, Phoenix et Arc Warden. Bex & Bogg (un duo) est classé « Féminin ».
 - [ ] Portraits un peu coupés : Lina, Death Prophet.
 
 ### Animal Crossing (`scripts/fetch-animal-crossing.mjs`)
