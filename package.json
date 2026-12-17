@@ -18,7 +18,6 @@
     "data:animal-crossing": "node scripts/fetch-animal-crossing.mjs",
     "data:arknights": "node scripts/fetch-arknights.mjs",
     "data:azurlane": "node scripts/fetch-azurlane.mjs",
-    "data:bleach": "node scripts/fetch-curated.mjs bleach",
     "data:dc": "node scripts/fetch-dc.mjs",
     "data:disney": "node scripts/fetch-curated.mjs disney",
     "data:harry-potter": "node scripts/fetch-curated.mjs harry-potter",
