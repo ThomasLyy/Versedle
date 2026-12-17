@@ -77,7 +77,7 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
 export type Verdict = "correct" | "partial" | "wrong" | "higher" | "lower" | "unknown";
 
 const UNKNOWN = new Set(["Inconnu", "Inconnue", "Unknown"]);
-const isUnknown = (v: Value) => [v].flat().every((x) => UNKNOWN.has(String(x)));
+export const isUnknown = (v: Value) => [v].flat().every((x) => UNKNOWN.has(String(x)));
 
 export function compare(attr: Attribute, guess: Record<string, Value>, answer: Record<string, Value>): Verdict {
   const g = guess[attr.key];
@@ -98,7 +98,7 @@ export function compare(attr: Attribute, guess: Record<string, Value>, answer: R
   return "wrong";
 }
 
-const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" && /^\d/.test(v));
+export const orderable = (v: Value) => typeof v === "number" || (typeof v === "string" && /^\d/.test(v));
 
 // numeric: true → "2.10" > "2.9" ; les dates ISO se trient aussi correctement.
 const order = (a: string | number, b: string | number) =>
