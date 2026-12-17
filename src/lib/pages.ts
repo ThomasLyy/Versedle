@@ -26,6 +26,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: { 
     items: [
       { kind: "feature", fr: "Valeur « Inconnu » pour ta proposition et pour la réponse : la case est verte.", en: "\"Unknown\" for both your guess and the answer: the cell is green." },
       { kind: "update", fr: "One Piece : Haki complétés pour 27 personnages, primes absentes affichées « Aucune », Yamato classé Homme, Marco apparaît à Skypiea.", en: "One Piece: Haki filled in for 27 characters, missing bounties shown as \"None\", Yamato listed as Male, Marco debuts in Sky Island." },
+      { kind: "update", fr: "Dragon Ball : chaque forme a son propre portrait (Super Saiyan, Ultra Instinct, formes de Freezer et de Cell…).", en: "Dragon Ball: every form has its own portrait (Super Saiyan, Ultra Instinct, Frieza and Cell forms…)." },
       { kind: "update", fr: "Naruto : les personnages sans rang sont classés sous Genin, avec flèche.", en: "Naruto: characters without a rank sit below Genin, with an arrow." },
       { kind: "update", fr: "Star Wars : planète natale et espèce corrigées pour 7 personnages (Thrawn, Ventress, Satine…).", en: "Star Wars: homeworld and species fixed for 7 characters (Thrawn, Ventress, Satine…)." },
       { kind: "update", fr: "Gachas : indices qui n'aidaient presque jamais retirés (Collab sauf Summoners War, Augment, 2e éveil, Rénovation, Neural Upgrade).", en: "Gacha games: clues that almost never helped are gone (Collab except Summoners War, Augment, 2nd awakening, Retrofit, Neural Upgrade)." },
