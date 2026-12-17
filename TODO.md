@@ -109,6 +109,7 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] 1re apparition retirée du jeu, gardée dans les données : à remettre ou non.
 
 ### Pokémon
+- Couleur : celle du Pokédex officiel (PokeAPI). Méga-Évolutions et formes régionales corrigées à l'œil quand elles diffèrent de l'espèce (`FORM_COLOR` dans `scripts/fetch-pokemon.mjs`, 60 formes, 17 décembre).
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
 ### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
