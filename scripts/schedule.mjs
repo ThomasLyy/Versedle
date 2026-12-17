@@ -90,7 +90,7 @@ export function duplicateNames(characters) {
 }
 
 // Valeurs hors échelle voulues : elles donnent une case rouge sans flèche.
-const OFF_SCALE_OK = { naruto: ["Nukenin", "Missing-nin", "Aucun", "None"] };
+const OFF_SCALE_OK = { naruto: ["Nukenin", "Missing-nin"] };
 
 /** Valeurs d'une colonne triée (↑↓) qui ne commencent pas par un chiffre ni ne sont « Inconnu » : case rouge sans flèche. */
 export function offScale(attributes, characters, allowed = []) {

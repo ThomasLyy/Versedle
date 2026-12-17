@@ -47,9 +47,10 @@ export function Avatar({ character, size, className = "" }: { character: { name:
   );
 }
 
-function format(value: Value, unit: string | undefined, lang: Locale) {
+function format(value: Value, { unit, zero }: { unit?: string; zero?: string }, lang: Locale) {
   // Une valeur par ligne : « Observation / Armement / Rois » sur une ligne déborde des cases.
   if (Array.isArray(value)) return value.map((v) => <span key={v} className="block">{v}</span>);
+  if (value === 0 && zero) return zero;
   if (typeof value === "number") {
     // compact : « 4,05 Md » au lieu de « 4 048 900 000 », seulement à partir du million (« 1 187 cm » reste lisible).
     const n = value.toLocaleString(lang, { notation: value >= 1e6 ? "compact" : "standard", maximumFractionDigits: 2 });
@@ -138,7 +139,7 @@ export function GuessRows({
                           key={a.key}
                           className="h-[4.5rem] min-w-20 animate-pulse border-4 border-ink bg-surface-2 bg-clip-padding px-2 py-1.5 font-semibold leading-tight text-muted"
                         >
-                          {format(c[a.key], a.unit, lang)}
+                          {format(c[a.key], a, lang)}
                         </td>
                       );
                     }
@@ -148,7 +149,7 @@ export function GuessRows({
                         className={`h-[4.5rem] min-w-20 border-4 border-ink bg-clip-padding px-2 py-1.5 font-semibold leading-tight ${v === "unknown" ? "" : "text-white"} ${VERDICT_STYLE[v]} ${animate ? "reveal" : ""}`}
                         style={{ "--i": i } as React.CSSProperties}
                       >
-                        {format(c[a.key], a.unit, lang)}
+                        {format(c[a.key], a, lang)}
                         {v === "higher" && <span aria-hidden> ↑</span>}
                         {v === "lower" && <span aria-hidden> ↓</span>}
                         <span className="sr-only"> ({t.verdict[v]})</span>

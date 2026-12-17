@@ -1,6 +1,6 @@
 // Naruto et Shippuden. Arc = arc de première apparition (manga), regroupés grossièrement ; gardé dans les données, retiré du jeu.
 // Rang : le plus haut atteint à la fin de Shippuden (avant l'épilogue), d'après Narutopedia. Anbu et jônin spécial comptent comme jônin.
-// Sans rang : « Nukenin » (déserteur), « Aucun » (pas ninja ou hors système), « Inconnu » (le manga ne le dit pas).
+// Sans rang : « 0 · Aucun » (pas ninja ou hors système, classé sous Genin), « Nukenin » (déserteur, hors échelle), « Inconnu » (le manga ne le dit pas).
 // Natures : les cinq de base montrées dans le manga (Narutopedia, hors anime et romans).
 export const franchise = "Naruto";
 export const columns = ["name", "gender", "village", "clan", "rank", "affiliations", "kekkeiGenkai", "natures", "arc"];
@@ -19,7 +19,7 @@ export const EN = {
   "Gaï Maito": "Might Guy", "A (Quatrième Raikage)": "A (Fourth Raikage)", "Zetsu Noir": "Black Zetsu",
   Homme: "Male", Femme: "Female",
   Aucun: "None", Aucune: "None", Inconnu: "Unknown",
-  "1 · Genin": "1 · Genin", "2 · Chûnin": "2 · Chunin", "3 · Jônin": "3 · Jonin", "4 · Kage": "4 · Kage", Nukenin: "Missing-nin",
+  "1 · Genin": "1 · Genin", "2 · Chûnin": "2 · Chunin", "3 · Jônin": "3 · Jonin", "4 · Kage": "4 · Kage", "0 · Aucun": "0 · None", Nukenin: "Missing-nin",
   "Pays du Fer": "Land of Iron",
   "Équipe 7": "Team 7", "Équipe 8": "Team 8", "Équipe 10": "Team 10", "Équipe Gaï": "Team Guy",
   "Équipe Minato": "Team Minato", "Équipe Zabuza": "Team Zabuza", "Équipe Ebisu": "Team Ebisu", "Fratrie du Sable": "Sand Siblings",
@@ -37,7 +37,7 @@ export const ANILIST = {
   "A (Fourth Raikage)": "Raikage", "Yagura Karatachi": "Yagura", Hanzo: "Hanzou", "Hagoromo Otsutsuki": "Hagoromo Ootsutsuki",
 };
 const M = "Homme", F = "Femme", No = ["Aucun"], None = ["Aucune"], Unk = ["Inconnue"];
-const G = "1 · Genin", C = "2 · Chûnin", J = "3 · Jônin", K = "4 · Kage", NK = "Nukenin", NR = "Aucun", UR = "Inconnu";
+const G = "1 · Genin", C = "2 · Chûnin", J = "3 · Jônin", K = "4 · Kage", NK = "Nukenin", NR = "0 · Aucun", UR = "Inconnu";
 const ALL = ["Feu", "Vent", "Foudre", "Terre", "Eau"];
 
 export const rows = [
