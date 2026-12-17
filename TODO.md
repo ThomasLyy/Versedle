@@ -2,17 +2,16 @@
 
 Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée. La vision à plus long terme est dans `ROADMAP.md`.
 
-## Où on en est (15 décembre 2026)
+## Où on en est (17 décembre 2026)
 
 - Le site est en ligne sur `https://versedle.net` (Scaleway, déployé à chaque merge sur `main`).
-- Le SEO est en production : sitemap, robots, hreflang, images de partage, données structurées.
-- Google Analytics est actif depuis le 16 décembre (bandeau cookies, mesure après accord) ; la Search Console est en place.
-- Univers masqués (`HIDDEN` dans `src/games/index.ts`) : Nikke, Bleach.
-- Sortis le 15 décembre : Disney (148), Monster Hunter (211), Harry Potter (171), Terre du Milieu (69).
-- Boutons « Énigmes précédentes » / « Ta collection » sous la bannière et partage retravaillé : en ligne, **pas testés sur téléphone**.
-- Les images des wikis Fandom se téléchargent désormais (`FANDOM_HEADERS` dans `scripts/lib.mjs`, autorisé par le propriétaire). Vérifié le 15 décembre sur les wikis Dragon Ball, LOTR, Nikke, Guilty Gear, Tekken, Street Fighter et SoulCalibur.
+- SEO en production : sitemap, robots, hreflang, images de partage (sans nombre d'univers), données structurées. Google Analytics et Search Console actifs depuis le 16 décembre.
+- Sortis le 16 décembre : succès, comptes, classement du jour, versus, page Soutenir (Ko-fi), encart Nouveautés.
+- Vérifié sur mobile par le propriétaire le 17 décembre : tout est bon (bandeau cookies, boutons sous la bannière, partage, parties).
+- Univers masqué (`HIDDEN` dans `src/games/index.ts`) : Nikke. Bleach supprimé le 17 décembre.
+- Les images des wikis Fandom se téléchargent (`FANDOM_HEADERS` dans `scripts/lib.mjs`, autorisé par le propriétaire).
 
-Pour reprendre : d'abord « Univers demandés » (Tekken, Street Fighter, SoulCalibur), puis « Débloqués par les images Fandom ».
+Pour reprendre : « Univers demandés » (Tekken, Street Fighter, SoulCalibur, puis Final Fantasy et Smash Bros), puis « Débloqués par les images Fandom ».
 
 ## Univers demandés (15 décembre 2026)
 
@@ -45,48 +44,41 @@ Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est co
 
 ## Analytics et référencement
 
-Fait le 16 décembre : Search Console (domaine validé, sitemap envoyé, liée à GA4), propriété GA4 (sans partage, conservation 14 mois), dimensions personnalisées, secret `GA_ID`, mise en ligne. Les mesures supplémentaires (mode, inscriptions, versus, succès) sont sur `feat/succes`.
+Fait le 16 décembre : Search Console, propriété GA4, dimensions personnalisées, secret `GA_ID`, mise en ligne, mesures des comptes, du versus et des succès.
 
-- [ ] **Événements de jeu absents du « Temps réel »** : `page_view` arrive, mais pas `puzzle_start` ni `puzzle_win` (16 décembre). Le site les envoie bien (vérifié dans le navigateur). À trancher avec F12 → Réseau → filtre `collect` : requête avec `en=puzzle_start` ou pas (bloqueur, protection anti-pistage).
+À vérifier plus tard (décidé le 17 décembre) :
+- [ ] **Événements de jeu absents du « Temps réel »** : `page_view` arrive, mais pas `puzzle_start` ni `puzzle_win`. À trancher avec F12 → Réseau → filtre `collect` : requête avec `en=puzzle_start` ou pas (bloqueur, protection anti-pistage).
 - [ ] **Refus :** cliquer Refuser, jouer, vérifier qu'aucune requête ne part vers `google-analytics.com`.
-- [ ] **Événements clés :** marquer `puzzle_win` (Admin → Événements, une fois reçu), puis `sign_up` après la sortie de `feat/succes`. Pas de valeur monétaire.
+- [ ] **Événements clés :** marquer `puzzle_win` et `sign_up` (Admin → Événements, une fois reçus). Pas de valeur monétaire.
 
-## Connexion Facebook (en attente)
+## Connexion Facebook (de côté)
 
-- [ ] **Vérification d'entreprise Meta** (en tant que particulier, via Meta Business Suite) : obligatoire pour publier l'app en mode Live. L'app est créée et configurée (redirection, URL de confidentialité, icône), en mode Développement.
-- [ ] Ensuite : remettre `FACEBOOK_CLIENT_ID` et `FACEBOOK_CLIENT_SECRET` dans les secrets `production` (valeurs dans la console Meta), puis redéployer.
+Mise de côté le 17 décembre : Google et Discord suffisent peut-être. Si on la reprend :
+- [ ] **Vérification d'entreprise Meta** (en tant que particulier, via Meta Business Suite) : obligatoire pour publier l'app en mode Live. L'app est créée et configurée, en mode Développement.
+- [ ] Ensuite : remettre `FACEBOOK_CLIENT_ID` et `FACEBOOK_CLIENT_SECRET` dans les secrets `production`, puis redéployer.
 
 ## À vérifier en ligne
 
-- [ ] Bandeau cookies sur mobile (pas encore testé ; demande `GA_ID`).
-- [ ] Sur téléphone : les deux boutons sous la bannière (moitié-moitié) et le bouton Partager (feuille de partage native).
-- [ ] Aperçu de partage d'un lien sur Discord, X et WhatsApp : accueil et un univers.
-- [ ] Jouer une partie complète sur chaque univers sur mobile : jour même, puis un jour passé via l'historique. Vérifier stats, série et partage.
+- [ ] Les retours des joueurs (page Avis) : aucun pour l'instant.
 
 ## Identité
 
-- [ ] **Nom Versedle** : vérifier les marques (INPI, EUIPO). À faire vite, le site est déjà en ligne.
+- [x] **Nom Versedle** : aucune marque « Versedle » dans TMview le 17 décembre (INPI, EUIPO, OMPI et la plupart des offices nationaux), ni en recherche exacte ni approchée. Les plus proches : VERSIDLE (USPTO, classe 42, 2022), VERSELE (aliments pour animaux), VERSEDGE (expirée). Repérage, pas un avis juridique. Le suffixe « -dle » vient de Wordle (marque du New York Times) : à garder en tête si on dépose.
+- [ ] Déposer la marque ou non (INPI, classes 9 et 41).
 - [ ] Logo : la favicon « V » (`src/app/icon.svg`) est en place ; décider si elle sert de logo ou s'il en faut un autre.
 
 ## Univers masqués à sortir
 
 Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer dans `changelog` (`src/lib/pages.ts`).
 
-- [x] **Terre du Milieu** (`middle-earth`) : sortie le 15 décembre 2026. Portraits sombres à remplacer un jour : Gil-galad, Bolg, Yazneg.
 - [ ] **Nikke** : 118 portraits sur 214.
-- [ ] **Bleach** : à remplacer ou à supprimer.
+- Terre du Milieu sortie le 15 décembre (portraits sombres à remplacer un jour : Gil-galad, Bolg, Yazneg). Bleach supprimé le 17 décembre.
 
 ## Règles du jeu à trancher
 
-- [ ] Les valeurs « Inconnu / Unknown » donnent une case neutre au lieu de verte. Vérifier que c'est voulu partout :
-  - Arknights: genre, race, nation;
-  - FGO: genre;
-  - GFL: nationalité, sortie;
-  - PGR: groupe sanguin, taille;
-  - Umamusume: dortoir;
-  - Wuwa: faction;
-  - Nikke, ZZZ, Azur Lane.
-- [ ] Colonnes triées (↑↓) avec une valeur hors échelle (texte qui ne commence pas par un chiffre, ex. « - ») : « faux » sans flèche. Vérifier les colonnes Sortie, Patch et Taille.
+- [x] « Inconnu » des deux côtés (l'essai et la réponse) : case verte depuis le 17 décembre. Inconnu d'un seul côté : case neutre, comme avant.
+- [x] Colonnes triées (↑↓) : le build refuse désormais une valeur hors échelle (texte qui ne commence pas par un chiffre), sauf exceptions listées dans `OFF_SCALE_OK` (`scripts/schedule.mjs`). Seule exception : le rang Naruto.
+- [ ] Naruto, rang « Aucun » (8 persos) et « Nukenin » (7) : case rouge sans flèche. Passer « Aucun » en « 0 · Aucun » (sous Genin, avec flèche) ? Garder Nukenin hors échelle ?
 
 ## Données à relire
 
@@ -94,27 +86,22 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 - [ ] Revoir celles de chaque gacha une par une, à partir de la répartition des valeurs (déjà fait pour les univers anime / manga).
 
 ### One Piece (`scripts/data/one-piece.mjs`)
-- [ ] Haki : 42 persos sur 103 en « Inconnu » (case neutre). Compléter ceux qu'on connaît, ou remplacer la catégorie.
-- [ ] Mer d'origine « Inconnue » (vide sur le wiki) : Mihawk, Rayleigh, Yamato, Helmeppo, Koala.
+
+Relu sur le wiki One Piece le 17 décembre (`scripts/review-one-piece.mjs`) : mers, tailles, primes et types de fruit concordent. 27 Haki corrigés d'après la section Haki du wiki, Marco apparaît à Skypiea (ch. 234).
+- [ ] Haki : 16 persos restent « Inconnu », faute de section Haki sur le wiki (Dragon, Corazon, Ivankov, Moria, Reiju, Carrot…).
+- [ ] 1re apparition selon le wiki, à trancher (caméos) : Rayleigh ch. 19 (East Blue, nous Guerre au sommet), Garp ch. 92 (East Blue, nous Water Seven), Barbe Blanche ch. 159 (Alabasta, nous Skypiea).
+- Mer d'origine « Inconnue » : Mihawk, Rayleigh, Yamato, Helmeppo, Koala. Le wiki ne la donne pas non plus.
 - [ ] Persos sans prime affichés « 0 ฿ » (Marines compris) : afficher plutôt « Aucune » ?
 - [ ] Genre de Yamato : Féminin dans les données, alors qu'il se présente comme un homme dans le manga.
 - [ ] Espèces : Urouge « Skypiéen », Wyper « Humain » (Shandia), King « Lunarien ».
-- [ ] 1re apparition :
-  - les anciens persos ont un arc écrit à la main (Marco = Water Seven, alors qu'il apparaît au ch. 234, saga Skypiea) ;
-  - les nouveaux sont calculés depuis le chapitre ;
-  - harmoniser les deux.
-- [ ] Portrait de Kozuki Hiyori : vient de la fiche AniList « Komurasaki ».
+- Portrait de Kozuki Hiyori : fiche AniList « Komurasaki », c'est bien elle (son nom de courtisane).
 
 ### Naruto (`scripts/data/naruto.mjs`)
-- [ ] Rangs :
-  - Anbu et jônin spécial comptés comme jônin ;
-  - « Inconnu » pour Nagato, Konan, Danzo, Killer B, Kushina, Chiyo, Yahiko, Hanzo ;
-  - « Aucun » pour Haku, Jugo, Kimimaro, Tayuya, Mifune, Zetsu Noir, Hagoromo, Kaguya.
+
+Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin spécial comptés comme jônin). Les « Inconnu », « Aucun » et « Nukenin » n'ont pas de rang sur le wiki.
+- [ ] Natures : Narutopedia mélange manga, anime et jeux, la comparaison automatique ne tient pas. 21 persos restent en « Inconnue ».
 - [ ] « Kage » retiré des affiliations de Naruto et Kakashi (Hokage seulement dans l'épilogue).
-- [ ] Natures reprises de Narutopedia : plusieurs valeurs ont changé (Shino, Ino, Choji, Kankuro, Konan, Sai, Kisame, Obito, Kabuto). 21 persos restent en « Inconnue ».
-- [ ] Portraits à contrôler :
-  - A, trouvé par la recherche AniList « Raikage » ;
-  - Zetsu Noir, fiche « Zetsu » (blanc et noir ensemble).
+- [ ] Portraits à contrôler : A (recherche AniList « Raikage ») ; Zetsu Noir (fiche « Zetsu », blanc et noir ensemble).
 - [ ] Genre de Zetsu Noir mis à « Masculin » (vide sur le wiki).
 - [ ] 1re apparition retirée du jeu, gardée dans les données : à remettre ou non.
 
