@@ -156,7 +156,7 @@ const all: GameDef[] = [
       exact("devilFruit", "Fruit du démon", "Devil Fruit"),
       exact("haki", "Haki", "Haki"),
       exact("sea", "Mer d'origine", "Origin"),
-      { key: "bounty", label: { fr: "Prime", en: "Bounty" }, kind: "ordered", unit: "฿" },
+      { key: "bounty", label: { fr: "Prime", en: "Bounty" }, kind: "ordered", unit: "฿", zero: { fr: "Aucune", en: "None" } },
       { key: "height", label: { fr: "Taille", en: "Height" }, kind: "ordered", unit: "cm" },
       { key: "arc", label: { fr: "1re apparition", en: "Debut" }, kind: "ordered" },
     ],

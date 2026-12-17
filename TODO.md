@@ -78,7 +78,7 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 
 - [x] « Inconnu » des deux côtés (l'essai et la réponse) : case verte depuis le 17 décembre. Inconnu d'un seul côté : case neutre, comme avant.
 - [x] Colonnes triées (↑↓) : le build refuse désormais une valeur hors échelle (texte qui ne commence pas par un chiffre), sauf exceptions listées dans `OFF_SCALE_OK` (`scripts/schedule.mjs`). Seule exception : le rang Naruto.
-- [ ] Naruto, rang « Aucun » (8 persos) et « Nukenin » (7) : case rouge sans flèche. Passer « Aucun » en « 0 · Aucun » (sous Genin, avec flèche) ? Garder Nukenin hors échelle ?
+- [x] Naruto : « Aucun » devient « 0 · Aucun », classé sous Genin (17 décembre). « Nukenin » reste hors échelle.
 
 ## Données à relire
 
@@ -89,10 +89,10 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 
 Relu sur le wiki One Piece le 17 décembre (`scripts/review-one-piece.mjs`) : mers, tailles, primes et types de fruit concordent. 27 Haki corrigés d'après la section Haki du wiki, Marco apparaît à Skypiea (ch. 234).
 - [ ] Haki : 16 persos restent « Inconnu », faute de section Haki sur le wiki (Dragon, Corazon, Ivankov, Moria, Reiju, Carrot…).
-- [ ] 1re apparition selon le wiki, à trancher (caméos) : Rayleigh ch. 19 (East Blue, nous Guerre au sommet), Garp ch. 92 (East Blue, nous Water Seven), Barbe Blanche ch. 159 (Alabasta, nous Skypiea).
+- 1re apparition = première vraie apparition, sans caméo ni silhouette (décidé le 17 décembre) : Rayleigh, Garp et Barbe Blanche gardent leur arc.
 - Mer d'origine « Inconnue » : Mihawk, Rayleigh, Yamato, Helmeppo, Koala. Le wiki ne la donne pas non plus.
-- [ ] Persos sans prime affichés « 0 ฿ » (Marines compris) : afficher plutôt « Aucune » ?
-- [ ] Genre de Yamato : Féminin dans les données, alors qu'il se présente comme un homme dans le manga.
+- [x] Persos sans prime affichés « Aucune » (option `zero` de l'indice, la valeur reste 0 pour les flèches).
+- [x] Yamato classé Homme (17 décembre).
 - [ ] Espèces : Urouge « Skypiéen », Wyper « Humain » (Shandia), King « Lunarien ».
 - Portrait de Kozuki Hiyori : fiche AniList « Komurasaki », c'est bien elle (son nom de courtisane).
 
