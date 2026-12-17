@@ -1,6 +1,6 @@
 // JoJo's Bizarre Adventure, parties 1 à 8. À FAIRE CONFIRMER par des connaisseurs (voir TODO.md).
 // Type de Stand : 1er type de l'infobox du Stand sur jojowiki.com (Close / Long / Automatic ; Irrelevant, Bound, Phenomenon → « Particulier »).
-// Nationalité, pouvoir et camp : écrits à la main. Arc = partie (tri ↑/↓).
+// Nationalité : relue sur jojowiki.com (champ « nation ») le 17 décembre 2026. Pouvoir et camp : écrits à la main. Arc = partie (tri ↑/↓).
 export const franchise = "JoJo no Kimyou na Bouken";
 export const columns = ["name", "gender", "nationality", "power", "standType", "side", "arc"];
 export const arcs = [
@@ -61,8 +61,8 @@ export const rows = [
   ["N'Doul", M, EG, S, L, AN, 3],
   ["Oingo", M, EG, S, P, AN, 3],
   ["Boingo", M, EG, S, A, AN, 3],
-  ["Daniel J. D'Arby", M, U, S, C, AN, 3],
-  ["Terence T. D'Arby", M, U, S, C, AN, 3],
+  ["Daniel J. D'Arby", M, US, S, C, AN, 3],
+  ["Terence T. D'Arby", M, US, S, C, AN, 3],
   ["Pet Shop", M, EG, S, C, AN, 3],
   ["Vanilla Ice", M, U, ["Stand", "Vampire"], C, AN, 3],
   ["Josuke Higashikata", M, JP, S, C, AL, 4],
@@ -102,11 +102,11 @@ export const rows = [
   ["Gyro Zeppeli", M, IT, ["Rotation", "Stand"], C, AL, 7],
   ["Lucy Steel", F, US, S, P, AL, 7],
   ["Steven Steel", M, US, NO, N, NE, 7],
-  ["Hot Pants", F, U, S, P, NE, 7],
+  ["Hot Pants", F, US, S, P, NE, 7],
   ["Mountain Tim", M, US, S, P, NE, 7],
   ["Wekapipo", M, IT, ["Rotation"], N, NE, 7],
   ["Sandman", M, US, S, C, AN, 7],
-  ["Ringo Roadagain", M, U, S, C, AN, 7],
+  ["Ringo Roadagain", M, US, S, C, AN, 7],
   ["Diego Brando", M, UK, S, P, AN, 7],
   ["Funny Valentine", M, US, S, C, AN, 7],
   ["Josuke Higashikata (JoJolion)", M, JP, S, C, AL, 8],

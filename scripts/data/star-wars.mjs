@@ -1,4 +1,5 @@
 // Star Wars : les ~100 persos les plus importants des 9 films, de Rogue One, Solo et des séries. Indices écrits à la main.
+// Planète natale, espèce et genre relus sur Wookieepedia (canon) le 17 décembre 2026.
 // Affiliations : une ou deux (indice partiel). Force : côté principal, les deux pour ceux qui ont basculé.
 // 1re apparition : année · œuvre (tri ↑/↓ sur l'année). Les droïdes ont le genre « Aucun ».
 export const debuts = {
@@ -12,7 +13,7 @@ export const debuts = {
 export const EN = {
   Homme: "Male", Femme: "Female", Aucun: "None", Aucune: "None", Inconnu: "Unknown", Inconnue: "Unknown",
   Humain: "Human", Droïde: "Droid", Hutt: "Hutt", Rodien: "Rodian", "Espèce de Yoda": "Yoda's species", Zabrak: "Zabrak",
-  Toydarien: "Toydarian", Neimoidien: "Neimoidian", Kaleesh: "Kaleesh", Dathomirienne: "Dathomirian", Céréen: "Cerean",
+  Toydarien: "Toydarian", Neimoidien: "Neimoidian", Kaleesh: "Kaleesh", Céréen: "Cerean",
   Nautolan: "Nautolan", Duros: "Duros", Lasat: "Lasat", Sullustéen: "Sullustan", Trandoshan: "Trandoshan",
   "Mon Calamari": "Mon Calamari", Ewok: "Ewok", Gungan: "Gungan", Dug: "Dug", Togruta: "Togruta", "Kel Dor": "Kel Dor",
   "Twi'lek": "Twi'lek", Mirialan: "Mirialan", Weequay: "Weequay", Chiss: "Chiss", "Pau'an": "Pau'an",
@@ -72,7 +73,7 @@ export const rows = [
   ["Barriss Offee", "Barriss Offee", F, "Mirialan", [JEDI, REP], "Mirial", LD, "AOTC"],
   ["Bail Organa", "Bail Organa", M, "Humain", [REP, REB], "Alderaan", NO, "AOTC"],
   ["Général Grievous", "General Grievous", M, "Kaleesh", [SEP], "Kalee", NO, "CW03"],
-  ["Asajj Ventress", "Asajj Ventress", F, "Dathomirienne", [SITH, BH], "Dathomir", DK, "CW03"],
+  ["Asajj Ventress", "Asajj Ventress", F, "Zabrak", [SITH, BH], "Dathomir", DK, "CW03"],
   ["Commandant Cody", "Commander Cody", M, "Humain", [REP], "Kamino", NO, "ROTS"],
   ["Capitaine Rex", "Captain Rex", M, "Humain", [REP, REB], "Kamino", NO, "CW"],
   ["Ahsoka Tano", "Ahsoka Tano", F, "Togruta", [JEDI, REP], "Shili", L, "CW"],
@@ -80,7 +81,7 @@ export const rows = [
   ["Hondo Ohnaka", "Hondo Ohnaka", M, "Weequay", [CRIME], "Sriluur", NO, "CW"],
   ["Savage Opress", "Savage Opress", M, "Zabrak", [SITH], "Dathomir", DK, "CW"],
   ["Bo-Katan Kryze", "Bo-Katan Kryze", F, "Humain", [MANDO], "Mandalore", NO, "CW"],
-  ["Satine Kryze", "Satine Kryze", F, "Humain", [MANDO], "Mandalore", NO, "CW"],
+  ["Satine Kryze", "Satine Kryze", F, "Humain", [MANDO], "Kalevala", NO, "CW"],
   ["Saw Gerrera", "Saw Gerrera", M, "Humain", [REB], "Onderon", NO, "CW"],
   ["Hunter", "Hunter", M, "Humain", [REP], "Kamino", NO, "CW"],
   ["Omega", "Omega", F, "Humain", NONE, "Kamino", NO, "TBB"],
@@ -90,7 +91,7 @@ export const rows = [
   ["Sabine Wren", "Sabine Wren", F, "Humain", [REB, MANDO], "Krownest", NO, "REB"],
   ["Zeb Orrelios", "Zeb Orrelios", M, "Lasat", [REB], "Lasan", NO, "REB"],
   ["Chopper", "Chopper", D, "Droïde", [REB], "Inconnue", NO, "REB"],
-  ["Grand Amiral Thrawn", "Grand Admiral Thrawn", M, "Chiss", [EMP], "Csilla", NO, "REB"],
+  ["Grand Amiral Thrawn", "Grand Admiral Thrawn", M, "Chiss", [EMP], "Rentor", NO, "REB"],
   ["Agent Kallus", "Agent Kallus", M, "Humain", [EMP, REB], "Coruscant", NO, "REB"],
   ["Grand Inquisiteur", "Grand Inquisitor", M, "Pau'an", [EMP], "Utapau", DK, "REB"],
   ["Rey", "Rey", F, "Humain", [RES, JEDI], "Jakku", L, "TFA"],
@@ -116,14 +117,14 @@ export const rows = [
   ["L3-37", "L3-37", D, "Droïde", NONE, "Inconnue", NO, "SOLO"],
   ["Din Djarin", "Din Djarin", M, "Humain", [MANDO, BH], "Aq Vetina", NO, "MAND"],
   ["Grogu", "Grogu", M, "Espèce de Yoda", NONE, "Inconnue", L, "MAND"],
-  ["Greef Karga", "Greef Karga", M, "Humain", [BH], "Inconnue", NO, "MAND"],
+  ["Greef Karga", "Greef Karga", M, "Humain", [BH], "Nevarro", NO, "MAND"],
   ["Cara Dune", "Cara Dune", F, "Humain", [REB, NR], "Alderaan", NO, "MAND"],
   ["Moff Gideon", "Moff Gideon", M, "Humain", [EMP], "Inconnue", NO, "MAND"],
   ["IG-11", "IG-11", D, "Droïde", [BH], "Inconnue", NO, "MAND"],
   ["Fennec Shand", "Fennec Shand", F, "Humain", [BH], "Inconnue", NO, "MAND"],
-  ["Morgan Elsbeth", "Morgan Elsbeth", F, "Dathomirienne", [EMP], "Dathomir", NO, "MAND"],
-  ["Luthen Rael", "Luthen Rael", M, "Humain", [REB], "Inconnue", NO, "ANDOR"],
-  ["Dedra Meero", "Dedra Meero", F, "Humain", [EMP], "Inconnue", NO, "ANDOR"],
+  ["Morgan Elsbeth", "Morgan Elsbeth", F, "Humain", [EMP], "Dathomir", NO, "MAND"],
+  ["Luthen Rael", "Luthen Rael", M, "Humain", [REB], "Fondor", NO, "ANDOR"],
+  ["Dedra Meero", "Dedra Meero", F, "Humain", [EMP], "Coruscant", NO, "ANDOR"],
   ["Reva Sevander", "Reva Sevander", F, "Humain", [EMP], "Inconnue", DK, "OWK"],
 ];
 

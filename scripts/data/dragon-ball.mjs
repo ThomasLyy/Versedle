@@ -150,7 +150,7 @@ one("Maître Karin", "Korin", M, "Animal", "Tour de Karin", "7", 1, OLD);
 one("Kamisama", "Kami", M, NA, "Palais de Dieu", "7", 1, OLD);
 one("Mr. Popo", "Mr. Popo", M, U, "Palais de Dieu", "7", 1, UNK);
 // Gang de Pilaf : 1re apparition à partir de Z = début de GT.
-one("Pilaf", "Pilaf", M, U, "Gang de Pilaf", "7", 5, ADULT);
+one("Pilaf", "Pilaf", M, HU, "Gang de Pilaf", "7", 5, ADULT);
 one("Mai", "Mai", F, HU, "Gang de Pilaf", "7", 5, ADULT);
 one("Shu", "Shu", M, "Animal", "Gang de Pilaf", "7", 5, UNK);
 one("Raditz", "Raditz", M, SA, FF, "7", 1, ADULT);
