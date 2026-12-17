@@ -117,6 +117,8 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste.
 
 ### Star Wars (`scripts/fetch-star-wars.mjs`, `scripts/data/star-wars.mjs`)
+
+Planète natale, espèce et genre relus sur Wookieepedia le 17 décembre : Ventress Zabrak, Morgan Elsbeth Humaine, Thrawn de Rentor, Satine de Kalevala, Greef Karga de Nevarro, Luthen de Fondor, Dedra Meero de Coruscant. Restent « Inconnue » faute de source : planète de Finn, Grogu, Moff Gideon, IG-11, Reva, Fennec Shand (« Bordure médiane » seulement) ; espèce de Snoke et Maz Kanata.
 - [ ] 96 persos et tous les indices écrits à la main : faire relire (planètes natales, affiliations, 1re apparition).
 - [ ] Baylan Skoll et Shin Hati retirés : absents du Databank, donc sans portrait.
 - [ ] Les droïdes ont le genre « Aucun ». Anakin et Kylo Ren ont les deux côtés de la Force.
@@ -152,6 +154,8 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
 
 ### Harry Potter (`scripts/data/harry-potter.mjs`)
+
+Vivant/Mort relu sur le wiki le 17 décembre : tout concorde (Kreattur et Croyance meurent peut-être après l'œuvre, gardés Vivants). Les allégeances du wiki listent tous les camps passés, la comparaison automatique des camps ne tient pas. Cas à trancher à la main : Luna et Lee Jordan (Ordre du Phénix ?), Pansy Parkinson (Mangemorts ?), Pius Thicknesse et Mafalda Hopkrik (régime de Voldemort ?).
 - [ ] Camp, Occupation et Vivant/Mort écrits à la main (171 personnages) : faire relire par un fan.
 - [x] Indice Couleur retiré (15 décembre 2026) : trop de valeurs prises de mémoire. Retirés avec lui, faute de les départager : Ronan, Piers Polkiss, Angelina Johnson.
 - [ ] Sang « Inconnu » quand le wiki hésite (« Pure-blood or half-blood ») : Luna, Cho, Rita Skeeter…
@@ -173,6 +177,7 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 Catégories et valeurs posées sans relecture. Pour chacun, valider les catégories, puis relire `scripts/data/<slug>.mjs` ligne par ligne.
 
 - [ ] **Dragon Ball** (`dragon-ball.mjs`)
+  - Races relues sur le wiki Dragon Ball le 17 décembre : tout concorde (Kaïo = « Glind » sur le wiki, « Inconnue » = race sans nom comme celle de Zabon ou Beerus). Pilaf passe en Terrien.
   - **Formes :** une entrée par forme. GT inclus (SSJ4 de Goku et Vegeta, Baby, Dr Myuu, Super C-17, Omega Shenron).
   - **Stade :** rang de la forme chez ce perso dans l'ordre de l'histoire. Il est donc comparé d'un perso à l'autre sans vraie équivalence.
   - **Point de départ :** le jeu commence à Z, l'âge et la 1re apparition sont comptés à partir de là.
@@ -184,6 +189,7 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - **Races :** plusieurs « Inconnue ».
   - **Affiliations :** certaines ont été inventées pour regrouper des persos.
 - [ ] **JoJo** (`jojo.mjs`)
+  - Nationalités relues sur jojowiki.com le 17 décembre : les D'Arby, Hot Pants et Ringo sont américains. À trancher : Straizo (tibétain selon le wiki), Lisa Lisa (inconnue selon le wiki), Holy Kujo (américano-japonaise).
   - Taille abandonnée.
   - Nationalités écrites de mémoire, plusieurs « Inconnue ».
   - Type de Stand ramené à 4 valeurs.
@@ -195,6 +201,7 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Bornes des arcs approximatives.
   - Taille « Inconnue » pour Nana Shimura, Magne, Dr. Garaki et Re-Destro.
 - [ ] **Fairy Tail** (`fairy-tail.mjs`)
+  - Races et guildes relues sur le wiki Fairy Tail le 17 décembre : tout concorde.
   - Rang S : seulement 5 « Oui », catégorie à garder ou non.
   - Familles de magie regroupées à la main.
   - Arcs de 1re apparition donnés de mémoire.
