@@ -5,8 +5,6 @@ import arknights from "./arknights/characters.json" with { type: "json" };
 import arknightsSchedule from "./arknights/schedule.json" with { type: "json" };
 import azurlane from "./azurlane/characters.json" with { type: "json" };
 import azurlaneSchedule from "./azurlane/schedule.json" with { type: "json" };
-import bleach from "./bleach/characters.json" with { type: "json" };
-import bleachSchedule from "./bleach/schedule.json" with { type: "json" };
 import dc from "./dc/characters.json" with { type: "json" };
 import dcSchedule from "./dc/schedule.json" with { type: "json" };
 import disney from "./disney/characters.json" with { type: "json" };
@@ -89,9 +87,9 @@ const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "or
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Univers prêts mais retirés du site : trop de portraits manquants (Nikke, Terre du Milieu) ou à remplacer (Bleach).
+// Univers prêts mais retirés du site : trop de portraits manquants (Nikke).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["bleach", "nikke"]);
+const HIDDEN = new Set(["nikke"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
@@ -251,28 +249,6 @@ const all: GameDef[] = [
     ],
     characters: fairyTail,
     schedule: fairyTailSchedule,
-  },
-  {
-    slug: "bleach",
-    categories: ["anime-manga"],
-    accent: "#8ec5ff",
-    featured: ["Ichigo Kurosaki", "Rukia Kuchiki", "Byakuya Kuchiki", "Sosuke Aizen", "Kenpachi Zaraki"],
-    title: "Bleach",
-    description: {
-      fr: "Trouve le personnage Bleach du jour : Shinigami, Arrancar, Quincy et compagnie.",
-      en: "Find today's Bleach character: Soul Reapers, Arrancar, Quincies and more.",
-    },
-    attributes: [
-      exact("gender", "Genre", "Gender"),
-      exact("species", "Espèce", "Species"),
-      exact("affiliation", "Affiliation", "Affiliation"),
-      exact("rank", "Rang", "Rank"),
-      exact("division", "Division", "Division"),
-      exact("bankai", "Bankai", "Bankai"),
-      { key: "arc", label: { fr: "1re apparition", en: "Debut" }, kind: "ordered" },
-    ],
-    characters: bleach,
-    schedule: bleachSchedule,
   },
   {
     slug: "genshin",
