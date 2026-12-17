@@ -24,6 +24,11 @@ const EGG_GROUPS = {
   dragon: ["Draconique", "Dragon"], "no-eggs": ["Non découvert", "Undiscovered"],
 };
 const NONE = l("Aucun", "None");
+// Méga-Évolutions et formes régionales : PokeAPI leur donne la couleur de l'espèce. Teinte dominante relevée à l'œil
+// sur le portrait quand elle diffère (17 décembre 2026), clé = nom anglais.
+const FORM_COLOR = {
+  "Mega Charizard X": "black", "Alolan Rattata": "black", "Alolan Raticate": "black", "Alolan Sandshrew": "white", "Alolan Sandslash": "blue", "Alolan Vulpix": "white", "Alolan Ninetales": "white", "Alolan Meowth": "gray", "Galarian Meowth": "brown", "Alolan Persian": "gray", "Hisuian Growlithe": "red", "Hisuian Arcanine": "gray", "Mega Victreebel": "yellow", "Alolan Geodude": "gray", "Alolan Graveler": "gray", "Alolan Golem": "gray", "Galarian Ponyta": "white", "Galarian Rapidash": "white", "Alolan Grimer": "green", "Alolan Muk": "green", "Hisuian Electrode": "brown", "Alolan Marowak": "black", "Galarian Weezing": "gray", "Galarian Mr. Mime": "white", "Paldean Tauros (Combat Breed)": "black", "Paldean Tauros (Blaze Breed)": "black", "Paldean Tauros (Aqua Breed)": "black", "Galarian Articuno": "purple", "Galarian Zapdos": "red", "Galarian Moltres": "black", "Paldean Wooper": "brown", "Galarian Slowking": "purple", "Hisuian Qwilfish": "black", "Hisuian Sneasel": "purple", "Galarian Corsola": "white", "Mega Skarmory": "yellow", "Galarian Zigzagoon": "black", "Galarian Linoone": "black", "Mega Altaria": "white", "Mega Chimecho": "yellow", "Mega Absol Z": "black", "Mega Salamence": "red", "Mega Latias": "purple", "Mega Latios": "purple", "Mega Heatran": "red", "Mega Audino": "white", "Mega Scolipede": "purple", "Galarian Darumaka": "white", "Standard Galarian Darmanitan": "white", "Hisuian Zorua": "white", "Hisuian Zoroark": "white", "Mega Eelektross": "white", "Galarian Stunfisk": "green", "Hisuian Braviary": "white", "Mega Floette": "black", "Mega Meowstic": "white", "Mega Dragalge": "red", "Mega Zygarde": "black", "Mega Drampa": "gray", "Mega Zeraora": "black",
+};
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 
 const generations = new Map();
@@ -93,7 +98,7 @@ const characters = species
   })
   .map((s) => ({
     name: s.name, type1: s.type1, type2: s.type2, generation: s.generation,
-    color: s.color, eggGroups: s.eggGroups, stage: stage(s), height: s.height, weight: s.weight, image: s.image,
+    color: FORM_COLOR[s.name.en] ? l(...COLORS[FORM_COLOR[s.name.en]]) : s.color, eggGroups: s.eggGroups, stage: stage(s), height: s.height, weight: s.weight, image: s.image,
   }));
 
 await save("pokemon", characters);
