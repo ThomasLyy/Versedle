@@ -28,6 +28,32 @@ const SPECIES = {
   Symbiote: ["Symbiote", "Symbiote"], Atlantean: ["Atlante", "Atlantean"], Animal: ["Animal", "Animal"], Gorilla: ["Animal", "Animal"],
 };
 
+// Cheveux regroupés en grandes teintes ; deux teintes (« Brown / White ») donnent une liste (indice partiel).
+const HAIR = {
+  black: ["Noir", "Black"], brown: ["Brun", "Brown"], brownn: ["Brun", "Brown"], blond: ["Blond", "Blond"],
+  "strawberry blond": ["Blond", "Blond"], gold: ["Blond", "Blond"], yellow: ["Blond", "Blond"],
+  red: ["Roux", "Red"], auburn: ["Roux", "Red"], orange: ["Roux", "Red"],
+  white: ["Blanc / Gris", "White / Gray"], silver: ["Blanc / Gris", "White / Gray"], grey: ["Blanc / Gris", "White / Gray"],
+  "no hair": ["Chauve", "Bald"],
+  purple: ["Fantaisie", "Unusual"], pink: ["Fantaisie", "Unusual"], blue: ["Fantaisie", "Unusual"], green: ["Fantaisie", "Unusual"],
+  magenta: ["Fantaisie", "Unusual"], indigo: ["Fantaisie", "Unusual"],
+};
+function hair(text) {
+  if (!text || text === "-") return UNKNOWN;
+  const parts = [...new Map(text.split("/").map((t) => {
+    const h = HAIR[t.trim().toLowerCase()];
+    if (!h) throw new Error(`Couleur de cheveux inconnue : ${text}`);
+    return [h[0], h];
+  })).values()];
+  return parts.length === 1 ? l(...parts[0]) : l(parts.map((h) => h[0]), parts.map((h) => h[1]));
+}
+/** Taille en cm (« 188 cm », « 61.0 meters ») ; 0 ou autre unité = inconnue. */
+function height([, metric]) {
+  const n = parseFloat(metric);
+  const cm = metric.endsWith(" meters") ? n * 100 : metric.endsWith(" cm") ? n : 0;
+  return cm > 0 ? Math.round(cm) : UNKNOWN_F;
+}
+
 /** Équipes [texte cherché, fr, en?] reconnues dans le texte d'affiliation (y compris les anciennes : « formerly … »). */
 export const teamMatcher = (list, extra = {}) => {
   const teams = list.map(([match, fr, en = fr]) => ({ match, fr, en }));
@@ -55,6 +81,8 @@ export function sheets(all, FR, POWERS, SPECIES_FIX = {}) {
       gender: { Male: l("Homme", "Male"), Female: l("Femme", "Female") }[h.appearance.gender] ?? UNKNOWN,
       side: { good: l("Héros", "Hero"), bad: l("Vilain", "Villain"), neutral: l("Neutre", "Neutral") }[h.biography.alignment] ?? UNKNOWN,
       species: race ? l(...SPECIES[race]) : UNKNOWN_F,
+      height: height(h.appearance.height),
+      hair: hair(h.appearance.hairColor),
       powers: l([...codes].map((c) => POWER_NAMES[c][0]), [...codes].map((c) => POWER_NAMES[c][1])),
       image: h.images.md,
     };

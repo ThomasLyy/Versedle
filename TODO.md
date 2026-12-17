@@ -114,7 +114,7 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 
 ### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
 
-Espèces écrites à la main relues le 17 décembre : rien de faux repéré. Pouvoirs : catégories choisies par nous, pas de source pour les comparer.
+Indices Cheveux et Taille ajoutés le 17 décembre (superhero-api) ; taille inconnue pour 37 persos DC sur 161. Espèces écrites à la main relues le 17 décembre : rien de faux repéré. Pouvoirs : catégories choisies par nous, pas de source pour les comparer.
 - [ ] Pouvoirs écrits à la main (`scripts/data/comics-powers.mjs`, 1 ou 2 catégories par perso) : faire relire. Les persos absents de la liste sont retirés (19 Marvel trop obscurs, 3 DC).
 - [ ] Espèce complétée à la main quand la source la laisse vide (`scripts/data/comics-species.mjs`) : faire relire.
 - [ ] Équipes « Aucune » pour un tiers des persos.
