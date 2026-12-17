@@ -38,7 +38,7 @@ Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est co
 
 ## Débloqués par les images Fandom
 
-- [ ] **Dragon Ball :** décommenter `IMAGE_WIKI` dans `scripts/data/dragon-ball.mjs` et relancer : les 47 portraits par forme sont déjà choisis.
+- [x] **Dragon Ball :** un portrait par forme, depuis le wiki (17 décembre). Kami, Shu et Super C-17 ont aussi le leur.
 - [ ] **Guilty Gear :** ajouter les 9 persos absents faute de portrait (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah) avec les images du wiki `guiltygear`.
 - [ ] **Nikke :** compléter les 96 portraits manquants (`scripts/fetch-nikke.mjs`, wiki Fandom), puis le sortir de `HIDDEN`.
 
@@ -224,10 +224,6 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
 
 ## Portraits
 
-- [ ] **Dragon Ball, une image par forme :**
-  - Les 47 fichiers sont choisis (`IMAGES` dans `dragon-ball.mjs`), mais le wiki répond 403 aux téléchargements par script.
-  - En attendant, les portraits viennent d'AniList : Trunks et Trunks du futur ont le même, toutes les formes d'un perso aussi.
-  - Kami, Shu et Super C-17 n'ont pas de portrait.
 - [ ] **Punishing: Gray Raven :** 1 sur 86, BLACK★ROCK SHOOTER.
 
 ### Illustrations manquantes des univers envisagés
