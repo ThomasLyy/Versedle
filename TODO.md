@@ -64,7 +64,7 @@ Mise de côté le 17 décembre : Google et Discord suffisent peut-être. Si on l
 ## Identité
 
 - [x] **Nom Versedle** : aucune marque « Versedle » dans TMview le 17 décembre (INPI, EUIPO, OMPI et la plupart des offices nationaux), ni en recherche exacte ni approchée. Les plus proches : VERSIDLE (USPTO, classe 42, 2022), VERSELE (aliments pour animaux), VERSEDGE (expirée). Repérage, pas un avis juridique. Le suffixe « -dle » vient de Wordle (marque du New York Times) : à garder en tête si on dépose.
-- [ ] Déposer la marque ou non (INPI, classes 9 et 41).
+- Dépôt de marque : abandonné (17 décembre), trop cher pour l'instant.
 - [ ] Logo : la favicon « V » (`src/app/icon.svg`) est en place ; décider si elle sert de logo ou s'il en faut un autre.
 
 ## Univers masqués à sortir
@@ -83,7 +83,9 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 ## Données à relire
 
 ### Catégories d'indices
-Répartition des valeurs des gachas (17 décembre). Colonnes qui n'aident presque jamais, à garder ou non : Collab (« Aucune » pour 96 à 99 % des persos, sauf Summoners War 66 %), HI3 Augment (« Non » 94 %), Summoners War 2e éveil (92 %), Azur Lane Rétrofit (88 %), GFL Neural Upgrade (82 %), Umamusume rareté (« 3 » 84 %).
+Répartition des valeurs des gachas (17 décembre). Retirées du jeu car elles n'aidaient presque jamais : Collab (Genshin, HSR, WuWa, Arknights, HI3 ; gardée pour Summoners War), HI3 Augment, Summoners War 2e éveil, Azur Lane Rétrofit, GFL Neural Upgrade. Les scripts `data:*` produisent encore ces valeurs, sans effet.
+- [ ] Azur Lane : 471 persos sur 895 ont les mêmes indices qu'un autre (jumeaux, jamais tirés). Ajouter un indice ?
+- [ ] Umamusume : rareté « 3 » pour 84 % des persos, à garder ou non.
 - [ ] Revoir celles de chaque gacha une par une, à partir de la répartition des valeurs (déjà fait pour les univers anime / manga).
 
 ### One Piece (`scripts/data/one-piece.mjs`)
@@ -177,7 +179,7 @@ Vivant/Mort relu sur le wiki le 17 décembre : tout concorde (Kreattur et Croyan
 
 ### Overwatch (`scripts/fetch-overwatch.mjs`)
 
-Origines relues sur les fiches officielles (OverFast) le 17 décembre : tout concorde. À trancher : Domina (fiche : Londres, puis Inde ; Inde chez nous).
+Origines relues sur les fiches officielles (OverFast) le 17 décembre : tout concorde. Domina : Inde (décidé le 17 décembre).
 - [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
 - [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
 - [ ] Pas d'année de sortie : l'API n'en donne pas.
