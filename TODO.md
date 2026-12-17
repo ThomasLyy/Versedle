@@ -64,7 +64,7 @@ Mise de côté le 17 décembre : Google et Discord suffisent peut-être. Si on l
 ## Identité
 
 - [x] **Nom Versedle** : aucune marque « Versedle » dans TMview le 17 décembre (INPI, EUIPO, OMPI et la plupart des offices nationaux), ni en recherche exacte ni approchée. Les plus proches : VERSIDLE (USPTO, classe 42, 2022), VERSELE (aliments pour animaux), VERSEDGE (expirée). Repérage, pas un avis juridique. Le suffixe « -dle » vient de Wordle (marque du New York Times) : à garder en tête si on dépose.
-- [ ] Déposer la marque ou non (INPI, classes 9 et 41).
+- Dépôt de marque : abandonné (17 décembre), trop cher pour l'instant.
 - [ ] Logo : la favicon « V » (`src/app/icon.svg`) est en place ; décider si elle sert de logo ou s'il en faut un autre.
 
 ## Univers masqués à sortir
@@ -78,21 +78,24 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 
 - [x] « Inconnu » des deux côtés (l'essai et la réponse) : case verte depuis le 17 décembre. Inconnu d'un seul côté : case neutre, comme avant.
 - [x] Colonnes triées (↑↓) : le build refuse désormais une valeur hors échelle (texte qui ne commence pas par un chiffre), sauf exceptions listées dans `OFF_SCALE_OK` (`scripts/schedule.mjs`). Seule exception : le rang Naruto.
-- [ ] Naruto, rang « Aucun » (8 persos) et « Nukenin » (7) : case rouge sans flèche. Passer « Aucun » en « 0 · Aucun » (sous Genin, avec flèche) ? Garder Nukenin hors échelle ?
+- [x] Naruto : « Aucun » devient « 0 · Aucun », classé sous Genin (17 décembre). « Nukenin » reste hors échelle.
 
 ## Données à relire
 
 ### Catégories d'indices
+Répartition des valeurs des gachas (17 décembre). Retirées du jeu car elles n'aidaient presque jamais : Collab (Genshin, HSR, WuWa, Arknights, HI3 ; gardée pour Summoners War), HI3 Augment, Summoners War 2e éveil, Azur Lane Rétrofit, GFL Neural Upgrade. Les scripts `data:*` produisent encore ces valeurs, sans effet.
+- [ ] Azur Lane : 471 persos sur 895 ont les mêmes indices qu'un autre (jumeaux, jamais tirés). Ajouter un indice ?
+- [ ] Umamusume : rareté « 3 » pour 84 % des persos, à garder ou non.
 - [ ] Revoir celles de chaque gacha une par une, à partir de la répartition des valeurs (déjà fait pour les univers anime / manga).
 
 ### One Piece (`scripts/data/one-piece.mjs`)
 
 Relu sur le wiki One Piece le 17 décembre (`scripts/review-one-piece.mjs`) : mers, tailles, primes et types de fruit concordent. 27 Haki corrigés d'après la section Haki du wiki, Marco apparaît à Skypiea (ch. 234).
 - [ ] Haki : 16 persos restent « Inconnu », faute de section Haki sur le wiki (Dragon, Corazon, Ivankov, Moria, Reiju, Carrot…).
-- [ ] 1re apparition selon le wiki, à trancher (caméos) : Rayleigh ch. 19 (East Blue, nous Guerre au sommet), Garp ch. 92 (East Blue, nous Water Seven), Barbe Blanche ch. 159 (Alabasta, nous Skypiea).
+- 1re apparition = première vraie apparition, sans caméo ni silhouette (décidé le 17 décembre) : Rayleigh, Garp et Barbe Blanche gardent leur arc.
 - Mer d'origine « Inconnue » : Mihawk, Rayleigh, Yamato, Helmeppo, Koala. Le wiki ne la donne pas non plus.
-- [ ] Persos sans prime affichés « 0 ฿ » (Marines compris) : afficher plutôt « Aucune » ?
-- [ ] Genre de Yamato : Féminin dans les données, alors qu'il se présente comme un homme dans le manga.
+- [x] Persos sans prime affichés « Aucune » (option `zero` de l'indice, la valeur reste 0 pour les flèches).
+- [x] Yamato classé Homme (17 décembre).
 - [ ] Espèces : Urouge « Skypiéen », Wyper « Humain » (Shandia), King « Lunarien ».
 - Portrait de Kozuki Hiyori : fiche AniList « Komurasaki », c'est bien elle (son nom de courtisane).
 
@@ -109,6 +112,8 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
 ### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
+
+Espèces écrites à la main relues le 17 décembre : rien de faux repéré. Pouvoirs : catégories choisies par nous, pas de source pour les comparer.
 - [ ] Pouvoirs écrits à la main (`scripts/data/comics-powers.mjs`, 1 ou 2 catégories par perso) : faire relire. Les persos absents de la liste sont retirés (19 Marvel trop obscurs, 3 DC).
 - [ ] Espèce complétée à la main quand la source la laisse vide (`scripts/data/comics-species.mjs`) : faire relire.
 - [ ] Équipes « Aucune » pour un tiers des persos.
@@ -117,17 +122,23 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] X-Men = mutants + persos dont la 1re équipe citée est mutante : vérifier la liste.
 
 ### Star Wars (`scripts/fetch-star-wars.mjs`, `scripts/data/star-wars.mjs`)
+
+Planète natale, espèce et genre relus sur Wookieepedia le 17 décembre : Ventress Zabrak, Morgan Elsbeth Humaine, Thrawn de Rentor, Satine de Kalevala, Greef Karga de Nevarro, Luthen de Fondor, Dedra Meero de Coruscant. Restent « Inconnue » faute de source : planète de Finn, Grogu, Moff Gideon, IG-11, Reva, Fennec Shand (« Bordure médiane » seulement) ; espèce de Snoke et Maz Kanata.
 - [ ] 96 persos et tous les indices écrits à la main : faire relire (planètes natales, affiliations, 1re apparition).
 - [ ] Baylan Skoll et Shin Hati retirés : absents du Databank, donc sans portrait.
 - [ ] Les droïdes ont le genre « Aucun ». Anakin et Kylo Ren ont les deux côtés de la Force.
 
 ### League of Legends (`scripts/fetch-lol.mjs`)
+
+Espèces relues sur le wiki LoL (Fandom) le 17 décembre : Amumu devient Yordle et mort-vivant. À trancher : Kayle et Morgana (Humaines selon le wiki, Célestes chez nous), Jax (espèce inconnue selon le wiki), Cassiopeia et Ivern (Humains altérés), Shaco (inconnu).
 - [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
 - [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
 - [ ] Espèce écrite à la main (`SPECIES` dans le script, une ou deux valeurs par champion) : faire relire par un joueur.
 - [ ] 2e région ajoutée à la main pour 21 champions (`EXTRA_REGIONS`) : compléter avec la liste de loldle.
 
 ### Valorant (`scripts/fetch-valorant.mjs`)
+
+Pays : présentation officielle de chaque agent, rien à comparer sur le wiki (17 décembre).
 - [ ] Genre, pays et année de sortie écrits à la main (`AGENTS`) : chaque nouvel agent fait échouer le script tant qu'il n'y est pas.
 - [ ] Pays inconnu pour Omen, KAY/O et Vyse ; Clove est non-binaire.
 
@@ -152,6 +163,8 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] Noms français : Kiranico (Wilds, Rise, World, GU), sinon Mogapedia. Écartés : Apex, Risen, Gardiens, Déviants, collabs.
 
 ### Harry Potter (`scripts/data/harry-potter.mjs`)
+
+Vivant/Mort relu sur le wiki le 17 décembre : tout concorde (Kreattur et Croyance meurent peut-être après l'œuvre, gardés Vivants). Les allégeances du wiki listent tous les camps passés, la comparaison automatique des camps ne tient pas. Cas à trancher à la main : Luna et Lee Jordan (Ordre du Phénix ?), Pansy Parkinson (Mangemorts ?), Pius Thicknesse et Mafalda Hopkrik (régime de Voldemort ?).
 - [ ] Camp, Occupation et Vivant/Mort écrits à la main (171 personnages) : faire relire par un fan.
 - [x] Indice Couleur retiré (15 décembre 2026) : trop de valeurs prises de mémoire. Retirés avec lui, faute de les départager : Ronan, Piers Polkiss, Angelina Johnson.
 - [ ] Sang « Inconnu » quand le wiki hésite (« Pure-blood or half-blood ») : Luna, Cho, Rita Skeeter…
@@ -165,6 +178,8 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] Taille inconnue : Aria, Vernon, Nerville Hammer, Lucy. Origine inconnue pour 11 persos.
 
 ### Overwatch (`scripts/fetch-overwatch.mjs`)
+
+Origines relues sur les fiches officielles (OverFast) le 17 décembre : tout concorde. Domina : Inde (décidé le 17 décembre).
 - [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
 - [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
 - [ ] Pas d'année de sortie : l'API n'en donne pas.
@@ -173,6 +188,7 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 Catégories et valeurs posées sans relecture. Pour chacun, valider les catégories, puis relire `scripts/data/<slug>.mjs` ligne par ligne.
 
 - [ ] **Dragon Ball** (`dragon-ball.mjs`)
+  - Races relues sur le wiki Dragon Ball le 17 décembre : tout concorde (Kaïo = « Glind » sur le wiki, « Inconnue » = race sans nom comme celle de Zabon ou Beerus). Pilaf passe en Terrien.
   - **Formes :** une entrée par forme. GT inclus (SSJ4 de Goku et Vegeta, Baby, Dr Myuu, Super C-17, Omega Shenron).
   - **Stade :** rang de la forme chez ce perso dans l'ordre de l'histoire. Il est donc comparé d'un perso à l'autre sans vraie équivalence.
   - **Point de départ :** le jeu commence à Z, l'âge et la 1re apparition sont comptés à partir de là.
@@ -184,17 +200,20 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - **Races :** plusieurs « Inconnue ».
   - **Affiliations :** certaines ont été inventées pour regrouper des persos.
 - [ ] **JoJo** (`jojo.mjs`)
+  - Nationalités relues sur jojowiki.com le 17 décembre : les D'Arby, Hot Pants et Ringo sont américains. À trancher : Straizo (tibétain selon le wiki), Lisa Lisa (inconnue selon le wiki), Holy Kujo (américano-japonaise).
   - Taille abandonnée.
   - Nationalités écrites de mémoire, plusieurs « Inconnue ».
   - Type de Stand ramené à 4 valeurs.
   - Camp de Fugo, Joshu, Wekapipo, Hot Pants et Mountain Tim à confirmer.
   - Partie 9 absente.
 - [ ] **My Hero Academia** (`my-hero-academia.mjs`)
+  - Statut (rôle) et affiliation relus sur le wiki le 17 décembre : tout concorde.
   - Type d'Alter écrit de mémoire.
   - Affiliation « Agence de héros » peu discriminante.
   - Bornes des arcs approximatives.
   - Taille « Inconnue » pour Nana Shimura, Magne, Dr. Garaki et Re-Destro.
 - [ ] **Fairy Tail** (`fairy-tail.mjs`)
+  - Races et guildes relues sur le wiki Fairy Tail le 17 décembre : tout concorde.
   - Rang S : seulement 5 « Oui », catégorie à garder ou non.
   - Familles de magie regroupées à la main.
   - Arcs de 1re apparition donnés de mémoire.

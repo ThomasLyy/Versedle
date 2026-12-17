@@ -64,7 +64,7 @@ const S = {
   brackern: ["Brackern", "Brackern"], creature: ["Créature", "Creature"],
 };
 const SPECIES = {
-  Aatrox: "darkin", Ahri: "vastaya", Akali: "human", Akshan: "human", Alistar: "minotaur", Ambessa: "human", Amumu: "undead",
+  Aatrox: "darkin", Ahri: "vastaya", Akali: "human", Akshan: "human", Alistar: "minotaur", Ambessa: "human", Amumu: ["yordle", "undead"],
   Anivia: "spirit", Annie: "human", Aphelios: "human", Ashe: "human", "Aurelion Sol": "celestial", Aurora: "vastaya", Azir: "ascended",
   Bard: "celestial", "Bel'Veth": "void", Blitzcrank: "golem", Brand: "human", Braum: "human", Briar: "magic", Caitlyn: "human",
   Camille: "cyborg", Cassiopeia: "magic", "Cho'Gath": "void", Corki: "yordle", Darius: "human", Diana: "human", "Dr. Mundo": "chem",

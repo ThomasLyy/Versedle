@@ -153,7 +153,7 @@ export const rows = [
   ["King", M, "Lunarien", BEASTS, Z, [O, A], 1390000000, GL, 613, 10],
   ["Queen", M, H, BEASTS, Z, [O, A], 1320000000, GL, 612, 10],
   ["Jack", M, H, BEASTS, Z, [O, A], 1000000000, GL, 830, 8],
-  ["Yamato", F, H, "Wano", Z, [O, A, R], 0, U, 263, 10],
+  ["Yamato", M, H, "Wano", Z, [O, A, R], 0, U, 263, 10],
   ["Kozuki Oden", M, H, "Wano", No, [O, A, R], U, GL, 382, 10],
   ["Kozuki Momonosuke", M, H, "Wano", Z, [O], 0, GL, 322, 8],
   ["Kozuki Hiyori", F, H, "Wano", No, No, 0, GL, 170, 10],

@@ -10,6 +10,8 @@ export type Attribute = {
   // ordered : nombres ou chaînes triables ("2024-03", "2.10"), avec indice ↑/↓.
   kind: "exact" | "ordered";
   unit?: string;
+  // Texte affiché à la place de 0 (prime « Aucune ») : la valeur reste 0 pour garder les flèches.
+  zero?: Localized<string>;
   // Valeur juste, mais dans cet autre indice de la réponse → « en partie » (type 1 de la proposition = type 2 de la réponse).
   partialWith?: string;
 };
@@ -44,7 +46,7 @@ export type Game = {
   title: string;
   accent: string;
   description: string;
-  attributes: (Omit<Attribute, "label"> & { label: string })[];
+  attributes: (Omit<Attribute, "label" | "zero"> & { label: string; zero?: string })[];
   characters: Character[];
   start: string;
 };
@@ -59,7 +61,7 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
     title: localize(def.title, lang),
     accent: def.accent,
     description: localize(def.description, lang),
-    attributes: def.attributes.map((a) => ({ ...a, label: localize(a.label, lang) })),
+    attributes: def.attributes.map((a) => ({ ...a, label: localize(a.label, lang), zero: a.zero && localize(a.zero, lang) })),
     characters: def.characters.map(
       (c) =>
         ({
