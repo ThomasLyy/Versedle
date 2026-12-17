@@ -21,6 +21,18 @@ export type ChangeKind = keyof typeof changeKinds;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: { kind: ChangeKind; fr: string; en: string }[] }[] = [
   {
+    date: "2026-12-17",
+    title: { fr: "Indices relus sur les wikis", en: "Clues checked against the wikis" },
+    items: [
+      { kind: "feature", fr: "Valeur « Inconnu » pour ta proposition et pour la réponse : la case est verte.", en: "\"Unknown\" for both your guess and the answer: the cell is green." },
+      { kind: "update", fr: "One Piece : Haki complétés pour 27 personnages, primes absentes affichées « Aucune », Yamato classé Homme, Marco apparaît à Skypiea.", en: "One Piece: Haki filled in for 27 characters, missing bounties shown as \"None\", Yamato listed as Male, Marco debuts in Sky Island." },
+      { kind: "update", fr: "Naruto : les personnages sans rang sont classés sous Genin, avec flèche.", en: "Naruto: characters without a rank sit below Genin, with an arrow." },
+      { kind: "update", fr: "Star Wars : planète natale et espèce corrigées pour 7 personnages (Thrawn, Ventress, Satine…).", en: "Star Wars: homeworld and species fixed for 7 characters (Thrawn, Ventress, Satine…)." },
+      { kind: "update", fr: "Gachas : indices qui n'aidaient presque jamais retirés (Collab sauf Summoners War, Augment, 2e éveil, Rénovation, Neural Upgrade).", en: "Gacha games: clues that almost never helped are gone (Collab except Summoners War, Augment, 2nd awakening, Retrofit, Neural Upgrade)." },
+      { kind: "update", fr: "JoJo : 4 nationalités ajoutées (les D'Arby, Hot Pants, Ringo). Dragon Ball : Pilaf est Terrien. League of Legends : Amumu est Yordle et mort-vivant.", en: "JoJo: 4 nationalities added (the D'Arbys, Hot Pants, Ringo). Dragon Ball: Pilaf is an Earthling. League of Legends: Amumu is a Yordle and undead." },
+    ],
+  },
+  {
     date: "2026-12-16",
     title: { fr: "Succès, comptes, classement et versus", en: "Achievements, accounts, leaderboard and versus" },
     items: [
