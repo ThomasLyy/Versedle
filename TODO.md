@@ -83,6 +83,7 @@ Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer
 ## Données à relire
 
 ### Catégories d'indices
+Répartition des valeurs des gachas (17 décembre). Colonnes qui n'aident presque jamais, à garder ou non : Collab (« Aucune » pour 96 à 99 % des persos, sauf Summoners War 66 %), HI3 Augment (« Non » 94 %), Summoners War 2e éveil (92 %), Azur Lane Rétrofit (88 %), GFL Neural Upgrade (82 %), Umamusume rareté (« 3 » 84 %).
 - [ ] Revoir celles de chaque gacha une par une, à partir de la répartition des valeurs (déjà fait pour les univers anime / manga).
 
 ### One Piece (`scripts/data/one-piece.mjs`)
@@ -109,6 +110,8 @@ Rangs relus sur Narutopedia le 17 décembre : tous concordent (Anbu et jônin sp
 - [ ] Groupes d'œufs : 166 Pokémon « Non découvert » (légendaires, bébés). Voir si la catégorie reste utile.
 
 ### Marvel, X-Men et DC (`scripts/fetch-marvel.mjs`, `fetch-dc.mjs`, source superhero-api)
+
+Espèces écrites à la main relues le 17 décembre : rien de faux repéré. Pouvoirs : catégories choisies par nous, pas de source pour les comparer.
 - [ ] Pouvoirs écrits à la main (`scripts/data/comics-powers.mjs`, 1 ou 2 catégories par perso) : faire relire. Les persos absents de la liste sont retirés (19 Marvel trop obscurs, 3 DC).
 - [ ] Espèce complétée à la main quand la source la laisse vide (`scripts/data/comics-species.mjs`) : faire relire.
 - [ ] Équipes « Aucune » pour un tiers des persos.
@@ -124,12 +127,16 @@ Planète natale, espèce et genre relus sur Wookieepedia le 17 décembre : Ventr
 - [ ] Les droïdes ont le genre « Aucun ». Anakin et Kylo Ren ont les deux côtés de la Force.
 
 ### League of Legends (`scripts/fetch-lol.mjs`)
+
+Espèces relues sur le wiki LoL (Fandom) le 17 décembre : Amumu devient Yordle et mort-vivant. À trancher : Kayle et Morgana (Humaines selon le wiki, Célestes chez nous), Jax (espèce inconnue selon le wiki), Cassiopeia et Ivern (Humains altérés), Shaco (inconnu).
 - [ ] Locke et Zaahen absents : trop récents pour Meraki Analytics. Ils reviendront tout seuls au prochain `data:lol` une fois ajoutés à la source.
 - [ ] Genre déduit des pronoms du lore, avec corrections à la main : relire la liste.
 - [ ] Espèce écrite à la main (`SPECIES` dans le script, une ou deux valeurs par champion) : faire relire par un joueur.
 - [ ] 2e région ajoutée à la main pour 21 champions (`EXTRA_REGIONS`) : compléter avec la liste de loldle.
 
 ### Valorant (`scripts/fetch-valorant.mjs`)
+
+Pays : présentation officielle de chaque agent, rien à comparer sur le wiki (17 décembre).
 - [ ] Genre, pays et année de sortie écrits à la main (`AGENTS`) : chaque nouvel agent fait échouer le script tant qu'il n'y est pas.
 - [ ] Pays inconnu pour Omen, KAY/O et Vyse ; Clove est non-binaire.
 
@@ -169,6 +176,8 @@ Vivant/Mort relu sur le wiki le 17 décembre : tout concorde (Kreattur et Croyan
 - [ ] Taille inconnue : Aria, Vernon, Nerville Hammer, Lucy. Origine inconnue pour 11 persos.
 
 ### Overwatch (`scripts/fetch-overwatch.mjs`)
+
+Origines relues sur les fiches officielles (OverFast) le 17 décembre : tout concorde. À trancher : Domina (fiche : Londres, puis Inde ; Inde chez nous).
 - [ ] Traductions françaises des sous-rôles faites à la main : reprendre celles du jeu.
 - [ ] Origine écrite à la main (`ORIGIN`) : inconnue pour Doctrine et Jetpack Cat, Lune pour Winston et Wrecking Ball.
 - [ ] Pas d'année de sortie : l'API n'en donne pas.
@@ -196,6 +205,7 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
   - Camp de Fugo, Joshu, Wekapipo, Hot Pants et Mountain Tim à confirmer.
   - Partie 9 absente.
 - [ ] **My Hero Academia** (`my-hero-academia.mjs`)
+  - Statut (rôle) et affiliation relus sur le wiki le 17 décembre : tout concorde.
   - Type d'Alter écrit de mémoire.
   - Affiliation « Agence de héros » peu discriminante.
   - Bornes des arcs approximatives.
