@@ -26,7 +26,7 @@ Le filtre de l'accueil accepte de nouvelles catégories sans toucher à la page 
 - **Films et séries :** MCU (Marvel au cinéma), Le Seigneur des anneaux, Game of Thrones. Harry Potter écarté : pas de source de portraits assez complète.
 - **Jeux vidéo :** Zelda, Final Fantasy, Smash Bros, Tekken, Street Fighter, SoulCalibur. Pour ces trois jeux de combat, fiches disponibles sur les wikis Fandom, mais pas encore de source d'images autorisée.
 - **Méchants (titre à trouver) :** tueurs et monstres de fiction, toutes œuvres confondues (Freddy Krueger, Ghostface, Hannibal Lecter…).
-- **Anime / Manga :** One Punch Man, Demon Slayer, Jujutsu Kaisen, Hunter × Hunter, Attack on Titan, Bleach (à refaire).
+- **Anime / Manga :** One Punch Man, Demon Slayer, Jujutsu Kaisen, Hunter × Hunter, Attack on Titan.
 - **Comics, dessins animés :** Avatar, Disney.
 
 Pour chaque univers, il faut trouver une source de données fiable et choisir des indices qui permettent de raisonner (CONTRIBUTING.md).
