@@ -44,8 +44,8 @@ export const EN = {
 export const ANILIST = { "Mr. Satan": "Mister Satan", "Super 17": "Super 17", "Dr. Myuu": "Myuu" };
 /** Portrait imposé (nom anglais → fichier du wiki IMAGE_WIKI) : chaque forme a le sien, AniList n'en a qu'un par perso. */
 export const IMAGES = {};
-// Désactivé : le wiki répond 403 aux téléchargements par script (voir TODO.md). Les portraits restent ceux d'AniList.
-// export const IMAGE_WIKI = "https://dragonball.fandom.com/api.php";
+// Portraits du wiki Dragon Ball (Fandom), téléchargés avec FANDOM_HEADERS (scripts/lib.mjs).
+export const IMAGE_WIKI = "https://dragonball.fandom.com/api.php";
 
 const wiki = (file) => file;
 const art = (name) => `Sparking! Zero - ${name} artwork.png`;
@@ -147,12 +147,12 @@ one("Chichi", "Chi-Chi", F, HU, "Famille Son", "7", 1, ADULT);
 one("Gyumao", "Ox-King", M, HU, "Famille Son", "7", 1, ADULT);
 one("Yajirobe", "Yajirobe", M, HU, "Tour de Karin", "7", 1, ADULT);
 one("Maître Karin", "Korin", M, "Animal", "Tour de Karin", "7", 1, OLD);
-one("Kamisama", "Kami", M, NA, "Palais de Dieu", "7", 1, OLD);
+one("Kamisama", "Kami", M, NA, "Palais de Dieu", "7", 1, OLD, wiki("KamiGarlicJuniorSagaNV.png"));
 one("Mr. Popo", "Mr. Popo", M, U, "Palais de Dieu", "7", 1, UNK);
 // Gang de Pilaf : 1re apparition à partir de Z = début de GT.
 one("Pilaf", "Pilaf", M, HU, "Gang de Pilaf", "7", 5, ADULT);
 one("Mai", "Mai", F, HU, "Gang de Pilaf", "7", 5, ADULT);
-one("Shu", "Shu", M, "Animal", "Gang de Pilaf", "7", 5, UNK);
+one("Shu", "Shu", M, "Animal", "Gang de Pilaf", "7", 5, UNK, wiki("ShuS3.png"));
 one("Raditz", "Raditz", M, SA, FF, "7", 1, ADULT);
 one("Nappa", "Nappa", M, SA, FF, "7", 1, ADULT);
 one("Maître Kaïo", "King Kai", M, "Kaïo", "Kaïoshins", "7", 1, ADULT);
@@ -182,7 +182,7 @@ one("Oub", "Uub", M, HU, Z, "7", 4, KID);
 one("Pan", "Pan", F, HY, "Famille Son", "7", 4, KID);
 one("Baby", "Baby", M, "Tuffle", "Machines mutantes", "7", 5, ADULT, art("Baby Vegeta (GT)"));
 one("Dr Myuu", "Dr. Myuu", M, "Mutant", "Machines mutantes", "7", 5, ADULT);
-one("Super C-17", "Super 17", M, AN, RR, "7", 6, ADULT);
+one("Super C-17", "Super 17", M, AN, RR, "7", 6, ADULT, wiki("S17_infobox.PNG"));
 one("Omega Shenron", "Omega Shenron", M, "Dragon", "Dragons maléfiques", "7", 6, UNK, art("Omega Shenron"));
 one("Beerus", "Beerus", M, U, GODS, "7", 7, ADULT);
 one("Whis", "Whis", M, "Ange", GODS, "7", 7, ADULT);
