@@ -29,7 +29,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: { 
       { kind: "update", fr: "Naruto : les personnages sans rang sont classés sous Genin, avec flèche.", en: "Naruto: characters without a rank sit below Genin, with an arrow." },
       { kind: "update", fr: "Star Wars : planète natale et espèce corrigées pour 7 personnages (Thrawn, Ventress, Satine…).", en: "Star Wars: homeworld and species fixed for 7 characters (Thrawn, Ventress, Satine…)." },
       { kind: "update", fr: "Gachas : indices qui n'aidaient presque jamais retirés (Collab sauf Summoners War, Augment, 2e éveil, Rénovation, Neural Upgrade).", en: "Gacha games: clues that almost never helped are gone (Collab except Summoners War, Augment, 2nd awakening, Retrofit, Neural Upgrade)." },
-      { kind: "update", fr: "JoJo : 4 nationalités ajoutées (les D'Arby, Hot Pants, Ringo). Dragon Ball : Pilaf est Terrien. League of Legends : Amumu est Yordle et mort-vivant.", en: "JoJo: 4 nationalities added (the D'Arbys, Hot Pants, Ringo). Dragon Ball: Pilaf is an Earthling. League of Legends: Amumu is a Yordle and undead." },
+      { kind: "update", fr: "JoJo : 4 nationalités ajoutées (les D'Arby, Hot Pants, Ringo). Dragon Ball : Pilaf est Terrien. League of Legends : Amumu est Yordle et mort-vivant, Kayle et Morgana sont Humaines et Célestes.", en: "JoJo: 4 nationalities added (the D'Arbys, Hot Pants, Ringo). Dragon Ball: Pilaf is an Earthling. League of Legends: Amumu is a Yordle and undead, Kayle and Morgana are Human and Celestial." },
     ],
   },
   {
