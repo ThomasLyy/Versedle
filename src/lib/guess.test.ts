@@ -56,7 +56,8 @@ test("parseGuessRequest : refuse les corps douteux", () => {
   }
 });
 
-test("isRankedDay : seulement l'énigme du jour", () => {
+test("isRankedDay : l'énigme du jour, ou celle de demain demandée juste avant minuit", () => {
   assert.equal(isRankedDay("2026-12-15", "2026-12-16"), false);
   assert.equal(isRankedDay("2026-12-16", "2026-12-16"), true);
+  assert.equal(isRankedDay("2026-12-17", "2026-12-16"), true);
 });

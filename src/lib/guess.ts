@@ -7,13 +7,15 @@ export type RankState = "ranked" | "not-signed-in" | "started-signed-out" | "pas
 /** guesses : la liste du serveur, quand elle diffère de celle envoyée (joueur connecté : le serveur fait foi). */
 export type GuessResponse = { rows: Verdict[][]; won: boolean; answer?: string; ranked?: RankState; guesses?: string[] };
 
-const MAX_GUESSES = 500;
+export const MAX_GUESSES = 500;
+/** Longueur maximale d'un id de perso reçu d'un client. */
+export const MAX_ID = 200;
 
 /** Corps de POST /api/guess ; null si douteux. */
 export function parseGuessRequest(body: unknown): GuessRequest | null {
   const { game, day, lang, guesses, reveal } = (body ?? {}) as Record<string, unknown>;
   if (typeof game !== "string" || typeof day !== "string" || !isDay(day) || typeof lang !== "string" || !hasLocale(lang)) return null;
-  if (!Array.isArray(guesses) || guesses.length > MAX_GUESSES || !guesses.every((g) => typeof g === "string" && g.length <= 200)) return null;
+  if (!Array.isArray(guesses) || guesses.length > MAX_GUESSES || !guesses.every((g) => typeof g === "string" && g.length <= MAX_ID)) return null;
   if (new Set(guesses).size !== guesses.length) return null;
   if (reveal !== undefined && typeof reveal !== "boolean") return null;
   return { game, day, lang, guesses, ...(reveal && { reveal }) };
@@ -32,4 +34,6 @@ export function evaluate(game: Game, answerId: string, req: GuessRequest, today:
   return { rows, won, ...((won || canReveal) && { answer: answerId }) };
 }
 
-export const isRankedDay = (day: string, today: string) => day === today;
+/** Énigme du jour, ou celle de demain demandée par une horloge en avance juste avant minuit (puzzle() refuse au-delà de 5 min) :
+ * sans ça, le premier essai d'après minuit ne compterait pas et la partie serait vue comme commencée sans compte. */
+export const isRankedDay = (day: string, today: string) => day >= today;

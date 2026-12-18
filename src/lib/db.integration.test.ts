@@ -186,12 +186,20 @@ test("versus : partie complète à deux, spectateur, salon complet, abandon refu
   assert.equal(typeof end.body.round.answer, "string");
   assert.equal((await call(mods.giveUp.POST, `/api/versus/${code}/give-up`, { code, cookie: a, body: { n: 3, lang: "en" } })).status, 409);
 
-  // Revanche demandée longtemps après (salon inactif depuis plus d'une heure) : le ménage des vieux salons ne doit pas
-  // attendre le salon que la revanche tient verrouillé (sinon la requête ne finit jamais).
+  // Revanche demandée longtemps après (salon inactif depuis plus d'une heure) : le salon verrouillé ne disparaît pas en route.
   await pool.query("update versus_rooms set updated_at = now() - interval '2 hours' where code = $1", [code]);
   const r1 = await call(mods.rematch.POST, `/api/versus/${code}/rematch`, { code, cookie: a, body: {} });
   const r2 = await call(mods.rematch.POST, `/api/versus/${code}/rematch`, { code, cookie: b, body: {} });
   assert.equal(r1.status, 200);
   assert.equal(r2.body.code, r1.body.code);
   assert.notEqual(r1.body.code, code);
+
+  // Adversaire sans nouvelle depuis plus de 60 s : celui qui reste gagne la partie.
+  const left = await call(mods.create.POST, "/api/versus", { body: { slugs: ["pokemon"], bestOf: 5, pseudo: "Alice" } });
+  const code2 = left.body.code as string;
+  await call(mods.join.POST, `/api/versus/${code2}/join`, { code: code2, body: { pseudo: "Bobby", lang: "en" } });
+  await pool.query("update versus_players set last_seen = now() - interval '2 minutes' where code = $1 and seat = 1", [code2]);
+  const alone = await call(mods.state.GET, `/api/versus/${code2}?lang=en`, { code: code2, cookie: left.cookie });
+  assert.equal(alone.body.status, "finished");
+  assert.equal(alone.body.winner, 0);
 });
