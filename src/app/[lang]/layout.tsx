@@ -8,6 +8,7 @@ import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CookieBanner, CookieSettings } from "@/components/cookie-banner";
 import { LangLinks, LangSwitch } from "@/components/lang-switch";
+import { MobileMenu } from "@/components/mobile-menu";
 import { UpdateNotice } from "@/components/update-notice";
 import { dictionaries, hasLocale, locales } from "@/lib/i18n";
 import { changelog, infoPages, pages } from "@/lib/pages";
@@ -52,6 +53,23 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   if (!hasLocale(locale)) notFound();
   const t = dictionaries[locale];
   const nav = "label flex min-h-11 items-center text-muted transition hover:text-brand";
+  const links = (className: string) => (
+    <>
+      <Link href={`/${locale}/games`} className={className}>
+        {t.gamesNav}
+      </Link>
+      <Link href={`/${locale}/collection`} className={className}>
+        {t.collectionNav}
+      </Link>
+      <Link href={`/${locale}/versus`} className={className}>
+        {t.versusNav}
+      </Link>
+      <Link href={`/${locale}/achievements`} className={className}>
+        {t.achievementsNav}
+      </Link>
+      <AccountButton lang={locale} className={className} />
+    </>
+  );
 
   return (
     <html lang={locale} className={`${shoulders.variable} ${barlow.variable} h-full antialiased`}>
@@ -62,24 +80,13 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <Wordmark />
           </Link>
           <div className="flex items-center gap-3 sm:gap-5">
-            <Link href={`/${locale}/games`} className={nav}>
-              {t.gamesNav}
-            </Link>
-            <Link href={`/${locale}/collection`} className={nav}>
-              {t.collectionNav}
-            </Link>
-            <Link href={`/${locale}/versus`} className={`${nav} max-sm:hidden`}>
-              {t.versusNav}
-            </Link>
-            {/* Caché sur mobile : l'en-tête n'a pas la place ; accès par la page Collection et l'annonce de victoire. */}
-            <Link href={`/${locale}/achievements`} className={`${nav} max-sm:hidden`}>
-              {t.achievementsNav}
-            </Link>
-            <AccountButton lang={locale} className={`${nav} max-sm:hidden`} />
+            {/* Sur mobile, les liens passent dans le menu burger : l'en-tête n'a pas la place. */}
+            <div className="flex items-center gap-5 max-sm:hidden">{links(nav)}</div>
             {/* Suspense : usePathname n'est pas connu au prérendu des pages dont le paramètre n'est pas listé (salon versus). */}
             <Suspense fallback={<LangLinks current={locale} rest="" />}>
               <LangSwitch current={locale} />
             </Suspense>
+            <MobileMenu label={t.menu}>{links(nav)}</MobileMenu>
           </div>
         </header>
         {children}
