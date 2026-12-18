@@ -1,4 +1,5 @@
 import { localGame } from "@/lib/answers";
+import { MAX_ID } from "@/lib/guess";
 import { heartbeat, seatOf, settle, view, withRoom } from "@/lib/versus-db";
 import { json } from "@/lib/http";
 import { langOf, readJson, roomContext, tokenOf } from "@/lib/versus-http";
@@ -10,7 +11,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
   const body = await readJson(request);
   const n = body?.n;
   const guess = body?.guess;
-  if (typeof n !== "number" || typeof guess !== "string" || guess.length > 200) return json({ error: "bad request" }, 400);
+  if (typeof n !== "number" || typeof guess !== "string" || guess.length > MAX_ID) return json({ error: "bad request" }, 400);
   const lang = langOf(body?.lang);
   const result = await withRoom(room.pool, room.code, async (c, r) => {
     const seat = await seatOf(c, r.code, tokenOf(request, r.code));

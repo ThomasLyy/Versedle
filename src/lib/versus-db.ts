@@ -70,11 +70,13 @@ export async function snapshot<T>(pool: Pool, code: string, fn: (c: PoolClient) 
 
 /** Signe de vie, écrit au plus toutes les 10 s (garde aussi le salon en vie). Seuil « en ligne » : 15 s, voir view. */
 export async function touch(pool: Pool, code: string, seat: Seat) {
-  const { rowCount } = await pool.query(
-    "update versus_players set last_seen = now() where code = $1 and seat = $2 and last_seen < now() - interval '10 seconds'",
+  await pool.query(
+    `with seen as (
+       update versus_players set last_seen = now() where code = $1 and seat = $2 and last_seen < now() - interval '10 seconds' returning code
+     )
+     update versus_rooms set updated_at = now() where code in (select code from seen)`,
     [code, seat],
   );
-  if (rowCount) await pool.query("update versus_rooms set updated_at = now() where code = $1", [code]);
 }
 
 /** Exécute fn dans une transaction, le salon verrouillé (deux essais simultanés ne peuvent pas décider deux issues). */
@@ -126,34 +128,27 @@ export async function startRound(c: PoolClient, room: Room, n: number, delayMs: 
   );
 }
 
-/** Crée un salon : le créateur prend le siège 0. Supprime au passage les salons abandonnés. */
-export async function createRoom(pool: Pool, slugs: string[], bestOf: BestOf, pseudo: string, userId: string | null) {
-  // skip locked : un salon verrouillé est en cours d'usage (une revanche demandée longtemps après le tient) ; l'attendre
-  // bloquerait la requête qui le tient, pour toujours.
+/** Supprime les salons abandonnés. skip locked : un salon verrouillé est en cours d'usage ; l'attendre pourrait bloquer
+ * la requête qui le tient. */
+export async function pruneRooms(pool: Pool) {
   await pool.query(
     `delete from versus_rooms where code in
        (select code from versus_rooms where updated_at < now() - interval '${ROOM_TTL}' for update skip locked)`,
   );
+}
+
+/** Crée un salon : le créateur prend le siège 0. Une seule requête (salon et siège ensemble), sur la connexion donnée :
+ * la revanche passe celle qui tient déjà le salon verrouillé, sans en prendre une 2e au pool. */
+export async function createRoom(c: Queryable, slugs: string[], bestOf: BestOf, pseudo: string, userId: string | null) {
   const token = newToken();
   for (let tries = 0; tries < 5; tries++) {
     const code = newCode();
-    const client = await pool.connect();
-    try {
-      await client.query("begin");
-      const inserted = await client.query("insert into versus_rooms (code, slugs, best_of) values ($1, $2, $3) on conflict do nothing", [code, slugs, bestOf]);
-      if (!inserted.rowCount) {
-        await client.query("rollback");
-        continue; // code déjà pris : on en tire un autre
-      }
-      await client.query("insert into versus_players (code, seat, token_hash, pseudo, user_id) values ($1, 0, $2, $3, $4)", [code, hashToken(token), pseudo, userId]);
-      await client.query("commit");
-      return { code, token };
-    } catch (e) {
-      await client.query("rollback").catch(() => {});
-      throw e;
-    } finally {
-      client.release();
-    }
+    const { rowCount } = await c.query(
+      `with room as (insert into versus_rooms (code, slugs, best_of) values ($1, $2, $3) on conflict do nothing returning code)
+       insert into versus_players (code, seat, token_hash, pseudo, user_id) select code, 0, $4, $5, $6 from room`,
+      [code, slugs, bestOf, hashToken(token), pseudo, userId],
+    );
+    if (rowCount) return { code, token }; // sinon code déjà pris : on en tire un autre
   }
   throw new Error("no free room code");
 }
@@ -212,7 +207,8 @@ export async function heartbeat(c: PoolClient, room: Room, seat: Seat | null) {
     "select last_seen < now() - make_interval(secs => $3) as stale from versus_players where code = $1 and seat = $2",
     [room.code, seat === 0 ? 1 : 0, TIMEOUT_MS / 1000],
   );
-  if (rows[0]?.stale) await c.query("update versus_rooms set status = 'finished', winner = $2 where code = $1", [room.code, seat]);
+  // status = 'playing' en base : room peut dater d'avant un settle qui vient de finir la partie, son vainqueur reste.
+  if (rows[0]?.stale) await c.query("update versus_rooms set status = 'finished', winner = $2 where code = $1 and status = 'playing'", [room.code, seat]);
 }
 
 /** État du salon vu par un siège : couleurs de l'adversaire, mais ni ses persos ni la réponse avant la fin de la manche. */

@@ -16,7 +16,7 @@ export async function recordRanked(pool: Pool, user: string, req: GuessRequest, 
       [user, req.game, req.day],
     );
     const stored: Stored = rows[0] ?? null;
-    const next = rankedUpdate(stored, req.guesses, false);
+    const next = rankedUpdate(stored, req.guesses);
     // Les couleurs renvoyées sont celles de la liste du serveur, pas de celle envoyée.
     const result = evaluate(p.game, p.answer, { ...req, guesses: next.guesses }, today)!;
     const revealed = next.revealed || (!!req.reveal && !!result.answer && !result.won);
