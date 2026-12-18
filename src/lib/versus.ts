@@ -2,16 +2,17 @@ import { answerId, daysBetween, type Schedule } from "./game.ts";
 import { isValidPseudo } from "./pseudo.ts";
 
 export type Seat = 0 | 1;
-export type BestOf = 5 | 7 | 9;
+export type BestOf = 3 | 5 | 7 | 9;
 /** Un joueur dans une manche. foundAt : ms depuis le début de la manche, s'il a trouvé. */
 export type Side = { attempts: number; foundAt?: number; gaveUp: boolean };
 type RoundResult = { done: false } | { done: true; winner: Seat | null }; // null : manche nulle (deux abandons)
 
 const other = (s: Seat): Seat => (s === 0 ? 1 : 0);
 
-/** Issue d'une manche, dès qu'aucun essai futur ne peut plus la changer.
- * Moins d'essais gagne ; à égalité, le plus rapide (celui qui trouve après l'autre ne peut donc pas renverser une égalité). */
-export function roundResult(sides: [Side, Side]): RoundResult {
+/** Issue d'une manche, dès qu'aucun essai futur ne peut plus la changer. Moins d'essais gagne ; à égalité d'essais,
+ * drawOnTie (réglage du salon) : manche nulle, sinon le plus rapide. Celui qui n'a pas trouvé joue donc jusqu'au même
+ * nombre d'essais que l'autre (manche nulle), ou un de moins (le plus rapide : égaler ne lui servirait à rien). */
+export function roundResult(sides: [Side, Side], drawOnTie: boolean): RoundResult {
   const [a, b] = sides;
   if (a.gaveUp && b.gaveUp) return { done: true, winner: null };
   if (a.gaveUp) return { done: true, winner: 1 };
@@ -20,13 +21,15 @@ export function roundResult(sides: [Side, Side]): RoundResult {
   const bFound = b.foundAt !== undefined;
   if (aFound && bFound) {
     if (a.attempts !== b.attempts) return { done: true, winner: a.attempts < b.attempts ? 0 : 1 };
-    return { done: true, winner: a.foundAt! <= b.foundAt! ? 0 : 1 };
+    return { done: true, winner: drawOnTie ? null : a.foundAt! <= b.foundAt! ? 0 : 1 };
   }
   if (!aFound && !bFound) return { done: false };
   const finder: Seat = aFound ? 0 : 1;
-  // Au mieux, l'autre trouve à son prochain essai : s'il n'a pas strictement moins d'essais, il a perdu.
-  return sides[other(finder)].attempts + 1 >= sides[finder].attempts ? { done: true, winner: finder } : { done: false };
+  return sides[other(finder)].attempts >= triesLeftLimit(sides[finder].attempts, drawOnTie) ? { done: true, winner: finder } : { done: false };
 }
+
+/** Essais auxquels a droit celui qui n'a pas trouvé, quand l'autre a trouvé en `found` essais. */
+export const triesLeftLimit = (found: number, drawOnTie: boolean) => (drawOnTie ? found : found - 1);
 
 /** Vainqueur de la partie : le premier à (bestOf + 1) / 2 manches. */
 export function matchWinner(wins: [number, number], bestOf: BestOf): Seat | null {
@@ -51,16 +54,16 @@ export function newCode(): string {
 }
 
 export const MAX_UNIVERSES = 5;
-export const BEST_OF: BestOf[] = [5, 7, 9];
+export const BEST_OF: BestOf[] = [3, 5, 7, 9];
 
 /** Corps de création d'un salon ; null si douteux. */
-export function parseCreate(body: unknown, slugs: Set<string>): { slugs: string[]; bestOf: BestOf; pseudo: string } | null {
-  const { slugs: chosen, bestOf, pseudo } = (body ?? {}) as Record<string, unknown>;
+export function parseCreate(body: unknown, slugs: Set<string>): { slugs: string[]; bestOf: BestOf; drawOnTie: boolean; pseudo: string } | null {
+  const { slugs: chosen, bestOf, drawOnTie = true, pseudo } = (body ?? {}) as Record<string, unknown>;
   if (!Array.isArray(chosen) || chosen.length < 1 || chosen.length > MAX_UNIVERSES) return null;
   if (!chosen.every((s) => typeof s === "string" && slugs.has(s)) || new Set(chosen).size !== chosen.length) return null;
-  if (!BEST_OF.includes(bestOf as BestOf)) return null;
+  if (!BEST_OF.includes(bestOf as BestOf) || typeof drawOnTie !== "boolean") return null;
   const p = parsePseudo(pseudo);
-  return p ? { slugs: chosen as string[], bestOf: bestOf as BestOf, pseudo: p } : null;
+  return p ? { slugs: chosen as string[], bestOf: bestOf as BestOf, drawOnTie, pseudo: p } : null;
 }
 
 /** Pseudo d'invité : même règle que celui d'un compte. */
