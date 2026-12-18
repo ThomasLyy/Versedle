@@ -9,10 +9,15 @@ export async function GET(request: Request, ctx: RouteContext<"/api/versus/[code
   if (room.error) return room.error;
   const { pool, code } = room;
   const lang = langOf(new URL(request.url).searchParams.get("lang"));
-  const seat = await seatOf(pool, code, tokenOf(request, code));
+  const token = tokenOf(request, code);
+  const read = await snapshot(pool, code, async (c) => {
+    const seat = await seatOf(c, code, token);
+    return { seat, state: await view(c, code, seat, lang) };
+  });
+  if (!read) return json({ error: "not found" }, 404);
+  const { seat } = read;
+  let { state } = read;
   if (seat !== null) await touch(pool, code, seat);
-  let state = await snapshot(pool, code, (c) => view(c, code, seat, lang));
-  if (!state) return json({ error: "not found" }, 404);
   // Adversaire hors ligne (plus de 15 s) : on vérifie sous verrou la règle des 60 s, rarement.
   if (seat !== null && state.status === "playing" && !state.players[seat === 0 ? 1 : 0]?.online) {
     state = (await withRoom(pool, code, async (c, r) => (await heartbeat(c, r, seat), view(c, code, seat, lang)))) ?? state;
