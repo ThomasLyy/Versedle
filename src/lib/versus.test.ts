@@ -7,33 +7,40 @@ const found = (attempts: number, foundAt: number): Side => ({ attempts, foundAt,
 const gaveUp = (attempts = 0): Side => ({ attempts, gaveUp: true });
 
 test("roundResult : pas fini tant que personne n'a trouvé ni abandonné", () => {
-  assert.deepEqual(roundResult([playing(0), playing(0)]), { done: false });
-  assert.deepEqual(roundResult([playing(4), playing(2)]), { done: false });
+  for (const tie of [true, false]) {
+    assert.deepEqual(roundResult([playing(0), playing(0)], tie), { done: false });
+    assert.deepEqual(roundResult([playing(4), playing(2)], tie), { done: false });
+  }
 });
 
-test("roundResult : trouvé, l'autre ne peut plus faire mieux → fini", () => {
-  assert.deepEqual(roundResult([found(3, 9000), playing(3)]), { done: true, winner: 0 });
+test("roundResult, égalité = manche nulle : l'autre joue jusqu'au même nombre d'essais", () => {
+  // A trouve en 3 : B (2 essais) a encore droit à son 3e.
+  assert.deepEqual(roundResult([found(3, 9000), playing(2)], true), { done: false });
+  assert.deepEqual(roundResult([found(3, 9000), playing(3)], true), { done: true, winner: 0 });
+  assert.deepEqual(roundResult([found(3, 9000), found(3, 12000)], true), { done: true, winner: null });
+  assert.deepEqual(roundResult([found(3, 9000), found(2, 12000)], true), { done: true, winner: 1 });
+});
+
+test("roundResult, égalité = le plus rapide : fini dès que l'autre ne peut plus faire strictement mieux", () => {
+  assert.deepEqual(roundResult([found(3, 9000), playing(3)], false), { done: true, winner: 0 });
   // B trouverait au mieux en 3, à égalité, mais forcément après A : A gagne déjà.
-  assert.deepEqual(roundResult([found(3, 9000), playing(2)]), { done: true, winner: 0 });
-});
-
-test("roundResult : trouvé, l'autre peut encore faire mieux → pas fini", () => {
-  assert.deepEqual(roundResult([found(4, 9000), playing(2)]), { done: false });
-  assert.deepEqual(roundResult([playing(1), found(5, 100)]), { done: false });
-});
-
-test("roundResult : les deux ont trouvé → moins d'essais, puis le plus rapide", () => {
-  assert.deepEqual(roundResult([found(4, 1000), found(3, 9000)]), { done: true, winner: 1 });
-  assert.deepEqual(roundResult([found(3, 8000), found(3, 9000)]), { done: true, winner: 0 });
+  assert.deepEqual(roundResult([found(3, 9000), playing(2)], false), { done: true, winner: 0 });
+  assert.deepEqual(roundResult([found(4, 9000), playing(2)], false), { done: false });
+  assert.deepEqual(roundResult([playing(1), found(5, 100)], false), { done: false });
+  assert.deepEqual(roundResult([found(4, 1000), found(3, 9000)], false), { done: true, winner: 1 });
+  assert.deepEqual(roundResult([found(3, 8000), found(3, 9000)], false), { done: true, winner: 0 });
 });
 
 test("roundResult : abandon", () => {
-  assert.deepEqual(roundResult([gaveUp(), playing(0)]), { done: true, winner: 1 });
-  assert.deepEqual(roundResult([found(2, 500), gaveUp(1)]), { done: true, winner: 0 });
-  assert.deepEqual(roundResult([gaveUp(3), gaveUp(2)]), { done: true, winner: null });
+  for (const tie of [true, false]) {
+    assert.deepEqual(roundResult([gaveUp(), playing(0)], tie), { done: true, winner: 1 });
+    assert.deepEqual(roundResult([found(2, 500), gaveUp(1)], tie), { done: true, winner: 0 });
+    assert.deepEqual(roundResult([gaveUp(3), gaveUp(2)], tie), { done: true, winner: null });
+  }
 });
 
 test("matchWinner : premier à (N+1)/2", () => {
+  assert.equal(matchWinner([2, 1], 3), 0);
   assert.equal(matchWinner([3, 1], 5), 0);
   assert.equal(matchWinner([3, 3], 7), null);
   assert.equal(matchWinner([0, 4], 7), 1);
@@ -51,13 +58,16 @@ test("newCode : 8 caractères lisibles, sans 0 O 1 I L", () => {
 
 test("parseCreate : réglages valides, sinon null", () => {
   const slugs = new Set(["a", "b", "c", "d", "e", "f"]);
-  assert.deepEqual(parseCreate({ slugs: ["a", "b"], bestOf: 5, pseudo: "Lydo" }, slugs), { slugs: ["a", "b"], bestOf: 5, pseudo: "Lydo" });
+  assert.deepEqual(parseCreate({ slugs: ["a", "b"], bestOf: 3, drawOnTie: false, pseudo: "Lydo" }, slugs), { slugs: ["a", "b"], bestOf: 3, drawOnTie: false, pseudo: "Lydo" });
+  // Sans réglage (page d'avant la mise à jour) : manche nulle.
+  assert.deepEqual(parseCreate({ slugs: ["a"], bestOf: 5, pseudo: "Lydo" }, slugs), { slugs: ["a"], bestOf: 5, drawOnTie: true, pseudo: "Lydo" });
   for (const bad of [
     { slugs: [], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["a", "b", "c", "d", "e", "f"], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["a", "a"], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["zzz"], bestOf: 5, pseudo: "Lydo" },
-    { slugs: ["a"], bestOf: 3, pseudo: "Lydo" },
+    { slugs: ["a"], bestOf: 4, pseudo: "Lydo" },
+    { slugs: ["a"], bestOf: 5, drawOnTie: "oui", pseudo: "Lydo" },
     { slugs: ["a"], bestOf: 5, pseudo: "ab" },
     null,
   ]) {

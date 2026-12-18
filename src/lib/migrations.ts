@@ -82,6 +82,23 @@ export const migrations: { id: number; sql: string }[] = [
       primary key (user_id, code)
     )`,
   },
+  {
+    id: 6,
+    sql: `alter table versus_rooms add column draw_on_tie boolean not null default false;
+    alter table versus_rounds add column ready boolean[] not null default '{false,false}';
+    create table versus_matches (
+      code text primary key,
+      finished_at timestamptz not null default now(),
+      user0 text not null references "user"(id) on delete cascade,
+      user1 text not null references "user"(id) on delete cascade,
+      pseudo0 text not null,
+      pseudo1 text not null,
+      wins int[] not null,
+      winner int not null
+    );
+    create index versus_matches_user0 on versus_matches (user0, finished_at desc);
+    create index versus_matches_user1 on versus_matches (user1, finished_at desc)`,
+  },
 ];
 
 /** Joue les migrations manquantes, une instance à la fois (verrou consultatif : le conteneur peut démarrer 2 instances). */
