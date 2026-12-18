@@ -10,7 +10,7 @@ import { normalize, suggest, type Game } from "@/lib/game";
 import { track } from "@/lib/analytics";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
-import { BEST_OF, MAX_UNIVERSES, defaultPseudo, type BestOf } from "@/lib/versus";
+import { BEST_OF, MAX_UNIVERSES, defaultPseudo, triesLeftLimit, type BestOf, type Seat } from "@/lib/versus";
 import type { RoundView, VersusState } from "@/lib/versus-db";
 
 export type UniverseCard = { slug: string; title: string; accent: string; image?: string };
@@ -42,12 +42,13 @@ function usePseudo(): [string, (p: string) => void] {
   return [defaultPseudo(typed, data && displayName(data.user), stored), setTyped];
 }
 
-/** Création d'un salon : 1 à 5 univers, Best of 5/7/9, pseudo. */
+/** Création d'un salon : 1 à 5 univers, Best of 3/5/7/9, règle d'égalité, pseudo. */
 export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; lang: Locale }) {
   const t = dictionaries[lang];
   const router = useRouter();
   const [chosen, setChosen] = useState<string[]>([]);
   const [bestOf, setBestOf] = useState<BestOf>(5);
+  const [drawOnTie, setDrawOnTie] = useState(true);
   const [pseudo, setPseudo] = usePseudo();
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
@@ -69,7 +70,7 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
     const r = await fetch("/api/versus", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slugs: chosen, bestOf, pseudo: p }),
+      body: JSON.stringify({ slugs: chosen, bestOf, drawOnTie, pseudo: p }),
     }).catch(() => null);
     if (!r?.ok) {
       setBusy(false);
@@ -122,6 +123,17 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
             <label key={n} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
               <input type="radio" name="bestOf" checked={bestOf === n} onChange={() => setBestOf(n)} className="sr-only" />
               {t.versusBestOfValue(n)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="label mb-2 text-muted">{t.versusTie}</legend>
+        <div className="flex flex-wrap gap-2">
+          {([true, false] as const).map((draw) => (
+            <label key={String(draw)} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
+              <input type="radio" name="drawOnTie" checked={drawOnTie === draw} onChange={() => setDrawOnTie(draw)} className="sr-only" />
+              {draw ? t.versusTieDraw : t.versusTieFastest}
             </label>
           ))}
         </div>
@@ -250,7 +262,7 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   return (
     <div className="flex flex-col gap-6">
       <Scoreboard state={s} lang={lang} />
-      <p className="text-sm text-muted">{s.slugs.map(title).join(" · ")}</p>
+      <p className="text-sm text-muted">{[...s.slugs.map(title), t.versusTieRule(s.drawOnTie)].join(" · ")}</p>
       {s.status === "waiting" ? (
         <Invite code={code} lang={lang} />
       ) : s.status === "finished" ? (
@@ -361,6 +373,40 @@ function RoundSummary({ round, state, lang, game }: { round: RoundView; state: V
   );
 }
 
+/** Récap d'une manche finie : qui l'emporte, puis les essais des deux joueurs, persos compris. */
+function RoundRecap({ round, state, lang, game }: { round: RoundView; state: VersusState; lang: Locale; game: Game | null }) {
+  const t = dictionaries[lang];
+  const me = state.seat ?? 0;
+  const indexById = useMemo(() => new Map(game?.characters.map((c, i) => [c.id, i]) ?? []), [game]);
+  const sides: [Seat, RoundView["mine"] | RoundView["theirs"]][] = [
+    [me, round.mine],
+    [me === 0 ? 1 : 0, round.theirs],
+  ];
+  return (
+    <div className="flex flex-col gap-4">
+      <RoundSummary round={round} state={state} lang={lang} game={game} />
+      {game &&
+        sides.map(([seat, rows]) => {
+          const n = rows.length;
+          const outcome = round.found[seat] ? t.versusSideFound(n) : round.gaveUp[seat] ? t.versusSideGaveUp(n) : t.versusSideMissed(n);
+          return (
+            <section key={seat} className="flex flex-col gap-2">
+              <h3 className="label text-muted">
+                <span dir="auto">{state.players[seat]?.pseudo}</span> · {outcome}
+              </h3>
+              <GuessRows
+                game={game}
+                lang={lang}
+                rows={rows.flatMap((r) => (r.id && indexById.has(r.id) ? [{ index: indexById.get(r.id)!, verdicts: r.verdicts }] : []))}
+                highlight={round.answer === undefined ? undefined : indexById.get(round.answer)}
+              />
+            </section>
+          );
+        })}
+    </div>
+  );
+}
+
 /** Couleurs des essais de l'adversaire, sans ses persos. */
 function OpponentRows({ rows, lang }: { rows: RoundView["theirs"]; lang: Locale }) {
   const t = dictionaries[lang];
@@ -406,8 +452,11 @@ function Playing({
   const inputRef = useRef<HTMLInputElement>(null);
   const startsIn = Math.ceil((Date.parse(round.startsAt) - serverNow) / 1000);
   const me = state.seat!;
-  const found = round.mine.at(-1)?.id === round.answer && !!round.answer;
-  const done = round.ended || round.gaveUp[me] || round.mine.some((r) => r.verdicts.every((v) => v === "correct"));
+  const them: Seat = me === 0 ? 1 : 0;
+  const opponent = state.players[them]?.pseudo ?? "";
+  const done = round.ended || round.gaveUp[me] || round.found[me];
+  // L'un a trouvé : essais auxquels l'autre a encore droit (même nombre, ou un de moins si le plus rapide gagne).
+  const leftFor = (seat: Seat) => Math.max(0, triesLeftLimit(round.found[me] ? round.mine.length : round.theirs.length, state.drawOnTie) - (seat === me ? round.mine.length : round.theirs.length));
 
   const indexById = useMemo(() => new Map(game?.characters.map((c, i) => [c.id, i]) ?? []), [game]);
   const indexByName = useMemo(() => new Map(game?.characters.map((c, i) => [normalize(c.name), i]) ?? []), [game]);
@@ -441,20 +490,33 @@ function Playing({
 
   return (
     <div className="flex flex-col gap-6">
-      {state.last && startsIn > 0 && <RoundSummary round={state.last} state={state} lang={lang} game={lastGame} />}
+      {state.last && startsIn > 0 && <RoundRecap round={state.last} state={state} lang={lang} game={lastGame} />}
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="headline text-3xl">{title(round.slug)}</h2>
         <span className="label text-muted">{t.versusRound(round.n, state.bestOf)}</span>
       </header>
       {startsIn > 0 ? (
-        <p role="status" className="headline text-4xl tabular-nums">
-          {t.versusStartsIn(startsIn)}
-        </p>
+        <div role="status" className="flex flex-wrap items-center gap-4">
+          <p className="headline text-4xl tabular-nums">{t.versusStartsIn(startsIn)}</p>
+          {/* Récap entre deux manches : la suite démarre quand les deux sont prêts (30 s au plus). */}
+          {state.last &&
+            (!round.ready[me] ? (
+              <button type="button" disabled={pending} onClick={() => post("ready", {})} className="btn btn-brand">
+                {t.versusReady}
+              </button>
+            ) : (
+              !round.ready[them] && <p className="text-muted">{t.versusReadyWait(opponent)}</p>
+            ))}
+        </div>
       ) : !game ? (
         <div aria-hidden className="h-16 bg-surface" />
       ) : done ? (
         <p role="status" className="bg-surface px-5 py-4">
-          {found || !round.gaveUp[me] ? t.versusFoundWait : t.versusGaveUpWait}
+          {round.found[me] && !round.ended
+            ? t.versusYouFound(round.mine.length, opponent, leftFor(them))
+            : round.gaveUp[me] && !round.found[me]
+              ? t.versusGaveUpWait
+              : t.versusFoundWait}
         </p>
       ) : (
         <form
@@ -464,6 +526,11 @@ function Playing({
           }}
           className="flex flex-col gap-2"
         >
+          {round.found[them] && (
+            <p role="status" className="border-l-4 border-brand bg-surface px-5 py-3">
+              {t.versusTheyFound(opponent, round.theirs.length, leftFor(me), state.drawOnTie)}
+            </p>
+          )}
           <div className="relative flex gap-2">
             <input
               ref={inputRef}
@@ -540,12 +607,17 @@ function Finished({ state, lang, title }: { state: VersusState; lang: Locale; ti
 
   return (
     <div className="flex flex-col gap-6">
-      {last && <RoundSummary round={last} state={state} lang={lang} game={lastGame} />}
+      {last && <RoundRecap round={last} state={state} lang={lang} game={lastGame} />}
       <section role="status" className="flex flex-col items-center gap-4 border-t-8 border-brand bg-surface px-6 py-8 text-center">
         <p dir="auto" className="headline text-5xl text-balance">
           {state.winner === null ? "" : youWin ? t.versusYouWin : t.versusWinner(state.players[state.winner]?.pseudo ?? "")}
         </p>
         <p className="text-sm text-muted">{last && title(last.slug)}</p>
+        {state.record && state.seat !== null && (
+          <p dir="auto" className="label">
+            {t.versusRecord(state.players[state.seat === 0 ? 1 : 0]?.pseudo ?? "", ...state.record)}
+          </p>
+        )}
         <button onClick={rematch} className="btn btn-brand">
           {state.rematch ? t.versusJoinRematch : t.versusRematch}
         </button>

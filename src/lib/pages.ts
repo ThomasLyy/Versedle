@@ -21,6 +21,17 @@ export type ChangeKind = keyof typeof changeKinds;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: { kind: ChangeKind; fr: string; en: string }[] }[] = [
   {
+    date: "2026-12-18",
+    title: { fr: "Versus : récap des manches et historique", en: "Versus: round recaps and match history" },
+    items: [
+      { kind: "feature", fr: "Quand ton adversaire trouve, tu sais en combien d'essais et combien il t'en reste.", en: "When your opponent finds the character, you see in how many guesses and how many you have left." },
+      { kind: "feature", fr: "Égalité d'essais : au choix à la création du salon, manche nulle ou victoire du plus rapide. Tu peux toujours jouer jusqu'au même nombre d'essais que l'autre quand l'égalité compte.", en: "Same number of guesses: choose when creating the room, drawn round or fastest wins. When a tie counts, you can always play up to as many guesses as your opponent." },
+      { kind: "feature", fr: "Récap de fin de manche avec les essais des deux joueurs, et bouton « Prêt » pour lancer la suite.", en: "End-of-round recap with both players' guesses, and a \"Ready\" button to start the next one." },
+      { kind: "feature", fr: "Nouveau format Best of 3.", en: "New Best of 3 format." },
+      { kind: "feature", fr: "Entre deux joueurs connectés : bilan des affrontements en fin de partie, et historique dans la page compte.", en: "Between two signed-in players: head-to-head record at the end of a game, and match history on the account page." },
+    ],
+  },
+  {
     date: "2026-12-17",
     title: { fr: "Indices relus sur les wikis", en: "Clues checked against the wikis" },
     items: [
@@ -354,6 +365,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "Si tu joues en versus",
           body: [
             "Le versus fonctionne sans compte. Pour faire jouer la partie, nous gardons le pseudo que tu choisis (visible par ton adversaire), tes essais et leur heure, et un cookie propre au salon, strictement nécessaire pour te reconnaître pendant la partie. Le salon et tout son contenu sont effacés après une heure sans activité. Ton navigateur garde seulement le résultat (gagné ou perdu) pour les succès, et le pseudo utilisé, pour le proposer la prochaine fois.",
+            "Si ton adversaire et toi êtes tous les deux connectés à un compte, le résultat de la partie (date, pseudos, score) est gardé pour votre historique d'affrontements, visible de vous deux seulement. Il est effacé si l'un de vous supprime son compte.",
           ],
         },
         {
@@ -411,6 +423,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
           heading: "If you play versus",
           body: [
             "Versus works without an account. To run the game, we keep the username you choose (shown to your opponent), your guesses and their time, and a cookie for that room, strictly needed to recognize you during the game. The room and everything in it are erased after one hour without activity. Your browser only keeps the result (won or lost) for achievements, and the username you used, to suggest it next time.",
+            "If you and your opponent are both signed in, the game's result (date, usernames, score) is kept for your match history, visible only to the two of you. It is erased if either of you deletes their account.",
           ],
         },
         {

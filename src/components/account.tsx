@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { clearLocalPlays } from "@/components/daily";
 import { pushAll } from "@/components/sync";
+import { VersusHistoryPanel } from "@/components/versus-history";
 import { SIGN_UP_METHOD, track } from "@/lib/analytics";
 import { authClient } from "@/lib/auth-client";
 import { dictionaries, type Locale } from "@/lib/i18n";
@@ -211,6 +212,7 @@ export function AccountPanel({ lang }: { lang: Locale }) {
         <span className="label text-muted">{t.signedInAs}</span> <span className="headline text-3xl">{name}</span>
       </p>
       <PseudoForm lang={lang} initial={name} onSaved={() => refetch()} />
+      <VersusHistoryPanel lang={lang} />
       <div className="flex flex-col gap-2">
         <button onClick={signOut} className="btn btn-ghost">
           {t.signOut}

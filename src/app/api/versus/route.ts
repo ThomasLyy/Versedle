@@ -8,7 +8,7 @@ import { readJson, tokenCookie } from "@/lib/versus-http";
 
 const SLUGS = new Set(games.map((g) => g.slug));
 
-/** Crée un salon : POST { slugs, bestOf, pseudo } → { code }, et le cookie du siège 0.
+/** Crée un salon : POST { slugs, bestOf, drawOnTie, pseudo } → { code }, et le cookie du siège 0.
  * shortcut: pas de limite de créations par IP ; ajouter un compteur si des salons vides s'accumulent. */
 export async function POST(request: Request) {
   const pool = db();
@@ -16,6 +16,6 @@ export async function POST(request: Request) {
   const settings = parseCreate(await readJson(request), SLUGS);
   if (!settings) return json({ error: "bad request" }, 400);
   await pruneRooms(pool);
-  const { code, token } = await createRoom(pool, settings.slugs, settings.bestOf, settings.pseudo, await userId(request));
+  const { code, token } = await createRoom(pool, settings.slugs, settings.bestOf, settings.drawOnTie, settings.pseudo, await userId(request));
   return json({ code }, 200, tokenCookie(code, token));
 }
