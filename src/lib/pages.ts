@@ -28,6 +28,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: { 
       { kind: "universe", fr: "Street Fighter, avec 89 combattants, de Ryu à Yasmine.", en: "Street Fighter, with 89 fighters, from Ryu to Yasmine." },
       { kind: "universe", fr: "SoulCalibur, avec 63 combattants, de Soul Edge à SoulCalibur VI.", en: "SoulCalibur, with 63 fighters, from Soul Edge to SoulCalibur VI." },
       { kind: "feature", fr: "Sur mobile, les longs titres d'univers (Umamusume, Summoner's War…) ne sont plus coupés.", en: "On mobile, long universe titles (Umamusume, Summoner's War…) are no longer cut off." },
+      { kind: "feature", fr: "La recherche ignore la ponctuation et les lettres spéciales : « aki » trouve A.K.I., « groh » trouve Grøh.", en: "Search ignores punctuation and special letters: \"aki\" finds A.K.I., \"groh\" finds Grøh." },
     ],
   },
   {
@@ -256,7 +257,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         },
         {
           heading: "Crédits",
-          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
+          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Arc System Works, Bandai Namco, Capcom, Nintendo, Valve, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
         },
       ],
     },
@@ -280,7 +281,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         },
         {
           heading: "Credits",
-          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
+          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Arc System Works, Bandai Namco, Capcom, Nintendo, Valve, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
         },
       ],
     },

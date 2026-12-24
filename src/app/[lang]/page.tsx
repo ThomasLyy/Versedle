@@ -40,7 +40,7 @@ export default async function Home() {
       <section className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col gap-7">
           <p className="label cut-sm w-fit bg-brand px-3 py-1 text-ink">{t.heroTag(games.length)}</p>
-          <h1 className="headline text-7xl sm:text-8xl">
+          <h1 className="headline text-[min(17.5vw,4.5rem)] sm:text-8xl">
             {t.heroLines.map((line, i) => (
               <span key={line} className={`block ${i === t.heroLines.length - 1 ? "text-brand" : ""}`}>
                 {line}

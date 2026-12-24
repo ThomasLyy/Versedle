@@ -14,7 +14,7 @@ export function PageHeader({ eyebrow, title, text, bar = false }: { eyebrow?: st
   return (
     <header className={`flex flex-col gap-3 ${bar ? "border-l-8 border-accent pl-5" : ""}`}>
       {eyebrow && <span className="label text-accent">{eyebrow}</span>}
-      <h1 className="headline text-6xl sm:text-7xl">{title}</h1>
+      <h1 className="headline text-[min(12.5vw,3.75rem)] sm:text-7xl">{title}</h1>
       {text && <p className="max-w-xl text-lg text-muted">{text}</p>}
     </header>
   );

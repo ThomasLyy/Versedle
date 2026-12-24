@@ -210,6 +210,7 @@ test("suggest : préfixe d'abord, puis contenu, limité", () => {
 test("normalize", () => {
   assert.equal(normalize(" Pêchaminus "), "pechaminus");
   assert.equal(normalize("ÉLECTRIK"), "electrik");
+  assert.deepEqual(["Grøh", "A.K.I.", "Chun-Li", "Młynar", "Phœbus", "Große"].map(normalize), ["groh", "aki", "chun li", "mlynar", "phoebus", "grosse"]);
 });
 
 test("twinIds : persos aux indices tous identiques", () => {

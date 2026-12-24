@@ -134,9 +134,9 @@ export const rows = [
   ["Marisa", F, "Italie", 203, X, "Pancrace", 7],
   ["Lily", F, MX, 160, X, "Thunderfoot", 7],
   ["JP", M, U, 191, X, PSYCHO, 7],
-  ["A.K.I.", F, U, U, X, KUNGFU, 7],
+  ["A.K.I.", F, U, 173, X, KUNGFU, 7],
   ["Terry", M, US, 182, "O", "Hakkyokuseiken", 7],
   ["Mai", F, JP, 165, "B", "Ninjutsu", 7],
   ["Arjun", M, "Inde", 207, X, "Yoga", 7],
-  ["Yasmine", F, U, 163, X, "Eskrima", 7],
+  ["Yasmine", F, "Philippines", 163, X, "Eskrima", 7],
 ];

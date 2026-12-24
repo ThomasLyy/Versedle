@@ -17,7 +17,7 @@ export const EN = {
   Japon: "Japan", "États-Unis": "United States", "Corée du Sud": "South Korea", Chine: "China", Russie: "Russia", Irlande: "Ireland",
   "Brésil": "Brazil", Mexique: "Mexico", Australie: "Australia", "Royaume-Uni": "United Kingdom", Allemagne: "Germany", Espagne: "Spain",
   "Suède": "Sweden", Italie: "Italy", Pologne: "Poland", "Thaïlande": "Thailand", "Arabie saoudite": "Saudi Arabia", "Pérou": "Peru",
-  "Karaté": "Karate", Boxe: "Boxing", "Muay-thaï": "Muay Thai", Lutte: "Wrestling", "Style Kazama": "Kazama style",
+  "Karaté": "Karate", "Aïki-jujutsu": "Aiki-jujutsu", Boxe: "Boxing", "Muay-thaï": "Muay Thai", Lutte: "Wrestling", "Style Kazama": "Kazama style",
   "Art de l'assassinat": "Assassination arts", "Combat militaire": "Military combat", "Force brute": "Brute force", Bagarre: "Brawling",
   Exorcisme: "Exorcism", "Mimétisme": "Mimicry", Autodidacte: "Self-taught", Propulseurs: "Thrusters", "Armes et magie": "Weapons and magic",
 };
