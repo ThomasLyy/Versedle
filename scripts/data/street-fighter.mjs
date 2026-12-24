@@ -1,0 +1,142 @@
+// Street Fighter : combattants jouables des épisodes principaux (II, Alpha, III, IV, V, 6), invités compris.
+// Origine, taille, groupe sanguin, style : wiki Fandom « Street Fighter » (texte lu par l'API). Taille : la plus récente.
+// Style regroupé en familles (Chun-Li, Yun, Fei Long… = Kung-fu ; catch et lucha libre = Lutte ; Ryu, Ken et leurs élèves = Ansatsuken).
+// Arc = premier Street Fighter principal où le perso est jouable (Sagat : II, Adon et Birdie : Alpha).
+// Absents : les doubles (Shin Akuma, Violent Ken), les adversaires non jouables du premier jeu, les persos des EX et des croisements.
+// Absente faute de portrait : Tifa Lockhart.
+export const franchise = "Street Fighter";
+export const columns = ["name", "gender", "origin", "height", "blood", "style", "arc"];
+// Troisième valeur : l'année de sortie, pour le tri (« 4 · Street Fighter III » prêterait à confusion).
+export const arcs = [
+  ["Street Fighter", "Street Fighter", 1987],
+  ["Street Fighter II", "Street Fighter II", 1991],
+  ["Street Fighter Alpha", "Street Fighter Alpha", 1995],
+  ["Street Fighter III", "Street Fighter III", 1997],
+  ["Street Fighter IV", "Street Fighter IV", 2008],
+  ["Street Fighter V", "Street Fighter V", 2016],
+  ["Street Fighter 6", "Street Fighter 6", 2023],
+];
+export const EN = {
+  Homme: "Male", Femme: "Female", Aucun: "None", Inconnu: "Unknown", Inconnue: "Unknown",
+  Japon: "Japan", "États-Unis": "United States", Chine: "China", "Brésil": "Brazil", Inde: "India", Russie: "Russia", Espagne: "Spain",
+  "Thaïlande": "Thailand", "Royaume-Uni": "United Kingdom", "Jamaïque": "Jamaica", Mexique: "Mexico", Italie: "Italy", Allemagne: "Germany",
+  "Méditerranée": "Mediterranean", Turquie: "Turkey", "Corée du Sud": "South Korea", "Égypte": "Egypt", "Moyen-Orient": "Middle East",
+  Boxe: "Boxing", "Muay-thaï": "Muay Thai", Lutte: "Wrestling", "Karaté": "Karate", "Jiu-jitsu": "Jiu-jitsu", Pancrace: "Pankration",
+  "Combat militaire": "Military combat", Sauvage: "Feral", Bagarre: "Brawling", "Bâton": "Staff fighting", "Mimétisme": "Mimicry",
+  Autodidacte: "Self-taught", "Tous les styles": "All styles", "Vent et parkour": "Wind and parkour", "Énergie": "Energy",
+};
+
+// Images : wiki SuperCombo (icônes de SF6, SFV et SFIV, illustrations de 3rd Strike et d'Alpha 3).
+export const IMAGE_WIKI = "https://wiki.supercombo.gg/api.php";
+const all = (file, names) => names.map((n) => [n, file.replace("*", n.replaceAll(" ", "_"))]);
+export const IMAGES = {
+  ...Object.fromEntries([
+    ...all("SF6_*_Icon.png", ["A.K.I.", "Akuma", "Alex", "Arjun", "Blanka", "Cammy", "Chun-Li", "Dhalsim", "Ed", "Elena", "Guile", "Ingrid", "JP", "Jamie",
+      "Juri", "Ken", "Kimberly", "Lily", "Luke", "Mai", "Manon", "Marisa", "Rashid", "Ryu", "Sagat", "Terry", "Yasmine", "Zangief"]),
+    ...all("SFV-*_Face.jpg", ["Abigail", "Balrog", "Birdie", "Cody", "Falke", "G", "Gill", "Ibuki", "Kage", "Karin", "Kolin", "Laura", "Lucia", "Menat",
+      "Necalli", "Poison", "Sakura", "Seth", "Urien", "Vega"]),
+    ...all("SSFIV-*_Face.jpg", ["Abel", "Decapre", "Gouken", "Hakan", "Oni", "Rufus"]),
+    ...all("SFV_*_Face.jpg", ["Akira", "Dan", "Oro"]),
+    ...all("3S_*_Art.png", ["Dudley", "Hugo", "Makoto", "Necro", "Q", "Remy", "Sean", "Twelve", "Yun"]),
+    ...all("SFA3_*_Art.png", ["Adon", "Eagle", "Evil Ryu", "Fei Long", "Gen", "Guy", "Juli", "Juni", "Maki", "Rolento", "Sodom"]),
+  ]),
+  "El Fuerte": "SSFIV-ElFuerte_Face.jpg", "C. Viper": "SF6_Cviper_Icon.png", "Dee Jay": "SF6_DeeJay_Icon.png", "E. Honda": "SF6_Ehonda_Icon.png", "M. Bison": "SF6_Mbison_Icon.png",
+  "Charlie Nash": "SFV-Nash_Face.jpg", "F.A.N.G": "SFV-Fang_Face.jpg", "R. Mika": "SFV-RMika_Face.jpg", "Yang": "3S_yang_Art.png",
+  "T. Hawk": "SFA3_T_Hawk_Art.png", "Rose": "SFV-Rose_Portrait.jpg", "Zeku": "SFV-Zeku_(Old)_Portrait.jpg",
+};
+
+const M = "Homme", F = "Femme", U = "Inconnue", X = "Inconnu";
+const JP = "Japon", US = "États-Unis", UK = "Royaume-Uni", HK = "Hong Kong", CN = "Chine", BR = "Brésil", MX = "Mexique", RU = "Russie", DE = "Allemagne";
+const ANSATSU = "Ansatsuken", KUNGFU = "Kung-fu", LUTTE = "Lutte", CQC = "Combat militaire", MUAY = "Muay-thaï", PSYCHO = "Psycho Power", COPY = "Mimétisme";
+
+export const rows = [
+  ["Ryu", M, JP, 175, "O", ANSATSU, 1],
+  ["Ken", M, US, 175, "B", ANSATSU, 1],
+  ["Chun-Li", F, CN, 170, "A", KUNGFU, 2],
+  ["Guile", M, US, 182, "O", CQC, 2],
+  ["Blanka", M, BR, 192, "B", "Sauvage", 2],
+  ["Dhalsim", M, "Inde", 176, "O", "Yoga", 2],
+  ["E. Honda", M, JP, 185, "A", "Sumo", 2],
+  ["Zangief", M, RU, 214, "A", LUTTE, 2],
+  ["Balrog", M, US, 198, "A", "Boxe", 2],
+  ["Vega", M, "Espagne", 186, "O", "Ninjutsu", 2],
+  ["Sagat", M, "Thaïlande", 226, "B", MUAY, 2],
+  ["M. Bison", M, U, 182, "A", PSYCHO, 2],
+  ["Cammy", F, UK, 164, "B", CQC, 2],
+  ["Fei Long", M, HK, 172, "O", KUNGFU, 2],
+  ["Dee Jay", M, "Jamaïque", 184, "AB", "Kickboxing", 2],
+  ["T. Hawk", M, MX, 230, "O", "Thunderfoot", 2],
+  ["Akuma", M, JP, 178, X, ANSATSU, 2],
+  ["Adon", M, "Thaïlande", 182, "B", MUAY, 3],
+  ["Birdie", M, UK, 216, "O", LUTTE, 3],
+  ["Charlie Nash", M, US, 186, "AB", CQC, 3],
+  ["Dan", M, HK, 177, "O", "Saikyo", 3],
+  ["Guy", M, JP, 179, "O", "Ninjutsu", 3],
+  ["Rose", F, "Italie", 178, X, "Soul Power", 3],
+  ["Sodom", M, US, 208, "A", LUTTE, 3],
+  ["Gen", M, CN, 166, "O", KUNGFU, 3],
+  ["Rolento", M, US, 180, "O", CQC, 3],
+  ["Sakura", F, JP, 157, "A", ANSATSU, 3],
+  ["Evil Ryu", M, JP, 175, "O", ANSATSU, 3],
+  ["Karin", F, JP, 160, "B", "Kanzuki-ryu", 3],
+  ["R. Mika", F, JP, 168, "O", LUTTE, 3],
+  ["Cody", M, US, 185, "O", "Bagarre", 3],
+  ["Juli", F, DE, 164, "B", CQC, 3],
+  ["Juni", F, DE, 162, "AB", CQC, 3],
+  ["Eagle", M, UK, 183, "AB", "Bâton", 3],
+  ["Maki", F, JP, 169, "B", "Ninjutsu", 3],
+  ["Ingrid", F, U, 152, X, "Énergie", 3],
+  ["Alex", M, US, 195, "O", LUTTE, 4],
+  ["Dudley", M, UK, 185, "B", "Boxe", 4],
+  ["Elena", F, "Kenya", 186, X, "Capoeira", 4],
+  ["Ibuki", F, JP, 162, "A", "Ninjutsu", 4],
+  ["Necro", M, RU, 174, X, "Autodidacte", 4],
+  ["Oro", M, JP, 161, X, "Senjutsu", 4],
+  ["Sean", M, BR, 175, "O", ANSATSU, 4],
+  ["Yun", M, HK, 173, "B", KUNGFU, 4],
+  ["Yang", M, HK, 173, "B", KUNGFU, 4],
+  ["Hugo", M, DE, 240, X, LUTTE, 4],
+  ["Urien", M, "Méditerranée", 195, X, "Pancrace", 4],
+  ["Gill", M, "Méditerranée", 208, X, "Pancrace", 4],
+  ["Makoto", F, JP, 160, "B", "Karaté", 4],
+  ["Q", X, U, 231, X, X, 4],
+  ["Remy", M, "France", 173, "AB", "Savate", 4],
+  ["Twelve", "Aucun", U, 175, "Aucun", COPY, 4],
+  ["Abel", M, "France", 198, "A", "MMA", 5],
+  ["C. Viper", F, US, 175, "AB", "Gadgets", 5],
+  ["El Fuerte", M, MX, 168, "B", LUTTE, 5],
+  ["Rufus", M, US, 195, "O", KUNGFU, 5],
+  ["Seth", "Aucun", U, 198, X, COPY, 5],
+  ["Gouken", M, JP, 185, X, ANSATSU, 5],
+  ["Juri", F, "Corée du Sud", 165, "AB", "Taekwondo", 5],
+  ["Hakan", M, "Turquie", 190, "O", LUTTE, 5],
+  ["Oni", M, JP, U, X, ANSATSU, 5],
+  ["Poison", F, US, 175, X, "Bagarre", 5],
+  ["Decapre", F, RU, 164, "B", CQC, 5],
+  ["Necalli", M, U, 190, X, "Sauvage", 6],
+  ["Rashid", M, "Moyen-Orient", 178, "A", "Vent et parkour", 6],
+  ["Laura", F, BR, 175, "O", "Jiu-jitsu", 6],
+  ["F.A.N.G", M, U, 212, X, KUNGFU, 6],
+  ["Kolin", F, RU, 168, "AB", "Systema", 6],
+  ["Ed", M, U, 182, X, "Boxe", 6],
+  ["Abigail", M, "Canada", 244, "AB", "Bagarre", 6],
+  ["Menat", F, "Égypte", 163, "O", "Soul Power", 6],
+  ["Zeku", M, JP, 181, "A", "Ninjutsu", 6],
+  ["Falke", F, U, 176, "A", "Bâton", 6],
+  ["G", M, U, 200, X, "Tous les styles", 6],
+  ["Kage", M, U, U, X, ANSATSU, 6],
+  ["Lucia", F, US, 172, "B", "Kenpo", 6],
+  ["Akira", F, JP, 160, "AB", KUNGFU, 6],
+  ["Luke", M, US, 185, "O", "MMA", 6],
+  ["Jamie", M, HK, 174, X, KUNGFU, 7],
+  ["Manon", F, "France", 175, X, "Judo", 7],
+  ["Kimberly", F, US, 168, "O", "Ninjutsu", 7],
+  ["Marisa", F, "Italie", 203, X, "Pancrace", 7],
+  ["Lily", F, MX, 160, X, "Thunderfoot", 7],
+  ["JP", M, U, 191, X, PSYCHO, 7],
+  ["A.K.I.", F, U, 173, X, KUNGFU, 7],
+  ["Terry", M, US, 182, "O", "Hakkyokuseiken", 7],
+  ["Mai", F, JP, 165, "B", "Ninjutsu", 7],
+  ["Arjun", M, "Inde", 207, X, "Yoga", 7],
+  ["Yasmine", F, "Philippines", 163, X, "Eskrima", 7],
+];

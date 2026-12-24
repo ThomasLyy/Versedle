@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
+import { isHolidays, parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
+import { parseGenPick, preferredGen } from "@/lib/gen";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import type { VersusResult } from "@/lib/achievements";
 import { mergePlay, type Entry } from "@/lib/sync";
@@ -15,6 +16,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** Date du jour à Paris, revérifiée chaque seconde (change d'énigme pile à minuit sans recharger) ; null côté serveur. */
 export function useToday() {
   return useSyncExternalStore(everySecond, () => todayKey(), () => null);
+}
+
+/** Bandeau des fêtes, tout en haut du site. */
+export function HolidayBanner({ lang }: { lang: Locale }) {
+  const today = useToday();
+  if (!today || !isHolidays(today)) return null;
+  return <p className="label bg-brand px-5 py-1.5 text-center text-ink">{dictionaries[lang].holidays}</p>;
 }
 
 /** Partie d'un jour, rangée par id (nom anglais) : elle survit au changement de langue et aux mises à jour des données. */
@@ -56,6 +64,29 @@ export function savePlay(slug: string, day: string, play: Play) {
   localStorage.setItem(playKey(slug, day), JSON.stringify(play));
   bump();
   savedListeners.forEach((cb) => cb({ slug, day, play }));
+}
+
+const genKey = (slug: string) => `gen:${slug}`;
+
+/** Retient le palier choisi, daté ; « toutes » (sans gen) est un choix comme un autre. */
+export function saveGen(slug: string, gen?: number) {
+  localStorage.setItem(genKey(slug), JSON.stringify({ day: todayKey(), gen }));
+  bump();
+}
+
+/** Palier d'une énigme : celui de la partie si elle est commencée (absent : toutes, même si un palier est préféré depuis), sinon le préféré. */
+export function loadGen(slug: string, day: string): { gen?: number; started: boolean } {
+  const play = loadPlay(slug, day);
+  if (play.guesses.length || play.revealed) return { gen: play.gen, started: true };
+  let pick = null;
+  try {
+    pick = parseGenPick(localStorage.getItem(genKey(slug)));
+  } catch {}
+  // Dernière énigme jouée le jour même : une partie de l'historique porte un jour ancien, pas celui où elle a été jouée.
+  const last = allLocalPlays()
+    .filter((e) => e.slug === slug && !e.play.late && e.play.guesses.length)
+    .reduce<Entry | null>((a, b) => (a && a.day > b.day ? a : b), null);
+  return { gen: preferredGen(pick, last && { day: last.day, gen: last.play.gen }), started: false };
 }
 
 const PLAY_KEY = /^play:([a-z0-9-]+):(\d{4}-\d{2}-\d{2})$/;
@@ -123,7 +154,7 @@ export function replaceLocalVersus(list: VersusResult[]) {
 /** Déconnexion : rien ne reste sur un appareil partagé (le compte garde tout). */
 export function clearLocalPlays() {
   for (const key of Object.keys(localStorage)) {
-    if (PLAY_KEY.test(key) || key === "achievements:seen" || key === VERSUS_KEY) localStorage.removeItem(key);
+    if (PLAY_KEY.test(key) || key.startsWith("gen:") || key === "achievements:seen" || key === VERSUS_KEY) localStorage.removeItem(key);
   }
   bump();
 }

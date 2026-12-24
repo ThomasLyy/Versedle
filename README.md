@@ -18,12 +18,12 @@ L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (
 | Catégorie | Univers |
 | --- | --- |
 | Anime / Manga | Dragon Ball Z · GT · Super, Fairy Tail, JoJo's Bizarre Adventure, My Hero Academia, Naruto, One Piece, Pokémon |
-| Jeu vidéo | League of Legends, Overwatch, Pokémon, Valorant et tous les gachas |
+| Jeu vidéo | Animal Crossing, Dota 2, Guilty Gear, League of Legends, Monster Hunter, Overwatch, Pokémon, SoulCalibur, Street Fighter, Tekken, Valorant et tous les gachas |
 | Comics | DC Comics, Marvel, X-Men |
 | Films & séries | Star Wars |
-| Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
+| Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Goddess of Victory: Nikke, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
 
-Nikke est prêt mais masqué (`HIDDEN` dans `src/games/index.ts`) : portraits manquants.
+Girls' Frontline est prêt mais masqué (`HIDDEN` dans `src/games/index.ts`) : trop de personnages aux indices identiques.
 
 **Fonctionnalités :**
 - énigmes des jours passés rejouables ;
@@ -66,7 +66,7 @@ npm run build    # vérifie aussi les calendriers
 - Le build échoue s'il reste moins de 60 jours de calendrier.
 
 **Sources :**
-- PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank.
+- PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), Dustloop, Wavu Wiki, SuperCombo, Bandai Namco, OverFast API, superhero-api, Star Wars Databank.
 - Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS.
 - Les wikis Fandom, le wiki miHoYo et JoJo Wiki.
 

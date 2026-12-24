@@ -138,6 +138,18 @@ test("classement : essais comptés par le serveur, égalités, partie commencée
   assert.equal(board.me?.rank, 2);
 });
 
+test("palier de générations : jamais enregistré au classement", { skip }, async () => {
+  const { POST } = await import("../app/api/guess/route.ts");
+  const count = async () => (await pool.query("select count(*)::int as n from ranked")).rows[0].n;
+  const before = await count();
+  const day = mods.game.todayKey();
+  const send = async (gen?: number) =>
+    (await (await POST(new Request("http://localhost/api/guess", { method: "POST", body: JSON.stringify({ game: "pokemon", day, lang: "en", guesses: ["Pikachu"], gen }) }))).json()).ranked;
+  assert.equal(await send(), "not-signed-in");
+  assert.equal(await send(3), "limited"); // décidé avant même de lire la session
+  assert.equal(await count(), before);
+});
+
 test("versus : partie complète, spectateur, salon complet, égalité, prêt, abandon refusé après la fin, revanche, historique", { skip, timeout: 30_000 }, async () => {
   const call = async (handler: (r: Request, ctx: never) => Promise<Response>, path: string, opts: { body?: unknown; cookie?: string; code?: string } = {}) => {
     const res = await handler(
@@ -238,4 +250,20 @@ test("versus : partie complète, spectateur, salon complet, égalité, prêt, ab
   const ready2 = await call(mods.ready.POST, `/api/versus/${code3}/ready`, { code: code3, cookie: tb, body: { n: 2, lang: "en" } });
   assert.ok(startsIn(ready2.body) <= 3000);
   assert.equal((await call(mods.ready.POST, `/api/versus/${code3}/ready`, { code: code3, cookie: tb, body: { n: 1, lang: "en" } })).status, 409);
+
+  // Palier de générations : réponse dans le palier, essai hors palier refusé, revanche au même palier.
+  const tier = await call(mods.create.POST, "/api/versus", { body: { slugs: ["pokemon"], bestOf: 3, pseudo: "Alice", gen: 1 } });
+  const code4 = tier.body.code as string;
+  await call(mods.join.POST, `/api/versus/${code4}/join`, { code: code4, body: { pseudo: "Bobby", lang: "en" } });
+  await pool.query("update versus_rounds set started_at = now() - interval '1 second' where code = $1", [code4]);
+  const answer4 = (await pool.query<{ answer: string }>("select answer from versus_rounds where code = $1", [code4])).rows[0].answer;
+  assert.ok(mods.answers.localGame("pokemon", "en", 1)!.characters.some((c) => c.id === answer4));
+  const guess4 = (guess: string) => call(mods.guess.POST, `/api/versus/${code4}/guess`, { code: code4, cookie: tier.cookie, body: { n: 1, guess, lang: "en" } });
+  assert.equal((await guess4("Chikorita")).status, 400);
+  const ok4 = await guess4(answer4);
+  assert.equal(ok4.status, 200);
+  assert.equal(ok4.body.gen, 1);
+  await pool.query("update versus_rooms set status = 'finished', winner = 0 where code = $1", [code4]);
+  const again = await call(mods.rematch.POST, `/api/versus/${code4}/rematch`, { code: code4, cookie: tier.cookie, body: {} });
+  assert.equal((await pool.query("select max_gen from versus_rooms where code = $1", [again.body.code])).rows[0].max_gen, 1);
 });

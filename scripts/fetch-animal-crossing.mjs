@@ -1,5 +1,4 @@
 // Animal Crossing: New Horizons : villageois depuis ACNHAPI (noms FR/EN, espèce, personnalité, loisir, anniversaire, portraits).
-// shortcut: les 4 villageois de la mise à jour 3.0 (Mineru, Tulin, Cece, Viché) manquent, faute de portrait ; les ajouter à EXTRA une fois trouvé.
 import { get, l, save } from "./lib.mjs";
 import { COLOR, EXTRA } from "./data/animal-crossing.mjs";
 
@@ -24,7 +23,7 @@ const tr = (v) => {
 const base = Object.values(await get(`${API}/villagers.json`)).map((v) => [
   v.name["name-USen"], v.name["name-EUfr"], v.species, v.personality, v.gender, v.hobby, v.birthday, `${API}/images/villagers/${v["file-name"]}.png`,
 ]);
-const extra = EXTRA.map((v) => [...v.slice(0, -1), `https://acnhcdn.com/latest/NpcBromide/${v.at(-1)}.png`]);
+const extra = EXTRA.map((v) => [...v.slice(0, -1), v.at(-1).startsWith("https") ? v.at(-1) : `https://acnhcdn.com/latest/NpcBromide/${v.at(-1)}.png`]);
 
 const villagers = [...base, ...extra].map(([en, fr, species, personality, gender, hobby, birthday, image]) => ({
   name: l(fr, en),

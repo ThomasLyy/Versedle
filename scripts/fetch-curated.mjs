@@ -18,7 +18,10 @@ const characters = rows.map((row) => {
   return Object.fromEntries(
     columns.map((k, i) => {
       const v = row[i];
-      if (k === "arc") return [k, l(`${v} · ${arcs[v - 1][0]}`, `${v} · ${arcs[v - 1][1]}`)]; // numéro : tri ↑/↓
+      if (k === "arc") {
+        const [fr, enTitle, year = v] = arcs[v - 1]; // numéro ou année devant le titre : tri ↑/↓
+        return [k, l(`${year} · ${fr}`, `${year} · ${enTitle}`)];
+      }
       return [k, typeof v === "number" ? v : l(v, en(v))];
     }),
   );

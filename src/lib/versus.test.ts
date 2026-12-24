@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CODE_ALPHABET, defaultPseudo, matchWinner, pastAnswers, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
+import { games } from "../games/index.ts";
+import { answerId } from "./game.ts";
+import { CODE_ALPHABET, defaultPseudo, drawable, matchWinner, pastAnswers, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
 
 const playing = (attempts: number): Side => ({ attempts, gaveUp: false });
 const found = (attempts: number, foundAt: number): Side => ({ attempts, foundAt, gaveUp: false });
@@ -69,6 +71,7 @@ test("parseCreate : réglages valides, sinon null", () => {
     { slugs: ["a"], bestOf: 4, pseudo: "Lydo" },
     { slugs: ["a"], bestOf: 5, drawOnTie: "oui", pseudo: "Lydo" },
     { slugs: ["a"], bestOf: 5, pseudo: "ab" },
+    { slugs: ["a"], bestOf: 5, pseudo: "Lydo", gen: 9 },
     null,
   ]) {
     assert.equal(parseCreate(bad, slugs), null, JSON.stringify(bad));
@@ -95,4 +98,14 @@ test("pastAnswers : calendrier qui se répète, la réponse du jour déjà sorti
   const schedule = { start: "2026-12-10", days: ["a", "b", "c", "a"] };
   // 10→a 11→b 12→c ; 13→a est la réponse du jour : « a » ne doit pas sortir, même s'il est déjà passé.
   assert.deepEqual(pastAnswers(schedule, "2026-12-13"), ["b", "c"]);
+});
+
+test("drawable : un palier donne tous ses persos sauf les réponses du jour ; univers sans palier inchangé", () => {
+  const def = games.find((g) => g.slug === "pokemon")!;
+  const today = "2026-12-24";
+  const ids = drawable(def, today, 1);
+  assert.ok(ids.length > 130 && ids.length < 151);
+  for (const s of [def.schedule, ...Object.values(def.genSchedules!)]) assert.ok(!ids.includes(answerId(s, today)!));
+  const other = games.find((g) => g.slug === "monster-hunter")!;
+  assert.deepEqual(drawable(other, today, 1), pastAnswers(other.schedule, today));
 });

@@ -21,6 +21,38 @@ export type ChangeKind = keyof typeof changeKinds;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: { kind: ChangeKind; fr: string; en: string }[] }[] = [
   {
+    date: "2026-12-24",
+    title: { fr: "Tekken, Street Fighter et SoulCalibur", en: "Tekken, Street Fighter and SoulCalibur" },
+    items: [
+      { kind: "universe", fr: "Tekken, avec 72 combattants, du premier épisode à Tekken 8.", en: "Tekken, with 72 fighters, from the first game to Tekken 8." },
+      { kind: "universe", fr: "Street Fighter, avec 89 combattants, de Ryu à Yasmine.", en: "Street Fighter, with 89 fighters, from Ryu to Yasmine." },
+      { kind: "universe", fr: "SoulCalibur, avec 63 combattants, de Soul Edge à SoulCalibur VI.", en: "SoulCalibur, with 63 fighters, from Soul Edge to SoulCalibur VI." },
+      { kind: "feature", fr: "Sur mobile, les longs titres d'univers (Umamusume, Summoner's War…) ne sont plus coupés.", en: "On mobile, long universe titles (Umamusume, Summoner's War…) are no longer cut off." },
+      { kind: "feature", fr: "La recherche ignore la ponctuation et les lettres spéciales : « aki » trouve A.K.I., « groh » trouve Grøh.", en: "Search ignores punctuation and special letters: \"aki\" finds A.K.I., \"groh\" finds Grøh." },
+    ],
+  },
+  {
+    date: "2026-12-24",
+    title: { fr: "Nikke, et des univers complétés", en: "Nikke, plus more complete universes" },
+    items: [
+      { kind: "universe", fr: "Goddess of Victory: Nikke, avec 214 Nikkes.", en: "Goddess of Victory: Nikke, with 214 Nikkes." },
+      { kind: "update", fr: "Azur Lane : nouvel indice, la Chance (avec flèches), et 7 navires de plus.", en: "Azur Lane: new clue, Luck (with arrows), and 7 more ships." },
+      { kind: "update", fr: "Guilty Gear : 7 personnages de plus (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Delilah).", en: "Guilty Gear: 7 more characters (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Delilah)." },
+      { kind: "update", fr: "Animal Crossing : les 4 villageois de la mise à jour 3.0 (Mineru, Babil, Kala, Mara).", en: "Animal Crossing: the 4 villagers from update 3.0 (Mineru, Tulin, Cece, Viché)." },
+      { kind: "update", fr: "Punishing: Gray Raven : Chaos rejoint le jeu, et BLACK★ROCK SHOOTER a son portrait.", en: "Punishing: Gray Raven: Chaos joins the game, and BLACK★ROCK SHOOTER has a portrait." },
+      { kind: "update", fr: "Girls' Frontline est mis en pause : trop de personnages y ont les mêmes indices.", en: "Girls' Frontline is on hold: too many of its characters share the same clues." },
+    ],
+  },
+  {
+    date: "2026-12-24",
+    title: { fr: "Pokémon : choisis tes générations", en: "Pokémon: choose your generations" },
+    items: [
+      { kind: "feature", fr: "Joue jusqu'à la génération de ton choix, de la 1re à la 8e, ou avec toutes. Chaque choix a son propre Pokémon du jour.", en: "Play up to the generation of your choice, from 1 to 8, or with all of them. Each choice has its own Pokémon of the day." },
+      { kind: "feature", fr: "Un seul choix par énigme, fixé au premier essai. La collection est commune ; le classement ne compte que les parties avec toutes les générations.", en: "One choice per puzzle, locked from the first guess. The collection is shared; the leaderboard only counts games with all generations." },
+      { kind: "feature", fr: "En versus aussi : le créateur du salon choisit les générations, pour les deux joueurs.", en: "In versus too: the room creator picks the generations, for both players." },
+    ],
+  },
+  {
     date: "2026-12-18",
     title: { fr: "Versus : récap des manches et historique", en: "Versus: round recaps and match history" },
     items: [
@@ -219,13 +251,13 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, Nookipedia, guiltygear.com (Arc System Works), Dustloop, Wavu Wiki, SuperCombo, les sites officiels de Bandai Namco, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, AzurLaneTools, Nikke-db, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
         {
           heading: "Crédits",
-          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
+          body: ["Fan site non officiel. Personnages et images © leurs ayants droit (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Arc System Works, Bandai Namco, Capcom, Nintendo, Valve, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "n'est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participe officiellement à la production ou à la gestion des propriétés de Riot Games. Riot Games et toutes les propriétés associées sont des marques ou des marques déposées de Riot Games, Inc."],
         },
       ],
     },
@@ -243,13 +275,13 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, Nookipedia, guiltygear.com (Arc System Works), Dustloop, Wavu Wiki, SuperCombo, the official Bandai Namco sites, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, AzurLaneTools, Nikke-db, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },
         {
           heading: "Credits",
-          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
+          body: ["Unofficial fan site. Characters and images © their owners (The Pokémon Company, Masashi Kishimoto, Eiichirō Oda, Akira Toriyama, Hirohiko Araki, Kōhei Horikoshi, Hiro Mashima, HoYoverse, Kuro Games, Hypergryph, Yostar, Aniplex, TYPE-MOON, Cygames, Com2uS, Sunborn, Manjuu, Arc System Works, Bandai Namco, Capcom, Nintendo, Valve, Marvel, DC, Riot Games, Blizzard Entertainment, Lucasfilm, Warner Bros., New Line Cinema, Middle-earth Enterprises).", `${N} ` + "isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc."],
         },
       ],
     },

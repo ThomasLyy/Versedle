@@ -67,7 +67,7 @@ async function GameContent({ params, locale }: { params: PageProps<"/[lang]/[gam
         </div>
         <div className="relative flex flex-col gap-3 [text-shadow:0_2px_12px_rgb(0_0_0/0.85)]">
           <span className="label text-accent">{t.characters(def.characters.length)}</span>
-          <h1 className="headline text-6xl sm:text-7xl">{game.title}</h1>
+          <h1 className="headline text-[min(12.5vw,3.75rem)] sm:text-7xl">{game.title}</h1>
           <div className="mt-1">
             <Countdown lang={locale} />
           </div>

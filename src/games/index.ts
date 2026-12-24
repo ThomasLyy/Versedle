@@ -53,10 +53,17 @@ import pgr from "./pgr/characters.json" with { type: "json" };
 import pgrSchedule from "./pgr/schedule.json" with { type: "json" };
 import pokemon from "./pokemon/characters.json" with { type: "json" };
 import pokemonSchedule from "./pokemon/schedule.json" with { type: "json" };
+import pokemonGenSchedules from "./pokemon/schedule-gen.json" with { type: "json" };
+import soulcalibur from "./soulcalibur/characters.json" with { type: "json" };
+import soulcaliburSchedule from "./soulcalibur/schedule.json" with { type: "json" };
 import starWars from "./star-wars/characters.json" with { type: "json" };
 import starWarsSchedule from "./star-wars/schedule.json" with { type: "json" };
+import streetFighter from "./street-fighter/characters.json" with { type: "json" };
+import streetFighterSchedule from "./street-fighter/schedule.json" with { type: "json" };
 import summonerswar from "./summonerswar/characters.json" with { type: "json" };
 import summonerswarSchedule from "./summonerswar/schedule.json" with { type: "json" };
+import tekken from "./tekken/characters.json" with { type: "json" };
+import tekkenSchedule from "./tekken/schedule.json" with { type: "json" };
 import umamusume from "./umamusume/characters.json" with { type: "json" };
 import umamusumeSchedule from "./umamusume/schedule.json" with { type: "json" };
 import valorant from "./valorant/characters.json" with { type: "json" };
@@ -87,9 +94,9 @@ const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "or
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Univers prêts mais retirés du site : trop de portraits manquants (Nikke).
+// Univers prêts mais retirés du site : trop de persos aux indices identiques (Girls' Frontline).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["nikke"]);
+const HIDDEN = new Set(["gfl"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
@@ -115,6 +122,7 @@ const all: GameDef[] = [
     ],
     characters: pokemon,
     schedule: pokemonSchedule,
+    genSchedules: pokemonGenSchedules,
   },
   {
     slug: "naruto",
@@ -383,6 +391,7 @@ const all: GameDef[] = [
       exact("nation", "Nation", "Nation"),
       exact("rarity", "Rareté", "Rarity"),
       CLASS,
+      { key: "luck", label: { fr: "Chance", en: "Luck" }, kind: "ordered" },
     ],
     characters: azurlane,
     schedule: azurlaneSchedule,
@@ -437,8 +446,7 @@ const all: GameDef[] = [
       exact("blood", "Groupe sanguin", "Blood type"),
       HEIGHT,
     ],
-    // Un perso sans portrait : TypeScript déduit `image?: undefined`, alors que la clé est juste absente du JSON.
-    characters: pgr as GameDef["characters"],
+    characters: pgr,
     schedule: pgrSchedule,
   },
   {
@@ -457,7 +465,7 @@ const all: GameDef[] = [
       exact("squad", "Escouade", "Squad"),
       RELEASE,
     ],
-    characters: nikke as GameDef["characters"], // portraits partiels, cf. pgr
+    characters: nikke,
     schedule: nikkeSchedule,
   },
   {
@@ -573,6 +581,60 @@ const all: GameDef[] = [
     ],
     characters: guiltyGear,
     schedule: guiltyGearSchedule,
+  },
+  {
+    slug: "tekken",
+    categories: ["video-game"],
+    accent: "#ff6b6b",
+    featured: ["Jin", "Kazuya", "Heihachi", "King", "Nina"],
+    title: "Tekken",
+    description: find("le combattant", "fighter"),
+    attributes: [
+      GENDER,
+      exact("species", "Espèce", "Species"),
+      exact("origin", "Origine", "Origin"),
+      exact("style", "Style de combat", "Fighting style"),
+      HEIGHT,
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: tekken,
+    schedule: tekkenSchedule,
+  },
+  {
+    slug: "street-fighter",
+    categories: ["video-game"],
+    accent: "#ffa94d",
+    featured: ["Ryu", "Chun-Li", "Ken", "Cammy", "Blanka"],
+    title: "Street Fighter",
+    description: find("le combattant", "fighter"),
+    attributes: [
+      GENDER,
+      exact("origin", "Origine", "Origin"),
+      exact("style", "Style de combat", "Fighting style"),
+      HEIGHT,
+      exact("blood", "Groupe sanguin", "Blood type"),
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: streetFighter,
+    schedule: streetFighterSchedule,
+  },
+  {
+    slug: "soulcalibur",
+    categories: ["video-game"],
+    accent: "#74c0fc",
+    featured: ["Nightmare", "Ivy", "Mitsurugi", "Sophitia", "Voldo"],
+    title: "SoulCalibur",
+    description: find("le combattant", "fighter"),
+    attributes: [
+      GENDER,
+      exact("origin", "Origine", "Origin"),
+      WEAPON,
+      HEIGHT,
+      exact("blood", "Groupe sanguin", "Blood type"),
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: soulcalibur,
+    schedule: soulcaliburSchedule,
   },
   {
     slug: "valorant",
