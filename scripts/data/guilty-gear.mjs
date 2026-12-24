@@ -1,7 +1,7 @@
 // Guilty Gear : personnages jouables de -STRIVE- et de Xrd, plus quelques figures de l'histoire.
 // Genre, race, origine, taille et affiliation : wiki Fandom « Guilty Gear » (guilty-gear.fandom.com). Taille : la plus récente.
 // Arc = premier jeu où le perso est jouable ; pour ceux qui ne le sont pas, celui (ou l'anime) où il apparaît.
-// Absents faute de portrait : Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah.
+// Absents faute de portrait : Chimaki, Fanny.
 export const franchise = "Guilty Gear";
 export const columns = ["name", "gender", "race", "origin", "height", "affiliation", "arc"];
 export const arcs = [
@@ -18,7 +18,7 @@ export const EN = {
   Homme: "Male", Femme: "Female", "Non-binaire": "Non-binary", Aucun: "None",
   Humain: "Human", "Homoncule": "Homunculus", "Humain artificiel": "Artificial human",
   "États-Unis": "United States", Japon: "Japan", Allemagne: "Germany", Angleterre: "England", Suisse: "Switzerland", Russie: "Russia",
-  Espagne: "Spain", Chine: "China", "Corée": "Korea", Transylvanie: "Transylvania", "Brésil": "Brazil", Irlande: "Ireland", Pologne: "Poland",
+  Espagne: "Spain", Chine: "China", "Corée": "Korea", Transylvanie: "Transylvania", "Brésil": "Brazil", Irlande: "Ireland", Pologne: "Poland", Australie: "Australia",
   Inconnue: "Unknown", Aucune: "None",
   "Projet Gear": "Gear Project", "Ordre sacré": "Sacred Order", "Guilde des assassins": "Assassin's Guild",
   "Bureau d'après-guerre": "Post-War Bureau", "Royaume de Chipp": "Chipp Kingdom", "Médecins sans licence": "Unlicensed Doctors Union",
@@ -28,6 +28,7 @@ export const EN = {
 // Illustrations officielles : [URL, puis le carré du visage : gauche, haut, côté] en pixels.
 const STRIVE = "https://www.guiltygear.com/ggst/en/wordpress/wp-content/uploads/";
 const ANIME = "https://www.guiltygear.com/ggstdr/en/img/chara/";
+const DUSTLOOP = "https://www.dustloop.com/wiki/images/"; // icônes et illustrations des anciens jeux
 const ANILIST_IMG = "https://s4.anilist.co/file/anilistcdn/character/large/";
 // Site officiel de Xrd, fermé : copie de la Wayback Machine.
 const xrd = (date, file) => `https://web.archive.org/web/${date}id_/http://www.ggxrd.com/rev/ac/assets/img/character/${file}`;
@@ -75,6 +76,13 @@ export const IMAGES = {
   "Nerville Hammer": [`${ANIME}c15_hammer_top.png`, 403, 0, 735],
   "Aria Hale": [`${ANILIST_IMG}b267726-kT0IeGhxbdPf.png`, 1, 9, 224],
   "That Man (Asuka R. Kreutz)": [`${ANILIST_IMG}b267727-mclQypza8BFZ.png`, 1, 9, 224],
+  "Justice": [`${DUSTLOOP}1/1b/GGACR_Justice_Icon.png`, 8, 8, 240],
+  "Kliff Undersn": [`${DUSTLOOP}7/7b/GGACR_Kliff_Undersn_Icon.png`, 8, 8, 240],
+  "Zappa": [`${DUSTLOOP}5/51/GGACR_Zappa_Icon.png`, 8, 8, 240],
+  "Order-Sol": [`${DUSTLOOP}4/46/GGACR_Order-Sol_Icon.png`, 8, 8, 240],
+  "Dr. Paradigm": [`${DUSTLOOP}d/d4/GG2_Dr._Paradigm_Portrait.png`, 237, 190, 445],
+  "Izuna": [`${DUSTLOOP}4/45/GG2_Izuna_Portrait.png`, 305, 6, 241],
+  "Delilah": [`${STRIVE}2023/03/chara_sp_5fve3hdwci.webp#delilah`, 663, 931, 358], // même image que Bedman? : le fragment donne un autre nom de fichier
   "Valentine": [`${ANILIST_IMG}b268809-b2nc40SMvYeP.jpg`, 1, 9, 224],
 };
 
@@ -95,6 +103,8 @@ export const rows = [
   ["Zato-1", M, H, "Espagne", 181, [GUILD, BUREAU], 1],
   ["Baiken", F, H, JP, 162, NO, 1],
   ["Testament", "Non-binaire", G, "Suisse", 185, [ORDER], 1],
+  ["Justice", F, G, US, 232, [PROJECT], 1],
+  ["Kliff Undersn", M, H, "Suisse", 148, [ORDER], 1],
   ["Faust", M, H, U, 282, ["Médecins sans licence"], 2],
   ["Johnny", M, H, US, 184, [JELLY], 2],
   ["Jam Kuradoberi", F, H, "Chine", 163, NO, 2],
@@ -106,9 +116,13 @@ export const rows = [
   ["Slayer", M, VAMP, "Transylvanie", 185, [GUILD], 3],
   ["Bridget", F, H, UK, 158, NO, 3],
   ["Robo-Ky", M, BOT, U, 178, [BUREAU], 3],
+  ["Zappa", M, H, "Australie", 180, [ILLYRIA], 3],
+  ["Order-Sol", M, G, US, 182, [PROJECT, ORDER], 3],
   ["A.B.A", F, ["Homoncule"], "Frasco", 174, NO, 4],
   ["Sin Kiske", M, HG, ILLYRIA, 181, [ILLYRIA], 5],
   ["Valentine", F, VAL, "Backyard", 165, [WILL], 5],
+  ["Izuna", M, ["Yokai"], "Backyard", 182, NO, 5],
+  ["Dr. Paradigm", M, G, US, 115, NO, 5],
   ["Ramlethal Valentine", F, VAL, "Backyard", 167, [WILL, ILLYRIA], 6],
   ["Elphelt Valentine", F, VAL, "Backyard", 168, [WILL, ILLYRIA], 6],
   ["Leo Whitefang", M, H, DE, 196, [ORDER, ILLYRIA], 6],
@@ -124,6 +138,7 @@ export const rows = [
   ["Goldlewis Dickinson", M, H, US, 214, [GOV], 7],
   ["Happy Chaos", M, U, "Irlande", 179, NO, 7],
   ["Bedman?", "Aucun", BOT, U, 272, U, 7],
+  ["Delilah", F, H, U, 156, NO, 7],
   ["Asuka R♯", M, H, U, 167, NO, 7],
   ["Unika", F, HG, U, 167, [GOV], 7],
   ["Lucy", F, H, "Pologne", U, ["Arasaka"], 7],

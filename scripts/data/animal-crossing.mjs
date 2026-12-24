@@ -5,7 +5,7 @@ import { l } from "../lib.mjs";
 
 const COLORS = [
   [l("Blanc", "White"), [
-    "Annalisa", "Apollo", "Astrid", "Bella", "Bianca", "Blanche", "Bones", "Bree", "Celia", "Chelsea", "Chester", "Chevre", "Colton",
+    "Tulin", "Annalisa", "Apollo", "Astrid", "Bella", "Bianca", "Blanche", "Bones", "Bree", "Celia", "Chelsea", "Chester", "Chevre", "Colton",
     "Cranston", "Diana", "Dora", "Flurry", "Gabi", "Genji", "Gladys", "Goose", "Greta", "Iggly", "Jacob", "Kabuki", "Lucky", "Lucy",
     "Margie", "Marshal", "Merry", "Mitzi", "Monique", "Muffy", "Olivia", "Pekoe", "Petri", "Pierce", "Pietro", "Piper", "Pompom", "Portia",
     "Purrl", "Rolf", "Ruby", "Savannah", "Tia", "Tiffany", "Tipper", "Tutu", "Whitney", "Willow",
@@ -38,12 +38,12 @@ const COLORS = [
     "Timbra", "Tucker", "Wart Jr.", "Wendy",
   ]],
   [l("Jaune", "Yellow"), [
-    "Al", "Ankha", "Benjamin", "Chadder", "Chops", "Clyde", "Coach", "Cousteau", "Curlos", "Egbert", "Eloise", "Frett", "Gaston", "Graham",
+    "Viché", "Al", "Ankha", "Benjamin", "Chadder", "Chops", "Clyde", "Coach", "Cousteau", "Curlos", "Egbert", "Eloise", "Frett", "Gaston", "Graham",
     "Hamlet", "Harry", "Hippeux", "Joey", "Kitt", "Knox", "Leonardo", "Limberg", "Marty", "Mira", "Mott", "Nate", "Paula", "Pippy", "Ricky",
     "Stinky", "Tammy", "Toby", "Twiggy", "Tybalt",
   ]],
   [l("Vert", "Green"), [
-    "Admiral", "Anicotti", "Big Top", "Boomer", "Boots", "Buck", "Camofrog", "Cashmere", "Charlise", "Cobb", "Deena", "Dobie", "Drago",
+    "Mineru", "Admiral", "Anicotti", "Big Top", "Boomer", "Boots", "Buck", "Camofrog", "Cashmere", "Charlise", "Cobb", "Deena", "Dobie", "Drago",
     "Drake", "Elise", "Frank", "Frobert", "Gruff", "Henry", "Jambette", "Jitters", "Julia", "Leopold", "Lily", "Lyman", "Marcel", "Mint",
     "Murphy", "Nibbles", "Opal", "Pango", "Prince", "Quillson", "Rocco", "Sasha", "Scoot", "Sprocket", "Tad",
   ]],
@@ -55,7 +55,7 @@ const COLORS = [
     "Yuka",
   ]],
   [l("Violet", "Purple"), [
-    "Becky", "Bob", "Cleo", "Del", "Diva", "Flo", "Gigi", "Gloria", "Gwen", "Judy", "Kidd", "Mallary", "Megan", "Phil", "Queenie", "Quinn",
+    "Cece", "Becky", "Bob", "Cleo", "Del", "Diva", "Flo", "Gigi", "Gloria", "Gwen", "Judy", "Kidd", "Mallary", "Megan", "Phil", "Queenie", "Quinn",
     "Renée", "Rizzo", "Rod", "Static", "Sydney", "Sylvia", "Vesta", "Violet",
   ]],
   [l("Rose", "Pink"), [
@@ -93,4 +93,9 @@ export const EXTRA = [
   ["Azalea", "Azalée", "Rhino", "Snooty", "Female", "Nature", "18/12", "NpcNmlRhn05"],
   ["Tiansheng", "Tiansheng", "Monkey", "Jock", "Male", "Fitness", "18/8", "NpcNmlMnk09"],
   ["Petri", "Shimi", "Mouse", "Snooty", "Female", "Education", "23/10", "NpcNmlMus19"],
+  // Mise à jour 3.0 (Zelda et Splatoon). Source et photos : Nookipedia.
+  ["Mineru", "Mineru", "Deer", "Snooty", "Female", "Education", "12/5", "https://dodo.ac/np/images/d/d2/Mineru_NH.png"],
+  ["Tulin", "Babil", "Bird", "Jock", "Male", "Play", "3/3", "https://dodo.ac/np/images/f/f7/Tulin_NH.png"],
+  ["Cece", "Kala", "Squirrel", "Peppy", "Female", "Play", "28/5", "https://dodo.ac/np/images/9/91/Cece_NH.png"],
+  ["Viché", "Mara", "Squirrel", "Normal", "Female", "Music", "7/7", "https://dodo.ac/np/images/8/81/Vich%C3%A9_NH.png"],
 ];

@@ -130,7 +130,8 @@ export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, 
 /** Tire l'univers puis le perso d'une manche parmi ceux que donne drawable (jamais la réponse du jour), sans répéter
  * ceux du salon. Univers ouvert aujourd'hui (rien de passé) : tiré seulement si aucun autre ne peut l'être. */
 function draw(slugs: string[], used: Set<string>, gen?: number, today = todayKey()): { slug: string; answer: string } {
-  const pools = slugs.map((slug) => {
+  // Un univers masqué après la création du salon ne se tire plus.
+  const pools = slugs.filter((slug) => getGame(slug)).map((slug) => {
     const def = getGame(slug)!;
     const past = drawable(def, today, gen);
     const todays = answerId(def.schedule, today);

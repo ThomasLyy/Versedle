@@ -7,7 +7,7 @@ Où va le projet. Les tâches concrètes du moment sont dans `TODO.md`. Rien ici
 - Fait : domaine, mise en ligne, SEO technique, Search Console, Google Analytics.
 - Marque et logo.
 - Relecture des univers récents par des connaisseurs.
-- Portraits manquants, pour sortir Nikke et Terre du Milieu, encore masqués.
+- Un indice de plus pour Girls' Frontline, masqué en attendant.
 
 ## 2. Nouveaux modes de jeu
 
