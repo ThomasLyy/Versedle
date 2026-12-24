@@ -8,8 +8,8 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 - SEO en production : sitemap, robots, hreflang, images de partage (sans nombre d'univers), données structurées. Google Analytics et Search Console actifs depuis le 16 décembre.
 - Sortis le 16 décembre : succès, comptes, classement du jour, versus, page Soutenir (Ko-fi), encart Nouveautés.
 - Vérifié sur mobile par le propriétaire le 17 décembre : tout est bon (bandeau cookies, boutons sous la bannière, partage, parties).
-- Univers masqué (`HIDDEN` dans `src/games/index.ts`) : Nikke. Bleach supprimé le 17 décembre.
-- Les images des wikis Fandom se téléchargent (`FANDOM_HEADERS` dans `scripts/lib.mjs`, autorisé par le propriétaire).
+- Univers masqué (`HIDDEN` dans `src/games/index.ts`) : Girls' Frontline (depuis le 24 décembre). Bleach supprimé le 17 décembre.
+- Les images des wikis Fandom ne se téléchargent plus (24 décembre) : le site oppose un contrôle anti-robot, qu'on ne contourne pas. Le texte reste lisible par l'API. Images : wikis Nookipedia, Dustloop, SuperCombo et Wavu, ou Nikke-db.
 
 Pour reprendre : « Univers demandés » (Tekken, Street Fighter, SoulCalibur, puis Final Fantasy et Smash Bros), puis « Débloqués par les images Fandom ».
 
@@ -39,8 +39,8 @@ Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est co
 ## Débloqués par les images Fandom
 
 - [x] **Dragon Ball :** un portrait par forme, depuis le wiki (17 décembre). Kami, Shu et Super C-17 ont aussi le leur.
-- [ ] **Guilty Gear :** ajouter les 9 persos absents faute de portrait (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah) avec les images du wiki `guiltygear`.
-- [ ] **Nikke :** compléter les 96 portraits manquants (`scripts/fetch-nikke.mjs`, wiki Fandom), puis le sortir de `HIDDEN`.
+- [x] **Guilty Gear :** 7 des 9 persos absents ajoutés le 24 décembre (images Dustloop). Restent Chimaki et Fanny.
+- [x] **Nikke :** 214 portraits sur 214 depuis le 24 décembre (Nikke-db), univers sorti de `HIDDEN`.
 
 ## Analytics et référencement
 
@@ -69,9 +69,9 @@ Mise de côté le 17 décembre : Google et Discord suffisent peut-être. Si on l
 
 ## Univers masqués à sortir
 
-Pour en sortir un : compléter les portraits, le retirer de `HIDDEN`, l'annoncer dans `changelog` (`src/lib/pages.ts`).
+Pour en sortir un : régler le problème noté ci-dessous, le retirer de `HIDDEN`, l'annoncer dans `changelog` (`src/lib/pages.ts`).
 
-- [ ] **Nikke** : 118 portraits sur 214.
+- [ ] **Girls' Frontline** : 82 persos sur 460 ont un jumeau aux indices identiques. Trouver un indice qui les départage.
 - Terre du Milieu sortie le 15 décembre (portraits sombres à remplacer un jour : Gil-galad, Bolg, Yazneg). Bleach supprimé le 17 décembre.
 
 ## Règles du jeu à trancher
@@ -148,12 +148,11 @@ Pays : présentation officielle de chaque agent, rien à comparer sur le wiki (1
 - [ ] Portraits un peu coupés : Lina, Death Prophet.
 
 ### Animal Crossing (`scripts/fetch-animal-crossing.mjs`)
-- [ ] 4 villageois de la mise à jour 3.0 absents, faute de portrait : Mineru, Tulin, Cece et Viché.
 - [ ] Couleur dominante classée à l'œil (`scripts/data/animal-crossing.mjs`) : faire relire, surtout les bicolores et les teintes limites (ambre, turquoise, crème).
 
 ### Disney (`scripts/data/disney.mjs`)
 - [ ] Couleurs choisies à l'œil sur les portraits (148 persos, 30 films) : faire relire, surtout celles des persos à plusieurs tenues.
-- [ ] Portraits du wiki Fandom téléchargés avec des en-têtes de navigateur (`FANDOM_HEADERS` dans `scripts/lib.mjs`) : à refaire si le wiki change de règle.
+- [ ] Portraits du wiki Fandom, qui bloque maintenant les scripts : les fichiers déjà là restent, un nouveau perso devra venir d'ailleurs.
 
 ### Monster Hunter (`scripts/fetch-monster-hunter.mjs`, `scripts/data/monster-hunter.mjs`)
 - [ ] Couleurs choisies à l'œil sur les icônes (211 monstres) : faire relire par un joueur.
@@ -174,7 +173,7 @@ Vivant/Mort relu sur le wiki le 17 décembre : tout concorde (Kreattur et Croyan
 - [ ] Écartés : Alicia Spinnet (jumelle de Katie Bell), fondateurs de Poudlard, Kendra Dumbledore, Florian Fortarôme, et les 22 persos absents des films (Theodore Nott, Charlie Weasley, Peeves, Regulus Black, les Gaunt, Ludo Verpey…).
 
 ### Guilty Gear (`scripts/data/guilty-gear.mjs`)
-- [ ] Persos absents, faute de portrait : Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Chimaki, Fanny, Delilah.
+- [ ] Persos absents, faute de portrait : Chimaki, Fanny.
 - [ ] À faire relire par un joueur : affiliations (anciennes comprises), premier jeu jouable (A.B.A = Isuka, Raven = Xrd) et traductions françaises.
 - [ ] Taille inconnue : Aria, Vernon, Nerville Hammer, Lucy. Origine inconnue pour 11 persos.
 
@@ -225,12 +224,11 @@ Catégories et valeurs posées sans relecture. Pour chacun, valider les catégor
 
 ## Portraits
 
-- [ ] **Punishing: Gray Raven :** 1 sur 86, BLACK★ROCK SHOOTER.
+Aucun portrait manquant au 24 décembre.
 
 ### Illustrations manquantes des univers envisagés
 
 Relevé du 13 décembre 2026 : rosters des wikis Fandom comparés par nom aux portraits d'AniList, images non contrôlées à l'œil.
-Depuis le 15 décembre, les images des wikis Fandom eux-mêmes sont téléchargeables : les manques ci-dessous peuvent venir de là.
 
 - [ ] **Apex Legends**, univers abandonné pour l'instant, 24 portraits trouvés sur 28. Il manque Rampart, Seer, Newcastle et Vantage.
   - Images : vignettes des guides de cosplay d'EA (https://www.ea.com/games/apex-legends/community-resources).

@@ -22,6 +22,18 @@ export type ChangeKind = keyof typeof changeKinds;
 export const changelog: { date: string; title: Record<Locale, string>; items: { kind: ChangeKind; fr: string; en: string }[] }[] = [
   {
     date: "2026-12-24",
+    title: { fr: "Nikke, et des univers complétés", en: "Nikke, plus more complete universes" },
+    items: [
+      { kind: "universe", fr: "Goddess of Victory: Nikke, avec 214 Nikkes.", en: "Goddess of Victory: Nikke, with 214 Nikkes." },
+      { kind: "update", fr: "Azur Lane : nouvel indice, la Chance (avec flèches), et 7 navires de plus.", en: "Azur Lane: new clue, Luck (with arrows), and 7 more ships." },
+      { kind: "update", fr: "Guilty Gear : 7 personnages de plus (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Delilah).", en: "Guilty Gear: 7 more characters (Justice, Kliff, Zappa, Order-Sol, Izuna, Dr. Paradigm, Delilah)." },
+      { kind: "update", fr: "Animal Crossing : les 4 villageois de la mise à jour 3.0 (Mineru, Babil, Kala, Mara).", en: "Animal Crossing: the 4 villagers from update 3.0 (Mineru, Tulin, Cece, Viché)." },
+      { kind: "update", fr: "Punishing: Gray Raven : Chaos rejoint le jeu, et BLACK★ROCK SHOOTER a son portrait.", en: "Punishing: Gray Raven: Chaos joins the game, and BLACK★ROCK SHOOTER has a portrait." },
+      { kind: "update", fr: "Girls' Frontline est mis en pause : trop de personnages y ont les mêmes indices.", en: "Girls' Frontline is on hold: too many of its characters share the same clues." },
+    ],
+  },
+  {
+    date: "2026-12-24",
     title: { fr: "Pokémon : choisis tes générations", en: "Pokémon: choose your generations" },
     items: [
       { kind: "feature", fr: "Joue jusqu'à la génération de ton choix, de la 1re à la 8e, ou avec toutes. Chaque choix a son propre Pokémon du jour.", en: "Play up to the generation of your choice, from 1 to 8, or with all of them. Each choice has its own Pokémon of the day." },
@@ -228,7 +240,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Les données",
           body: [
-            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
+            "Les fiches viennent de sources publiques maintenues par les communautés : PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, Nookipedia, guiltygear.com (Arc System Works), Dustloop, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, AzurLaneTools, Nikke-db, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, les wikis Fandom, le wiki miHoYo et JoJo Wiki. Merci à elles.",
             "Une erreur dans une fiche ? Signale-la depuis la page Support.",
           ],
         },
@@ -252,7 +264,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "The data",
           body: [
-            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, guiltygear.com (Arc System Works), OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
+            "Character sheets come from public, community-maintained sources: PokeAPI, AniList, Data Dragon (Riot Games), Meraki Analytics, valorant-api.com, dota2.com (Valve), OpenDota, Kiranico, ACNHAPI, Nookipedia, guiltygear.com (Arc System Works), Dustloop, OverFast API, superhero-api, Star Wars Databank, Middle-earth Film Saga, Project Amber, encore.moe, Enka.Network, ArknightsGameData, Atlas Academy, AzurLaneTools, Nikke-db, umapyoi.net, SWARFARM, IOP Wiki, GRAY RAVENS, Fandom wikis, the miHoYo wiki and JoJo Wiki. Thank you to all of them.",
             "Found a mistake in a sheet? Report it from the Support page.",
           ],
         },

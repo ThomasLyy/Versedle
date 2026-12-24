@@ -1,14 +1,23 @@
 ﻿// Goddess of Victory: Nikke : Nikkes jouables depuis le wiki Fandom international (infobox « Playable Character »).
 // Rareté laissée de côté : presque toutes sont SSR, l'indice n'apprendrait rien.
-// Portraits (Fandom refuse ses images aux scripts) : sprites de Nikke-db, via sa table nom → code (« Rapi » → c010).
-// shortcut: Nikke-db n'est plus à jour depuis 2024, les Nikkes récentes n'ont que l'initiale ; changer de source si une meilleure apparaît.
+// Portraits (Fandom refuse ses images aux scripts) : sprites de Nikke-db, via la table nom → code de sa nouvelle version (« Rapi » → c010).
 import { normalize } from "../src/lib/game.ts";
 import { get, infobox, isoDate, l, mediawiki, plain, save } from "./lib.mjs";
 
 const NIKKE_DB = "https://raw.githubusercontent.com/Nikke-db/Nikke-db.github.io/main";
 const key = (name) => normalize(name).replace(/[^a-z0-9]/g, "");
-const codes = new Map((await get(`${NIKKE_DB}/js/json/l2d.json`)).map((c) => [key(c.name), c.id]));
-const sprite = (name) => codes.has(key(name)) && `${NIKKE_DB}/images/sprite/si_${codes.get(key(name))}_00_s.png`;
+const TABLE = "https://raw.githubusercontent.com/Nikke-db/nikke-db-vue/main/src/utils/json/l2d.json";
+const codes = new Map((await get(TABLE)).filter((c) => /^c\d+$/.test(c.id)).map((c) => [key(c.name), c.id]).reverse()); // doublon : le premier gagne
+// Invitées que Nikke-db nomme autrement que le wiki.
+const CODE = {
+  "Ada Wong": "c840", "Jill Valentine": "c841", "Claire Redfield": "c842", "Asuka Shikinami Langley": "c830", "Sakura Suzuhara": "c836",
+  "Mari Makinami Illustrious": "c832", "Misato Katsuragi": "c833", "Rei Ayanami (Tentative Name)": "c834", "Asuka Shikinami Langley: WILLE": "c835",
+  "Chisato Nishikigi": "c860", "Takina Inoue": "c861", "Queen (Makoto Niijima)": "c870", "Yukiko Amagi": "c871",
+};
+const sprite = (name) => {
+  const code = CODE[name] ?? codes.get(key(name));
+  return code && `${NIKKE_DB}/images/sprite/si_${code}_00_s.png`;
+};
 
 const wiki = mediawiki("https://nikke-goddess-of-victory-international.fandom.com/api.php");
 const CLASSES = { attacker: l("Attaquante", "Attacker"), defender: l("Défenseuse", "Defender"), supporter: l("Soutien", "Supporter") };

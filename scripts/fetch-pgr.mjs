@@ -23,7 +23,7 @@ const titles = await wiki.category("Character");
 const texts = await wiki.wikitexts(titles);
 const boxes = new Map(titles.map((t) => [t, infobox(texts.get(t), "Character")]));
 // Icône de dialogue : « Dialogue-CrimsonAbyss-Icon.png » pour Lucia: Crimson Abyss.
-const iconName = (b) => `Dialogue-${plain(b.Frame ?? "").replace(/[^\p{L}\p{N}]/gu, "")}-Icon.png`;
+const iconName = (b) => `Dialogue-${plain(b.Frame ?? "").replace(/[^\p{L}\p{N}★]/gu, "")}-Icon.png`;
 const icons = await wiki.fileUrls([...boxes.values()].filter(Boolean).map(iconName));
 
 /** Élément principal : « Fire (80%) Physical (20%) » → Fire. */

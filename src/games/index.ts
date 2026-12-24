@@ -88,9 +88,9 @@ const HEIGHT = { key: "height", label: { fr: "Taille", en: "Height" }, kind: "or
 const RELEASE = { key: "release", label: { fr: "Sortie", en: "Release" }, kind: "ordered" } as const;
 const find = (fr: string, en: string) => ({ fr: `Trouve ${fr} du jour.`, en: `Find today's ${en}.` });
 
-// Univers prêts mais retirés du site : trop de portraits manquants (Nikke).
+// Univers prêts mais retirés du site : trop de persos aux indices identiques (Girls' Frontline).
 // Les retirer d'ici pour les remettre en ligne.
-const HIDDEN = new Set(["nikke"]);
+const HIDDEN = new Set(["gfl"]);
 
 // Ajouter un univers = un dossier avec characters.json (scripts/fetch-*.mjs) + une entrée ici (CONTRIBUTING.md).
 const all: GameDef[] = [
@@ -385,6 +385,7 @@ const all: GameDef[] = [
       exact("nation", "Nation", "Nation"),
       exact("rarity", "Rareté", "Rarity"),
       CLASS,
+      { key: "luck", label: { fr: "Chance", en: "Luck" }, kind: "ordered" },
     ],
     characters: azurlane,
     schedule: azurlaneSchedule,
@@ -439,8 +440,7 @@ const all: GameDef[] = [
       exact("blood", "Groupe sanguin", "Blood type"),
       HEIGHT,
     ],
-    // Un perso sans portrait : TypeScript déduit `image?: undefined`, alors que la clé est juste absente du JSON.
-    characters: pgr as GameDef["characters"],
+    characters: pgr,
     schedule: pgrSchedule,
   },
   {
@@ -459,7 +459,7 @@ const all: GameDef[] = [
       exact("squad", "Escouade", "Squad"),
       RELEASE,
     ],
-    characters: nikke as GameDef["characters"], // portraits partiels, cf. pgr
+    characters: nikke,
     schedule: nikkeSchedule,
   },
   {

@@ -21,9 +21,9 @@ L'accueil présente le concept ; le bouton Jouer mène à la liste des univers (
 | Jeu vidéo | League of Legends, Overwatch, Pokémon, Valorant et tous les gachas |
 | Comics | DC Comics, Marvel, X-Men |
 | Films & séries | Star Wars |
-| Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Girls' Frontline, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
+| Gacha | Arknights, Azur Lane, Fate/Grand Order, Genshin Impact, Goddess of Victory: Nikke, Honkai Impact 3rd, Honkai: Star Rail, Punishing: Gray Raven, Summoner's War, Umamusume, Wuthering Waves, Zenless Zone Zero |
 
-Nikke est prêt mais masqué (`HIDDEN` dans `src/games/index.ts`) : portraits manquants.
+Girls' Frontline est prêt mais masqué (`HIDDEN` dans `src/games/index.ts`) : trop de personnages aux indices identiques.
 
 **Fonctionnalités :**
 - énigmes des jours passés rejouables ;

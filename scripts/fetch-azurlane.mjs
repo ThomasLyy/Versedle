@@ -28,8 +28,9 @@ const characters = ships.map((s) => ({
   type: TYPES[s.hullType.trim()],
   nation: s.nationality,
   rarity: RARITIES[s.rarity],
-  class: s.class.replace(/ Class$/, ""),
+  class: s.class.replace(/[ -]class\b.*$/i, ""), // « La Galissonnière-class », « R-class battleship – Arkhangelsk. »
   retrofit: s.retrofit ? l("Oui", "Yes") : l("Non", "No"),
+  luck: s.stats?.level100?.luck ?? l("Inconnue", "Unknown"), // fixe à tout niveau
   image: s.thumbnail,
 }));
 
