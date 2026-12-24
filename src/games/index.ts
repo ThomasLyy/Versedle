@@ -54,10 +54,16 @@ import pgrSchedule from "./pgr/schedule.json" with { type: "json" };
 import pokemon from "./pokemon/characters.json" with { type: "json" };
 import pokemonSchedule from "./pokemon/schedule.json" with { type: "json" };
 import pokemonGenSchedules from "./pokemon/schedule-gen.json" with { type: "json" };
+import soulcalibur from "./soulcalibur/characters.json" with { type: "json" };
+import soulcaliburSchedule from "./soulcalibur/schedule.json" with { type: "json" };
 import starWars from "./star-wars/characters.json" with { type: "json" };
 import starWarsSchedule from "./star-wars/schedule.json" with { type: "json" };
+import streetFighter from "./street-fighter/characters.json" with { type: "json" };
+import streetFighterSchedule from "./street-fighter/schedule.json" with { type: "json" };
 import summonerswar from "./summonerswar/characters.json" with { type: "json" };
 import summonerswarSchedule from "./summonerswar/schedule.json" with { type: "json" };
+import tekken from "./tekken/characters.json" with { type: "json" };
+import tekkenSchedule from "./tekken/schedule.json" with { type: "json" };
 import umamusume from "./umamusume/characters.json" with { type: "json" };
 import umamusumeSchedule from "./umamusume/schedule.json" with { type: "json" };
 import valorant from "./valorant/characters.json" with { type: "json" };
@@ -575,6 +581,60 @@ const all: GameDef[] = [
     ],
     characters: guiltyGear,
     schedule: guiltyGearSchedule,
+  },
+  {
+    slug: "tekken",
+    categories: ["video-game"],
+    accent: "#ff6b6b",
+    featured: ["Jin", "Kazuya", "Heihachi", "King", "Nina"],
+    title: "Tekken",
+    description: find("le combattant", "fighter"),
+    attributes: [
+      GENDER,
+      exact("species", "Espèce", "Species"),
+      exact("origin", "Origine", "Origin"),
+      exact("style", "Style de combat", "Fighting style"),
+      HEIGHT,
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: tekken,
+    schedule: tekkenSchedule,
+  },
+  {
+    slug: "street-fighter",
+    categories: ["video-game"],
+    accent: "#ffa94d",
+    featured: ["Ryu", "Chun-Li", "Ken", "Cammy", "Blanka"],
+    title: "Street Fighter",
+    description: find("le combattant", "fighter"),
+    attributes: [
+      GENDER,
+      exact("origin", "Origine", "Origin"),
+      exact("style", "Style de combat", "Fighting style"),
+      HEIGHT,
+      exact("blood", "Groupe sanguin", "Blood type"),
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: streetFighter,
+    schedule: streetFighterSchedule,
+  },
+  {
+    slug: "soulcalibur",
+    categories: ["video-game"],
+    accent: "#74c0fc",
+    featured: ["Nightmare", "Ivy", "Mitsurugi", "Sophitia", "Voldo"],
+    title: "SoulCalibur",
+    description: find("le combattant", "fighter"),
+    attributes: [
+      GENDER,
+      exact("origin", "Origine", "Origin"),
+      WEAPON,
+      HEIGHT,
+      exact("blood", "Groupe sanguin", "Blood type"),
+      { key: "arc", label: { fr: "Premier jeu", en: "First game" }, kind: "ordered" },
+    ],
+    characters: soulcalibur,
+    schedule: soulcaliburSchedule,
   },
   {
     slug: "valorant",

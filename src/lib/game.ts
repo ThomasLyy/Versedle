@@ -159,6 +159,9 @@ export function todayKey(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(now);
 }
 
+/** Fêtes de fin d'année, du 20 décembre au 2 janvier : le bandeau s'affiche et s'efface tout seul, chaque année. */
+export const isHolidays = (day: string) => day.slice(5) >= "12-20" || day.slice(5) <= "01-02";
+
 /** Mélange reproductible : même jour, même ordre pour tout le monde (Fisher-Yates sur un générateur mulberry32). */
 export function dailyShuffle<T>(list: T[], day: string): T[] {
   let seed = [...day].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261);
@@ -253,7 +256,11 @@ export function suggest(names: string[], query: string, limit = 10): string[] {
   return [...starts, ...contains].slice(0, limit);
 }
 
+/** Lettres que NFD ne décompose pas. */
+const LETTERS: Record<string, string> = { ø: "o", ł: "l", ß: "ss", ð: "d", œ: "oe", æ: "ae" };
+
 /** Comparaison de noms sans casse, accents ni apostrophe typographique : "noadkoko d'alola" trouve "Noadkoko d’Alola". */
 export function normalize(s: string): string {
-  return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[’‘]/g, "'").toLowerCase().trim();
+  // Ponctuation ignorée : « aki » trouve « A.K.I. », « chun li » trouve « Chun-Li ».
+  return s.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[’‘]/g, "'").toLowerCase().replace(/[øłßðœæ]/g, (c) => LETTERS[c]).replaceAll(".", "").replaceAll("-", " ").trim();
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
+import { isHolidays, parsePlay, playerStats, secondsUntilNextPuzzle, todayKey, type Play } from "@/lib/game";
 import { parseGenPick, preferredGen } from "@/lib/gen";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import type { VersusResult } from "@/lib/achievements";
@@ -16,6 +16,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /** Date du jour à Paris, revérifiée chaque seconde (change d'énigme pile à minuit sans recharger) ; null côté serveur. */
 export function useToday() {
   return useSyncExternalStore(everySecond, () => todayKey(), () => null);
+}
+
+/** Bandeau des fêtes, tout en haut du site. */
+export function HolidayBanner({ lang }: { lang: Locale }) {
+  const today = useToday();
+  if (!today || !isHolidays(today)) return null;
+  return <p className="label bg-brand px-5 py-1.5 text-center text-ink">{dictionaries[lang].holidays}</p>;
 }
 
 /** Partie d'un jour, rangée par id (nom anglais) : elle survit au changement de langue et aux mises à jour des données. */

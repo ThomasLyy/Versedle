@@ -11,25 +11,17 @@ Liste de travail à court terme. Cocher ou supprimer une ligne une fois traitée
 - Univers masqué (`HIDDEN` dans `src/games/index.ts`) : Girls' Frontline (depuis le 24 décembre). Bleach supprimé le 17 décembre.
 - Les images des wikis Fandom ne se téléchargent plus (24 décembre) : le site oppose un contrôle anti-robot, qu'on ne contourne pas. Le texte reste lisible par l'API. Images : wikis Nookipedia, Dustloop, SuperCombo et Wavu, ou Nikke-db.
 
-Pour reprendre : « Univers demandés » (Tekken, Street Fighter, SoulCalibur, puis Final Fantasy et Smash Bros), puis « Débloqués par les images Fandom ».
+Pour reprendre : « Univers demandés » (Final Fantasy et Smash Bros).
 
-## Univers demandés (15 décembre 2026)
+## Jeux de combat (faits le 24 décembre 2026)
 
-Le propriétaire a demandé Tekken, Street Fighter et SoulCalibur. Rien n'est commencé, sauf l'étude des sources.
+Tekken (72), Street Fighter (89) et SoulCalibur (63) sont en place, avec la Taille en indice. Fiches : `scripts/data/<slug>.mjs`.
 
-- [ ] **Faire valider les indices avant de construire.** Proposition :
-  - commun : Genre, Origine (pays), Style de combat regroupé (Karaté, Boxe, Lutte, Kung-fu…), Taille (triée), Premier jeu (trié) ;
-  - Tekken : + Espèce (Humain, Démon, Robot, Animal…) ;
-  - Street Fighter : + Groupe sanguin ;
-  - SoulCalibur : Arme (type) à la place du style, + Alignement si le wiki le donne.
-  - Puis vérifier les doublons et ajouter un indice si besoin, comme pour les autres univers.
-- [ ] **Roster :** persos jouables des jeux principaux, invités compris (Akuma, Noctis, Geralt…). Faire trancher par le propriétaire.
-- [ ] **Sources :** infobox des wikis Fandom `tekken`, `streetfighter`, `soulcalibur` (API MediaWiki, `mediawiki()` dans `scripts/lib.mjs`).
-  - Tekken : `gender`, `species`, `origin`, `style`, `height`, `game`, `hair`, `blood type`, `status`.
-  - Street Fighter : `birthplace`, `height`, `bloodtype`, `style`, `hair`, `eyes`.
-  - SoulCalibur : `name`, `games`… (champs à relever, l'infobox est longue).
-  - Portraits : champ `image` de l'infobox, à contrôler sur planche contact.
-- [ ] Noms français : les jeux gardent les noms anglais, sauf exceptions à relever.
+- [ ] **Absents faute de portrait :**
+  - Tekken : Roger, Josie Rizal, Katarina Alves, Gigas, Lucky Chloe, Master Raven, Gon ;
+  - Street Fighter : Tifa Lockhart ;
+  - SoulCalibur : Link, l'Apprenti de Vador, Demuth, Olcadan, Night Terror, Edge Master, Elysium et les bonus de SoulCalibur IV.
+- [ ] **Jumeaux :** Yun et Yang (Street Fighter) ont les mêmes indices, comme dans les jeux : proposables, mais jamais réponse du jour.
 
 ## Univers demandés (16 décembre 2026)
 
@@ -233,14 +225,3 @@ Relevé du 13 décembre 2026 : rosters des wikis Fandom comparés par nom aux po
 - [ ] **Apex Legends**, univers abandonné pour l'instant, 24 portraits trouvés sur 28. Il manque Rampart, Seer, Newcastle et Vantage.
   - Images : vignettes des guides de cosplay d'EA (https://www.ea.com/games/apex-legends/community-resources).
   - Avant de le reprendre : lire la politique de contenu d'EA (https://help.ea.com/en/articles/security-and-rules/ea-content-policy/), qui autorise les sites de fans mais interdit les « fan games ».
-- [ ] **Tekken**, 34 portraits trouvés. Il manque :
-  - combattants (38) : Armor King, Armor King II, Azucena, Bryan Fury, Christie Monteiro, Claudio Serafino, Devil Jin, Eddy Gordo, Eliza, Fahkumram, Forest Law, Gigas, Jack, Jinpachi Mishima, Josie Rizal, Katarina Alves, King (le premier), Kuma (le premier), Kunimitsu, Kunimitsu II, Lars Alexandersson, Lidia Sobieska, Lucky Chloe, Master Raven, Miary Zo, Miguel Caballero Rojo, Prototype Jack, Raven, Reina, Robert Richards (Bob), Roger, Roger Jr., Sergei Dragunov, Shaheen, Tiger Jackson, True Ogre, Victor Chevalier, Zafina ;
-  - formes, boss et persos secondaires (11) : Alex, Angel, Angel Jin, Azazel, Combot, Crow, Devil Kazumi, Devil Kazuya, Gon, Miharu Hirano, Violet ;
-  - invités (6) : Akuma, Clive Rosfield, Geese Howard, Negan, Noctis, Yujiro Hanma.
-- [ ] **Street Fighter**, 31 portraits trouvés. Il manque :
-  - combattants (54) : A.K.I., Abel, Abigail, Akira, Alex, Arjun, Cody, Decapre, Eagle, Ed, El Fuerte, Elena, F.A.N.G, Falke, G, Gen, Gill, Guy, Hakan, Hugo, Ibuki, Ingrid, Jamie, JP, Juli, Juni, Kimberly, Kolin, Laura, Lily, Lucia, Luke, Maki, Makoto, Manon, Marisa, Menat, Necalli, Necro, Oro, Q, R. Mika, Rashid, Remy, Rolento, Rufus, Sean, Sodom, T. Hawk, Twelve, Urien, Yang, Yun, Zeku ;
-  - formes alternatives (5) : Evil Ryu, Kage, Oni, Shin Akuma, Violent Ken ;
-  - persos du premier jeu (5) : Geki, Joe, Lee, Mike, Retsu.
-- [ ] **SoulCalibur**, 3 portraits trouvés (Kilik, Maxi, Xianghua). Il manque :
-  - persos principaux (17) : Amy, Astaroth, Cervantes, Inferno, Ivy, Mitsurugi, Nightmare, Raphael, Seong Mi-na, Siegfried, Sophitia, Taki, Talim, Tira, Voldo, Yoshimitsu, Zasalamel ;
-  - les persos d'un seul ou de quelques épisodes et les invités : roster à établir.
