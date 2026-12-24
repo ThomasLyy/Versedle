@@ -27,6 +27,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: { 
       { kind: "universe", fr: "Tekken, avec 72 combattants, du premier épisode à Tekken 8.", en: "Tekken, with 72 fighters, from the first game to Tekken 8." },
       { kind: "universe", fr: "Street Fighter, avec 89 combattants, de Ryu à Yasmine.", en: "Street Fighter, with 89 fighters, from Ryu to Yasmine." },
       { kind: "universe", fr: "SoulCalibur, avec 63 combattants, de Soul Edge à SoulCalibur VI.", en: "SoulCalibur, with 63 fighters, from Soul Edge to SoulCalibur VI." },
+      { kind: "feature", fr: "Sur mobile, les longs titres d'univers (Umamusume, Summoner's War…) ne sont plus coupés.", en: "On mobile, long universe titles (Umamusume, Summoner's War…) are no longer cut off." },
     ],
   },
   {

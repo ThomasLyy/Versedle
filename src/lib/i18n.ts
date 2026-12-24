@@ -35,7 +35,7 @@ export const dictionaries = {
     refuse: "Refuser",
     heroTag: (n: number) => `Round du jour · ${n} univers`,
     ogTag: "Un perso à trouver par univers, chaque jour",
-    holidays: "Joyeuses fêtes de fin d'année à toutes et à tous !",
+    holidays: "Joyeuses fêtes de fin d'année !",
     updateNotice: "Nouveautés",
     updateSee: "Voir les nouveautés",
     updateSkip: "Passer",
