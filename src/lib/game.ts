@@ -1,3 +1,4 @@
+import { isGen } from "./gen.ts";
 import type { Locale } from "./i18n";
 
 export type Value = string | number | string[];
@@ -35,6 +36,8 @@ export type GameDef = {
   attributes: Attribute[];
   characters: Record<string, Localized<Value>>[];
   schedule: Schedule;
+  /** Un calendrier par palier de générations (gen.ts), si l'univers en propose. */
+  genSchedules?: Record<string, Schedule>;
 };
 
 /** `id` : nom anglais, stable d'une langue à l'autre et quand la liste change. */
@@ -49,6 +52,8 @@ export type Game = {
   attributes: (Omit<Attribute, "label" | "zero"> & { label: string; zero?: string })[];
   characters: Character[];
   start: string;
+  /** Le joueur peut se limiter aux premières générations. */
+  gens?: boolean;
 };
 
 export function localize<T extends Value>(v: Localized<T>, lang: Locale): T {
@@ -70,6 +75,7 @@ export function localizeGame(def: GameDef, lang: Locale): Game {
         }) as Character,
     ),
     start: def.schedule.start,
+    ...(def.genSchedules && { gens: true }),
   };
 }
 
@@ -192,19 +198,21 @@ export function answerId(schedule: Schedule, day: string): string | undefined {
 }
 
 /** Partie d'un jour : ids essayés dans l'ordre, trouvée ou non, jouée après coup (depuis l'historique) ou non.
- * revealed : id de la réponse, si le joueur l'a fait révéler ; kept : il a choisi de la garder dans sa collection. */
-export type Play = { guesses: string[]; won: boolean; late: boolean; revealed?: string; kept?: boolean };
+ * revealed : id de la réponse, si le joueur l'a fait révéler ; kept : il a choisi de la garder dans sa collection.
+ * gen : palier de générations joué ; absent : toutes. */
+export type Play = { guesses: string[]; won: boolean; late: boolean; revealed?: string; kept?: boolean; gen?: number };
 
 /** Partie lue d'une source non sûre (localStorage, requête) : champs mal formés ignorés, null si inutilisable. */
 export function parsePlay(p: unknown): Play | null {
   if (!p || typeof p !== "object" || !Array.isArray((p as Play).guesses)) return null;
-  const { guesses, won, late, revealed, kept } = p as Record<string, unknown> & { guesses: unknown[] };
+  const { guesses, won, late, revealed, kept, gen } = p as Record<string, unknown> & { guesses: unknown[] };
   return {
     guesses: guesses.filter((g): g is string => typeof g === "string"),
     won: won === true,
     late: late === true,
     ...(typeof revealed === "string" && { revealed }),
     ...(typeof kept === "boolean" && { kept }),
+    ...(isGen(gen) && { gen }),
   };
 }
 
