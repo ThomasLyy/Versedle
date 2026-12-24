@@ -26,6 +26,7 @@ export const changelog: { date: string; title: Record<Locale, string>; items: { 
     items: [
       { kind: "feature", fr: "Joue jusqu'à la génération de ton choix, de la 1re à la 8e, ou avec toutes. Chaque choix a son propre Pokémon du jour.", en: "Play up to the generation of your choice, from 1 to 8, or with all of them. Each choice has its own Pokémon of the day." },
       { kind: "feature", fr: "Un seul choix par énigme, fixé au premier essai. La collection est commune ; le classement ne compte que les parties avec toutes les générations.", en: "One choice per puzzle, locked from the first guess. The collection is shared; the leaderboard only counts games with all generations." },
+      { kind: "feature", fr: "En versus aussi : le créateur du salon choisit les générations, pour les deux joueurs.", en: "In versus too: the room creator picks the generations, for both players." },
     ],
   },
   {

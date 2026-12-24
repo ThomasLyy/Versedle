@@ -5,4 +5,4 @@ import type { UniverseCard } from "@/components/versus";
 
 /** Univers proposés au versus, avec un portrait chacun. */
 export const versusUniverses = (locale: Locale): UniverseCard[] =>
-  games.map((g) => ({ slug: g.slug, title: localize(g.title, locale), accent: g.accent, image: featuredCharacters(g, locale)[0]?.image }));
+  games.map((g) => ({ slug: g.slug, title: localize(g.title, locale), accent: g.accent, gens: !!g.genSchedules, image: featuredCharacters(g, locale)[0]?.image }));
