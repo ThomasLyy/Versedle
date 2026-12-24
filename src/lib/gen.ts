@@ -7,7 +7,8 @@ export const isGen = (v: unknown): v is number => Number.isInteger(v) && (v as n
 /** Persos d'un palier : les formes suivent leur génération d'apparition (Méga-Florizarre : 6). */
 export const upToGen = <C extends object>(characters: C[], gen: number) => characters.filter((c) => (c as { generation: number }).generation <= gen);
 
-export const limitGame = (game: Game, gen?: number): Game => (gen ? { ...game, characters: upToGen(game.characters, gen) } : game);
+/** Univers sans paliers (salon versus mélangé) : jeu inchangé. */
+export const limitGame = (game: Game, gen?: number): Game => (gen && game.gens ? { ...game, characters: upToGen(game.characters, gen) } : game);
 
 /** Un palier et le jour où il a été choisi ou joué ; sans gen : toutes les générations. */
 export type GenPick = { day: string; gen?: number };

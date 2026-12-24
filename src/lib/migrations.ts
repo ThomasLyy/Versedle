@@ -99,6 +99,8 @@ export const migrations: { id: number; sql: string }[] = [
     create index versus_matches_user0 on versus_matches (user0, finished_at desc);
     create index versus_matches_user1 on versus_matches (user1, finished_at desc)`,
   },
+  // Palier de générations du salon (gen.ts) ; null : toutes.
+  { id: 7, sql: `alter table versus_rooms add column max_gen int` },
 ];
 
 /** Joue les migrations manquantes, une instance à la fois (verrou consultatif : le conteneur peut démarrer 2 instances). */

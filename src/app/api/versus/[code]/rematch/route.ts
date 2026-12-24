@@ -13,7 +13,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
     if (seat === null || r.status !== "finished") return { status: 409 };
     if (r.rematch) return { code: r.rematch };
     const { rows } = await c.query<{ pseudo: string }>("select pseudo from versus_players where code = $1 and seat = $2", [r.code, seat]);
-    const created = await createRoom(c, r.slugs, r.best_of, r.draw_on_tie, rows[0].pseudo, user);
+    const created = await createRoom(c, r.slugs, r.best_of, r.draw_on_tie, rows[0].pseudo, user, r.max_gen);
     await c.query("update versus_rooms set rematch = $2 where code = $1", [r.code, created.code]);
     return created;
   });

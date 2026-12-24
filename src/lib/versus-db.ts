@@ -4,7 +4,7 @@ import { getGame } from "@/games";
 import { localGame } from "@/lib/answers";
 import { answerId, compare, localize, todayKey, type Verdict } from "@/lib/game";
 import type { Locale } from "@/lib/i18n";
-import { matchWinner, newCode, pastAnswers, roundResult, type BestOf, type Seat, type Side } from "@/lib/versus";
+import { matchWinner, newCode, drawable, roundResult, type BestOf, type Seat, type Side } from "@/lib/versus";
 
 /** Pause entre deux manches, au plus : le récap reste affiché jusqu'à ce que les deux joueurs soient prêts. */
 const BETWEEN_ROUNDS_MS = 30_000;
@@ -37,6 +37,7 @@ export type VersusState = {
   bestOf: BestOf;
   drawOnTie: boolean; // égalité d'essais : manche nulle, sinon le plus rapide gagne
   slugs: string[];
+  gen?: number; // palier de générations (Pokémon) ; absent : toutes
   players: { pseudo: string; online: boolean }[];
   wins: [number, number];
   winner: Seat | null;
@@ -49,6 +50,7 @@ export type VersusState = {
 type Room = {
   code: string;
   slugs: string[];
+  max_gen: number | null;
   best_of: BestOf;
   draw_on_tie: boolean;
   status: VersusState["status"];
@@ -108,7 +110,7 @@ export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, 
   const client = await pool.connect();
   try {
     await client.query("begin");
-    const { rows } = await client.query<Room>("select code, slugs, best_of, draw_on_tie, status, wins, winner, rematch from versus_rooms where code = $1 for update", [code]);
+    const { rows } = await client.query<Room>("select code, slugs, max_gen, best_of, draw_on_tie, status, wins, winner, rematch from versus_rooms where code = $1 for update", [code]);
     if (!rows[0]) {
       await client.query("rollback");
       return null;
@@ -125,12 +127,12 @@ export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, 
   }
 }
 
-/** Tire l'univers puis le perso d'une manche parmi les réponses déjà passées (jamais celle du jour ni une à venir), sans répéter
+/** Tire l'univers puis le perso d'une manche parmi ceux que donne drawable (jamais la réponse du jour), sans répéter
  * ceux du salon. Univers ouvert aujourd'hui (rien de passé) : tiré seulement si aucun autre ne peut l'être. */
-function draw(slugs: string[], used: Set<string>, today = todayKey()): { slug: string; answer: string } {
+function draw(slugs: string[], used: Set<string>, gen?: number, today = todayKey()): { slug: string; answer: string } {
   const pools = slugs.map((slug) => {
     const def = getGame(slug)!;
-    const past = pastAnswers(def.schedule, today);
+    const past = drawable(def, today, gen);
     const todays = answerId(def.schedule, today);
     return { slug, ids: past, fallback: def.characters.map((c) => String(localize(c.name, "en"))).filter((id) => id !== todays) };
   });
@@ -145,7 +147,7 @@ function draw(slugs: string[], used: Set<string>, today = todayKey()): { slug: s
 
 export async function startRound(c: PoolClient, room: Room, n: number, delayMs: number) {
   const { rows } = await c.query<{ slug: string; answer: string }>("select slug, answer from versus_rounds where code = $1", [room.code]);
-  const { slug, answer } = draw(room.slugs, new Set(rows.map((r) => `${r.slug}:${r.answer}`)));
+  const { slug, answer } = draw(room.slugs, new Set(rows.map((r) => `${r.slug}:${r.answer}`)), room.max_gen ?? undefined);
   await c.query(
     "insert into versus_rounds (code, n, slug, answer, started_at) values ($1, $2, $3, $4, now() + make_interval(secs => $5))",
     [room.code, n, slug, answer, delayMs / 1000],
@@ -163,14 +165,14 @@ export async function pruneRooms(pool: Pool) {
 
 /** Crée un salon : le créateur prend le siège 0. Une seule requête (salon et siège ensemble), sur la connexion donnée :
  * la revanche passe celle qui tient déjà le salon verrouillé, sans en prendre une 2e au pool. */
-export async function createRoom(c: Queryable, slugs: string[], bestOf: BestOf, drawOnTie: boolean, pseudo: string, userId: string | null) {
+export async function createRoom(c: Queryable, slugs: string[], bestOf: BestOf, drawOnTie: boolean, pseudo: string, userId: string | null, gen: number | null) {
   const token = newToken();
   for (let tries = 0; tries < 5; tries++) {
     const code = newCode();
     const { rowCount } = await c.query(
-      `with room as (insert into versus_rooms (code, slugs, best_of, draw_on_tie) values ($1, $2, $3, $7) on conflict do nothing returning code)
+      `with room as (insert into versus_rooms (code, slugs, best_of, draw_on_tie, max_gen) values ($1, $2, $3, $7, $8) on conflict do nothing returning code)
        insert into versus_players (code, seat, token_hash, pseudo, user_id) select code, 0, $4, $5, $6 from room`,
-      [code, slugs, bestOf, hashToken(token), pseudo, userId, drawOnTie],
+      [code, slugs, bestOf, hashToken(token), pseudo, userId, drawOnTie, gen],
     );
     if (rowCount) return { code, token }; // sinon code déjà pris : on en tire un autre
   }
@@ -272,7 +274,7 @@ export async function heartbeat(c: PoolClient, room: Room, seat: Seat | null) {
 
 /** État du salon vu par un siège : couleurs de l'adversaire, mais ni ses persos ni la réponse avant la fin de la manche. */
 export async function view(c: Queryable, code: string, seat: Seat | null, lang: Locale): Promise<VersusState> {
-  const { rows } = await c.query<Room & { now: Date }>("select code, slugs, best_of, draw_on_tie, status, wins, winner, rematch, now() as now from versus_rooms where code = $1", [code]);
+  const { rows } = await c.query<Room & { now: Date }>("select code, slugs, max_gen, best_of, draw_on_tie, status, wins, winner, rematch, now() as now from versus_rooms where code = $1", [code]);
   const room = rows[0];
   const { players, rounds, guesses } = await load(c, code);
   const now = room.now.getTime();
@@ -316,6 +318,7 @@ export async function view(c: Queryable, code: string, seat: Seat | null, lang: 
     bestOf: room.best_of,
     drawOnTie: room.draw_on_tie,
     slugs: room.slugs,
+    ...(room.max_gen && { gen: room.max_gen }),
     players: players.map((p) => ({ pseudo: p.pseudo, online: now - p.last_seen.getTime() < 15_000 })),
     wins: room.wins,
     winner: room.winner,

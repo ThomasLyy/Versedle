@@ -5,15 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { displayName, useSession } from "@/components/account";
 import { localVersus, saveVersusResult } from "@/components/daily";
+import { GenPicker } from "@/components/gen-picker";
 import { Avatar, GuessRows, VERDICT_STYLE } from "@/components/guess-rows";
 import { normalize, suggest, type Game } from "@/lib/game";
+import { limitGame } from "@/lib/gen";
 import { track } from "@/lib/analytics";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
 import { BEST_OF, MAX_UNIVERSES, defaultPseudo, triesLeftLimit, type BestOf, type Seat } from "@/lib/versus";
 import type { RoundView, VersusState } from "@/lib/versus-db";
 
-export type UniverseCard = { slug: string; title: string; accent: string; image?: string };
+export type UniverseCard = { slug: string; title: string; accent: string; image?: string; gens?: boolean };
 
 const field =
   "min-h-11 w-full border-b-2 border-line bg-surface px-4 py-2.5 text-sm placeholder:text-muted focus:border-brand focus:outline-none";
@@ -49,11 +51,13 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
   const [chosen, setChosen] = useState<string[]>([]);
   const [bestOf, setBestOf] = useState<BestOf>(5);
   const [drawOnTie, setDrawOnTie] = useState(true);
+  const [gen, setGen] = useState<number>();
   const [pseudo, setPseudo] = usePseudo();
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const q = normalize(query);
+  const withGens = universes.find((u) => u.gens && chosen.includes(u.slug));
   const shown = universes.filter((u) => !q || normalize(u.title).includes(q));
 
   function toggle(slug: string) {
@@ -70,7 +74,7 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
     const r = await fetch("/api/versus", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slugs: chosen, bestOf, drawOnTie, pseudo: p }),
+      body: JSON.stringify({ slugs: chosen, bestOf, drawOnTie, pseudo: p, ...(withGens && gen && { gen }) }),
     }).catch(() => null);
     if (!r?.ok) {
       setBusy(false);
@@ -116,6 +120,11 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
           })}
         </ul>
       </fieldset>
+      {withGens && (
+        <div style={{ "--accent": withGens.accent } as React.CSSProperties}>
+          <GenPicker value={gen} onChange={setGen} lang={lang} hint={t.versusGenHint(withGens.title)} />
+        </div>
+      )}
       <fieldset className="flex flex-col gap-2">
         <legend className="label mb-2 text-muted">{t.versusBestOf}</legend>
         <div className="flex flex-wrap gap-2">
@@ -245,6 +254,8 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   }
   const s = load.state;
   const title = (slug: string) => universes.find((u) => u.slug === slug)?.title ?? slug;
+  // Palier du salon à côté de l'univers concerné.
+  const setting = (slug: string) => (s.gen && universes.find((u) => u.slug === slug)?.gens ? `${title(slug)} (${t.genRange(s.gen)})` : title(slug));
   const serverNow = now + clockOffset;
 
   if (s.seat === null) {
@@ -262,7 +273,7 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   return (
     <div className="flex flex-col gap-6">
       <Scoreboard state={s} lang={lang} />
-      <p className="text-sm text-muted">{[...s.slugs.map(title), t.versusTieRule(s.drawOnTie)].join(" · ")}</p>
+      <p className="text-sm text-muted">{[...s.slugs.map(setting), t.versusTieRule(s.drawOnTie)].join(" · ")}</p>
       {s.status === "waiting" ? (
         <Invite code={code} lang={lang} />
       ) : s.status === "finished" ? (
@@ -443,7 +454,8 @@ function Playing({
 }) {
   const t = dictionaries[lang];
   const round = state.round!;
-  const game = useGame(round.slug, lang);
+  const full = useGame(round.slug, lang);
+  const game = useMemo(() => full && limitGame(full, state.gen), [full, state.gen]);
   const lastGame = useGame(state.last?.slug, lang);
   const [input, setInput] = useState("");
   const [error, setError] = useState("");

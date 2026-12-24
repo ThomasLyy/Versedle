@@ -24,7 +24,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
     );
     const round = rows[0];
     if (!round || round.n !== n || !round.started || round.ended || round.gave_up[seat]) return { status: 409 };
-    if (!localGame(round.slug, lang)?.characters.some((ch) => ch.id === guess)) return { status: 400 };
+    if (!localGame(round.slug, lang, r.max_gen ?? undefined)?.characters.some((ch) => ch.id === guess)) return { status: 400 };
     const mine = await c.query<{ guess: string }>("select guess from versus_guesses where code = $1 and n = $2 and seat = $3", [r.code, n, seat]);
     const tried = mine.rows.map((g) => g.guess);
     if (tried.includes(round.answer) || tried.includes(guess)) return { status: 409 };

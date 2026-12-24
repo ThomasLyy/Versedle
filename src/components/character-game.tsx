@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { NewAchievements, useSeenInit, type UniverseMeta } from "@/components/achievements";
 import { Countdown, loadCollection, loadGen, loadPlay, saveGen, savePlay, Stats, usePlays, useToday } from "@/components/daily";
+import { GenPicker } from "@/components/gen-picker";
 import { Avatar, GuessRows, VERDICT_EMOJI } from "@/components/guess-rows";
 import { RankNote } from "@/components/leaderboard";
 import { SignupPrompt } from "@/components/signup-prompt";
 import { track } from "@/lib/analytics";
 import { isDay, normalize, REVEAL_AFTER, suggest, type Game, type Play, type Verdict } from "@/lib/game";
-import { GENS, limitGame } from "@/lib/gen";
+import { limitGame } from "@/lib/gen";
 import type { GuessResponse } from "@/lib/guess";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
@@ -44,18 +45,7 @@ function GenGame({ game, ...props }: Omit<BoardProps, "gen" | "onLock">) {
           <span className="text-muted">{t.genLocked}</span>
         </p>
       ) : (
-        <fieldset className="flex flex-col gap-2">
-          <legend className="label mb-2 text-muted">{t.genPick}</legend>
-          <div className="flex flex-wrap gap-2">
-            {[...Array.from({ length: GENS }, (_, i) => i + 1), undefined].map((n) => (
-              <label key={n ?? "all"} className="chip cursor-pointer has-checked:bg-accent has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-brand">
-                <input type="radio" name="gen" checked={gen === n} onChange={() => saveGen(game.slug, n)} className="sr-only" />
-                {n ?? t.genAll}
-              </label>
-            ))}
-          </div>
-          <p className="text-xs text-muted">{t.genHint}</p>
-        </fieldset>
+        <GenPicker value={gen} onChange={(n) => saveGen(game.slug, n)} lang={props.lang} hint={t.genHint} />
       )}
       <PlayLoader key={gen ?? "all"} {...props} game={limited} gen={gen} onLock={setLocked} />
     </div>
