@@ -11,6 +11,7 @@ import {
   normalize,
   dailyShuffle,
   isDay,
+  isHolidays,
   isPlayable,
   playerStats,
   secondsUntilNextPuzzle,
@@ -25,6 +26,10 @@ import { pickLocale } from "./i18n.ts";
 const num: Attribute = { key: "h", label: "Taille", kind: "ordered" };
 const exact: Attribute = { key: "t", label: "Type", kind: "exact" };
 const a = { name: "A", h: 2, t: "Feu" };
+
+test("isHolidays : du 20 décembre au 2 janvier inclus", () => {
+  assert.deepEqual(["2026-12-19", "2026-12-20", "2026-12-31", "2027-01-02", "2027-01-03", "2027-07-14"].map(isHolidays), [false, true, true, true, false, false]);
+});
 
 test("compare : partialWith, le type 1 proposé est le type 2 de la réponse", () => {
   const t1: Attribute = { key: "t1", label: "Type 1", kind: "exact", partialWith: "t2" };

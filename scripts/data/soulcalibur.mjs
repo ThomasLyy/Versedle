@@ -1,0 +1,147 @@
+// SoulCalibur : combattants jouables de Soul Edge à SoulCalibur VI, invités et persos bonus de SoulCalibur III compris.
+// Origine, arme, taille, groupe sanguin : wiki Fandom « Soulcalibur » (texte lu par l'API), et fiches officielles de Broken Destiny (Rock).
+// Origine : pays actuel. Taille : la plus récente (chronologie de SoulCalibur VI quand le perso y est). Arme regroupée en familles.
+// Arc = premier épisode où le perso est jouable (Amy : III, simple figurante dans II).
+// Absents faute de portrait : Link, l'Apprenti de Vador, Demuth, Olcadan, Night Terror, Edge Master, Elysium et les bonus de SoulCalibur IV.
+export const franchise = "Soulcalibur";
+export const columns = ["name", "gender", "origin", "weapon", "height", "blood", "arc"];
+// Troisième valeur : l'année de sortie, pour le tri (Broken Destiny n'a pas de numéro).
+export const arcs = [
+  ["Soul Edge", "Soul Edge", 1995],
+  ["SoulCalibur", "SoulCalibur", 1998],
+  ["SoulCalibur II", "SoulCalibur II", 2002],
+  ["SoulCalibur III", "SoulCalibur III", 2005],
+  ["SoulCalibur IV", "SoulCalibur IV", 2008],
+  ["Broken Destiny", "Broken Destiny", 2009],
+  ["SoulCalibur V", "SoulCalibur V", 2012],
+  ["SoulCalibur VI", "SoulCalibur VI", 2018],
+];
+export const EN = {
+  Homme: "Male", Femme: "Female", Aucun: "None", Inconnu: "Unknown", Inconnue: "Unknown",
+  Japon: "Japan", "Corée du Sud": "South Korea", Chine: "China", "Grèce": "Greece", Allemagne: "Germany", "Royaume-Uni": "United Kingdom",
+  Espagne: "Spain", Italie: "Italy", "Norvège": "Norway", "États-Unis": "United States",
+  "Empire de Grandall": "Grandall Empire", "Royaume de Dalkia": "Dalkia Kingdom", "Le Bunker": "The Bunker",
+  "Épée": "Sword", "Épée et bouclier": "Sword and shield", Espadon: "Greatsword", Sabre: "Saber", "Rapière": "Rapier", "Deux lames": "Dual blades",
+  "Double lame": "Double-bladed sword", "Arme d'hast": "Polearm", "Bâton": "Staff", Hache: "Axe", Masse: "Mace", Faux: "Scythe",
+  "Lame annulaire": "Ring blade", "Épée-fouet": "Snake sword", Dagues: "Daggers", "Lames de coude": "Elbow blades", "Bottes à lames": "Bladed boots",
+  "Dark Vador": "Darth Vader", Tambourins: "Tambourines", Orbe: "Orb", "Lames enchaînées": "Chained blades", "Sabre laser": "Lightsaber", Poings: "Fists",
+  "Énergie": "Energy", "Son propre corps": "Own body", "Mimétisme": "Mimicry",
+};
+
+// Images : wiki SuperCombo (SoulCalibur VI), Databank de Star Wars, puis les sites officiels des anciens épisodes, copiés par la Wayback Machine.
+export const IMAGE_WIKI = "https://wiki.supercombo.gg/api.php";
+const WEB = "https://web.archive.org/web/";
+export const IMAGES = {
+  ...Object.fromEntries(
+    ["2B", "Amy", "Astaroth", "Azwel", "Cassandra", "Cervantes", "Haohmaru", "Hilde", "Hwang", "Ivy", "Kilik", "Maxi", "Mitsurugi", "Nightmare",
+      "Raphael", "Setsuka", "Siegfried", "Sophitia", "Taki", "Talim", "Tira", "Voldo", "Yoshimitsu", "Zasalamel"].map((n) => [n, `SCVI_${n}_Face.jpg`]),
+  ),
+  "Geralt": "SCVI_Geralt_Face.jpg", "Grøh": "SCVI_Groh_Face.jpg", "Inferno": "SCVI_Inerno_Face.jpg", "Seong Mi-na": "SCVI_Seong_Face.jpg",
+  "Xianghua": "SCVI_Xiangua_Face.jpg",
+  "Darth Vader": ["https://lumiere-a.akamaihd.net/v1/images/darth-vader-main_4560aff7.jpeg", 480, 70, 340],
+  "Yoda": ["https://lumiere-a.akamaihd.net/v1/images/Yoda-Retina_2a7ecc26.jpeg", 480, 0, 820],
+  // Les .swf sont des animations Flash : le portrait en a été extrait à la main. save() garde les fichiers déjà présents dans public/.
+  "Abelia": [`${WEB}20180416174413id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/abelia_b.jpg#Abelia`, 267, 30, 110],
+  "Abyss": [`${WEB}20180415051143id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/abyss_b.jpg#Abyss`, 142, 40, 130],
+  "Arthur": [`${WEB}20180415051156id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/arthur_b.jpg#Arthur`, 275, 50, 115],
+  "Aurelia": [`${WEB}20180416174700id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/aurelia_b.jpg#Aurelia`, 265, 60, 110],
+  "Chester": [`${WEB}20180416174556id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/chester_b.jpg#Chester`, 215, 15, 110],
+  "Girardot": [`${WEB}20180416173731id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/girardot_b.jpg#Girardot`, 230, 90, 120],
+  "Hualin": [`${WEB}20180416173512id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/hualin_b.jpg#Hualin`, 240, 0, 120],
+  "Li Long": [`${WEB}20180415051213id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/lilong_b.jpg#LiLong`, 180, 0, 150],
+  "Luna": [`${WEB}20180416173638id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/luna_b.jpg#Luna`, 250, 60, 115],
+  "Lynette": [`${WEB}20180223154054id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/lynette_b.jpg#Lynette`, 238, 0, 115],
+  "Miser": [`${WEB}20240604230836id_/https://www.bandainamcoent.co.jp/cs/list/ps2_soulcalibur3/character/img/miser_b.jpg#Miser`, 30, 45, 110],
+  "Revenant": [`${WEB}20180416174717id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/revenant_b.jpg#Revenant`, 165, 25, 135],
+  "Strife": [`${WEB}20180416174534id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/strife_b.jpg#Strife`, 65, 88, 110],
+  "Valeria": [`${WEB}20180223154138id_/http://bandainamcoent.co.jp:80/cs/list/ps2_soulcalibur3/character/img/valeria_b.jpg#Valeria`, 268, 0, 110],
+  "Algol": [`${WEB}20110523063103id_/http://www.soularchive.jp/SC4/character/algol/images/chara_algol.jpg#Algol`, 110, 10, 125],
+  "Dampierre": [`${WEB}20120926083026id_/http://www.soularchive.jp/SCBD/character/images/dampierre1.jpg#Dampierre`, 138, 10, 110],
+  "Kratos": [`${WEB}20120926083054id_/http://www.soularchive.jp/SCBD/character/images/kratos1.jpg#Kratos`, 125, 10, 100],
+  "Lizardman": [`${WEB}20200609223959id_/http://www.soularchive.jp/SCBD/character/images/lizardman.jpg#Lizardman`, 120, 10, 130],
+  "Rock": [`${WEB}20200609224036id_/http://www.soularchive.jp/SCBD/character/images/rock.jpg#Rock`, 72, 108, 100],
+  "Yun-seong": [`${WEB}20140212090544id_/http://www.soularchive.jp/2hd/images/top/img_chara01.png#Yunseong`, 396, 46, 99],
+  "Spawn": [`${WEB}20140212090544id_/http://www.soularchive.jp/2hd/images/top/img_chara01.png#Spawn`, 286, 267, 99],
+  "Necrid": [`${WEB}20140212090544id_/http://www.soularchive.jp/2hd/images/top/img_chara01.png#Necrid`, 506, 267, 99],
+  "Charade": [`${WEB}20140212090544id_/http://www.soularchive.jp/2hd/images/top/img_chara01.png#Charade`, 176, 267, 99],
+  "Heihachi": [`${WEB}20140212090544id_/http://www.soularchive.jp/2hd/images/top/img_chara01.png#Heihachi`, 396, 267, 99],
+  "Patroklos": [`${WEB}20180223154618id_/http://www.soularchive.jp:80/SC5/character/c4.swf#Patroklos`, 0, 0, 133],
+  "Pyrrha": [`${WEB}20180223154640id_/http://www.soularchive.jp:80/SC5/character/c3.swf#Pyrrha`, 23, 0, 132],
+  "Z.W.E.I.": [`${WEB}20180223154656id_/http://www.soularchive.jp:80/SC5/character/c7.swf#ZWEI`, 0, 0, 137],
+  "Natsu": [`${WEB}20181220125313id_/http://www.soularchive.jp:80/SC5/character/c6.swf#Natsu`, 30, 0, 115],
+  "Viola": [`${WEB}20181220125313id_/http://www.soularchive.jp:80/SC5/character/c6.swf#Viola`, 0, 0, 133],
+  "Leixia": [`${WEB}20181006054000id_/http://www.soularchive.jp:80/SC5/character/c16.swf#Leixia`, 40, 8, 105],
+  "Xiba": [`${WEB}20181006053811id_/http://www.soularchive.jp:80/SC5/character/c18.swf#Xiba`, 60, 0, 110],
+  "Ezio": [`${WEB}20181020102326id_/http://www.soularchive.jp:80/SC5/character/c9.swf#Ezio`, 145, 50, 120],
+};
+export const ANILIST = {};
+
+const M = "Homme", F = "Femme", U = "Inconnue", X = "Inconnu", NO = "Aucun";
+const JP = "Japon", KR = "Corée du Sud", CN = "Chine", GR = "Grèce", DE = "Allemagne", UK = "Royaume-Uni", IT = "Italie", FR = "France", GRANDALL = "Empire de Grandall";
+const SHIELD = "Épée et bouclier", HAST = "Arme d'hast", DUAL = "Deux lames", COPY = "Mimétisme", LASER = "Sabre laser";
+
+export const rows = [
+  ["Mitsurugi", M, JP, "Katana", 173, "AB", 1],
+  ["Taki", F, JP, DUAL, 170, "A", 1],
+  ["Li Long", M, CN, "Nunchaku", 168, "B", 1],
+  ["Voldo", M, IT, "Katar", 183, "A", 1],
+  ["Sophitia", F, GR, SHIELD, 168, "B", 1],
+  ["Siegfried", M, DE, "Espadon", 172, "A", 1],
+  ["Rock", M, UK, "Masse", 176, X, 1],
+  ["Seong Mi-na", F, KR, HAST, 162, "A", 1],
+  ["Cervantes", M, "Espagne", DUAL, 182, NO, 1],
+  ["Hwang", M, KR, "Sabre", 176, "AB", 1],
+  ["Ivy", F, UK, "Épée-fouet", 179, X, 2],
+  ["Kilik", M, CN, "Bâton", 169, "A", 2],
+  ["Xianghua", F, CN, "Épée", 152, "B", 2],
+  ["Maxi", M, JP, "Nunchaku", 174, "O", 2],
+  ["Astaroth", M, U, "Hache", 220, NO, 2],
+  ["Nightmare", M, U, "Espadon", 172, X, 2],
+  ["Lizardman", M, GR, "Hache", 202, X, 2],
+  ["Yoshimitsu", M, JP, "Katana", 170, X, 2],
+  ["Inferno", M, U, COPY, U, NO, 2],
+  ["Arthur", M, UK, "Katana", 171, "AB", 2],
+  ["Cassandra", F, GR, SHIELD, 163, "B", 3],
+  ["Raphael", M, FR, "Rapière", 178, "A", 3],
+  ["Talim", F, "Philippines", "Lames de coude", 144, X, 3],
+  ["Yun-seong", M, KR, "Sabre", 176, "O", 3],
+  ["Charade", NO, U, COPY, U, NO, 3],
+  ["Necrid", M, U, "Énergie", 196, X, 3],
+  ["Heihachi", M, JP, "Poings", 179, "B", 3],
+  ["Spawn", M, "États-Unis", "Hache", 190, X, 3],
+  ["Setsuka", F, U, "Katana", 167, "A", 4],
+  ["Tira", F, U, "Lame annulaire", 159, "AB", 4],
+  ["Zasalamel", M, U, "Faux", 183, "B", 4],
+  ["Amy", F, FR, "Rapière", U, X, 4],
+  ["Abyss", M, U, "Faux", U, X, 4],
+  ["Revenant", M, U, DUAL, 182, NO, 4],
+  ["Miser", F, U, "Katana", U, X, 4],
+  ["Hualin", F, CN, "Bâton", 158, "A", 4],
+  ["Valeria", F, IT, "Bottes à lames", 163, "B", 4],
+  ["Lynette", F, "Ukraine", "Tambourins", U, "A", 4],
+  ["Abelia", F, GRANDALL, SHIELD, 167, "O", 4],
+  ["Girardot", M, GRANDALL, HAST, 182, "AB", 4],
+  ["Strife", M, GRANDALL, "Espadon", 164, "B", 4],
+  ["Aurelia", F, "Royaume de Dalkia", "Faux", 168, "O", 4],
+  ["Chester", M, U, "Dagues", 179, "O", 4],
+  ["Luna", F, U, "Épée", 157, "A", 4],
+  ["Hilde", F, DE, HAST, 158, "AB", 5],
+  ["Algol", M, U, "Son propre corps", 196, X, 5],
+  ["Dark Vador", M, "Tatooine", LASER, 203, X, 5],
+  ["Yoda", M, U, LASER, 66, X, 5],
+  ["Dampierre", M, U, "Dagues", U, X, 6],
+  ["Kratos", M, GR, "Lames enchaînées", 213, X, 6],
+  ["Patroklos", M, GR, SHIELD, 177, "B", 7],
+  ["Pyrrha", F, GR, SHIELD, 165, "B", 7],
+  ["Natsu", F, JP, DUAL, 166, "O", 7],
+  ["Leixia", F, CN, "Épée", 149, "B", 7],
+  ["Xiba", M, CN, "Bâton", 164, X, 7],
+  ["Z.W.E.I.", M, U, "Épée", 182, X, 7],
+  ["Viola", F, U, "Orbe", 161, X, 7],
+  ["Ezio", M, IT, "Dagues", 175, X, 7],
+  ["Grøh", M, "Norvège", "Double lame", 181, "A", 8],
+  ["Azwel", M, DE, "Énergie", 185, "AB", 8],
+  ["Geralt", M, U, "Épée", U, X, 8],
+  ["2B", F, "Le Bunker", DUAL, 168, NO, 8],
+  ["Haohmaru", M, JP, "Katana", 173, "A", 8],
+];

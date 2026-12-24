@@ -159,6 +159,9 @@ export function todayKey(now = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(now);
 }
 
+/** Fêtes de fin d'année, du 20 décembre au 2 janvier : le bandeau s'affiche et s'efface tout seul, chaque année. */
+export const isHolidays = (day: string) => day.slice(5) >= "12-20" || day.slice(5) <= "01-02";
+
 /** Mélange reproductible : même jour, même ordre pour tout le monde (Fisher-Yates sur un générateur mulberry32). */
 export function dailyShuffle<T>(list: T[], day: string): T[] {
   let seed = [...day].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261);

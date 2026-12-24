@@ -7,6 +7,7 @@ import { Barlow, Big_Shoulders } from "next/font/google";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import { CookieBanner, CookieSettings } from "@/components/cookie-banner";
+import { HolidayBanner } from "@/components/daily";
 import { LangLinks, LangSwitch } from "@/components/lang-switch";
 import { MobileMenu } from "@/components/mobile-menu";
 import { UpdateNotice } from "@/components/update-notice";
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={locale} className={`${shoulders.variable} ${barlow.variable} h-full antialiased`}>
       {/* Des extensions (antivirus…) injectent des attributs sur <body> avant React. */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
+        <HolidayBanner lang={locale} />
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-5 pt-4 sm:gap-4">
           <Link href={`/${locale}`} aria-label={SITE.name} className="flex min-h-11 items-center">
             <Wordmark />
