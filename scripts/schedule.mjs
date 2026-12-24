@@ -7,6 +7,7 @@ import { randomInt } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { addDays, daysBetween, isUnknown, normalize, orderable, todayKey, twinIds } from "../src/lib/game.ts";
+import { GENS, upToGen } from "../src/lib/gen.ts";
 import { allGames } from "../src/games/index.ts";
 
 const START = "2026-12-01"; // 1re énigme : l'historique remonte jusque-là
@@ -59,6 +60,8 @@ export function extend(schedule, ids, today, pickable = ids) {
   return { start: schedule.start, days };
 }
 
+const hasGens = (slug) => !!allGames.find((g) => g.slug === slug)?.genSchedules;
+
 const read = async (url, fallback) => {
   try {
     return JSON.parse(await readFile(url, "utf8"));
@@ -72,6 +75,16 @@ export async function updateSchedule(slug, characters) {
   const url = new URL(`${slug}/schedule.json`, games);
   const schedule = extend(await read(url, { start: START, days: [] }), characters.map(idOf), todayKey(), pickableIds(slug, characters));
   await writeFile(url, JSON.stringify(schedule));
+  if (!hasGens(slug)) return;
+  // Un calendrier par palier : filtrer le principal dévoilerait ses réponses à venir.
+  const genUrl = new URL(`${slug}/schedule-gen.json`, games);
+  const old = await read(genUrl, {});
+  const byGen = {};
+  for (let gen = 1; gen <= GENS; gen++) {
+    const list = upToGen(characters, gen);
+    byGen[gen] = extend(old[gen] ?? { start: START, days: [] }, list.map(idOf), todayKey(), pickableIds(slug, list));
+  }
+  await writeFile(genUrl, JSON.stringify(byGen));
 }
 
 /** Noms en double une fois normalisés, par langue : le joueur ne pourrait deviner que l'un des deux. */
@@ -109,16 +122,25 @@ async function check(slug, characters) {
   const attributes = allGames.find((g) => g.slug === slug)?.attributes ?? [];
   const off = offScale(attributes, characters, OFF_SCALE_OK[slug]);
   if (off.length) return `${slug} : valeurs hors échelle dans une colonne triée (case rouge sans flèche) : ${[...new Set(off)].slice(0, 5).join(", ")}`;
-  const schedule = await read(new URL(`${slug}/schedule.json`, games), null);
-  if (!schedule) return `${slug} : pas de schedule.json (node scripts/schedule.mjs)`;
+  const main = checkSchedule(slug, slug, await read(new URL(`${slug}/schedule.json`, games), null), characters);
+  if (main || !hasGens(slug)) return main;
+  const byGen = await read(new URL(`${slug}/schedule-gen.json`, games), {});
+  for (let gen = 1; gen <= GENS; gen++) {
+    const bad = checkSchedule(`${slug} (gen ${gen})`, slug, byGen[gen], upToGen(characters, gen));
+    if (bad) return bad;
+  }
+}
+
+function checkSchedule(label, slug, schedule, characters) {
+  if (!schedule) return `${label} : pas de schedule.json (node scripts/schedule.mjs)`;
   const ids = new Set(characters.map(idOf));
   const missing = schedule.days.filter((id) => !ids.has(id));
-  if (missing.length) return `${slug} : persos du calendrier absents des données : ${[...new Set(missing)].slice(0, 5).join(", ")}`;
+  if (missing.length) return `${label} : persos du calendrier absents des données : ${[...new Set(missing)].slice(0, 5).join(", ")}`;
   const pickable = new Set(pickableIds(slug, characters));
   const twins = schedule.days.slice(frozenDays(schedule, todayKey())).filter((id) => !pickable.has(id));
-  if (twins.length) return `${slug} : jumeaux au calendrier (mêmes indices qu'un autre perso) : ${[...new Set(twins)].slice(0, 5).join(", ")} (node scripts/schedule.mjs)`;
+  if (twins.length) return `${label} : jumeaux au calendrier (mêmes indices qu'un autre perso) : ${[...new Set(twins)].slice(0, 5).join(", ")} (node scripts/schedule.mjs)`;
   const ahead = schedule.days.length - daysBetween(schedule.start, todayKey());
-  if (ahead < MIN_AHEAD) return `${slug} : plus que ${ahead} jours tirés d'avance (node scripts/schedule.mjs)`;
+  if (ahead < MIN_AHEAD) return `${label} : plus que ${ahead} jours tirés d'avance (node scripts/schedule.mjs)`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -53,6 +53,7 @@ import pgr from "./pgr/characters.json" with { type: "json" };
 import pgrSchedule from "./pgr/schedule.json" with { type: "json" };
 import pokemon from "./pokemon/characters.json" with { type: "json" };
 import pokemonSchedule from "./pokemon/schedule.json" with { type: "json" };
+import pokemonGenSchedules from "./pokemon/schedule-gen.json" with { type: "json" };
 import starWars from "./star-wars/characters.json" with { type: "json" };
 import starWarsSchedule from "./star-wars/schedule.json" with { type: "json" };
 import summonerswar from "./summonerswar/characters.json" with { type: "json" };
@@ -115,6 +116,7 @@ const all: GameDef[] = [
     ],
     characters: pokemon,
     schedule: pokemonSchedule,
+    genSchedules: pokemonGenSchedules,
   },
   {
     slug: "naruto",

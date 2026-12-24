@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { NewAchievements, useSeenInit, type UniverseMeta } from "@/components/achievements";
-import { Countdown, loadCollection, loadPlay, savePlay, Stats, useToday } from "@/components/daily";
+import { Countdown, loadCollection, loadGen, loadPlay, saveGen, savePlay, Stats, usePlays, useToday } from "@/components/daily";
 import { Avatar, GuessRows, VERDICT_EMOJI } from "@/components/guess-rows";
 import { RankNote } from "@/components/leaderboard";
 import { SignupPrompt } from "@/components/signup-prompt";
 import { track } from "@/lib/analytics";
 import { isDay, normalize, REVEAL_AFTER, suggest, type Game, type Play, type Verdict } from "@/lib/game";
+import { GENS, limitGame } from "@/lib/gen";
 import type { GuessResponse } from "@/lib/guess";
 import { dictionaries, formatDay, type Locale } from "@/lib/i18n";
 
@@ -22,16 +23,52 @@ export function CharacterGame({ game, lang, universes }: { game: Game; lang: Loc
   if (!today) return <div aria-hidden className="h-16 bg-surface" />;
   // Jour passé seulement : un ?day= futur ou mal formé retombe sur aujourd'hui (l'API refuse aussi demain).
   const day = asked && isDay(asked) && asked >= game.start && asked < today ? asked : today;
-  return <PlayLoader key={day} game={game} lang={lang} day={day} today={today} universes={universes} />;
+  const props = { game, lang, day, today, universes, total: game.characters.length };
+  return game.gens ? <GenGame key={day} {...props} /> : <PlayLoader key={day} {...props} />;
+}
+
+/** Univers à paliers : le joueur choisit jusqu'à quelle génération jouer, une fois par énigme (fixé au premier essai).
+ * Le sélecteur est hors du plateau, recréé à chaque changement : il garde le focus clavier. */
+function GenGame({ game, ...props }: Omit<BoardProps, "gen" | "onLock">) {
+  const t = dictionaries[props.lang];
+  usePlays();
+  const { gen, started } = loadGen(game.slug, props.day);
+  const [locked, setLocked] = useState(false); // essai en cours d'envoi, ou essais connus du serveur seulement
+  // Même objet d'un rendu à l'autre : PlayLoader redemande les couleurs quand le jeu change.
+  const limited = useMemo(() => limitGame(game, gen), [game, gen]);
+  return (
+    <div className="flex flex-col gap-6">
+      {started || locked ? (
+        <p className="flex flex-wrap items-baseline gap-x-3 text-sm">
+          <span className="label text-accent">{t.genRange(gen)}</span>
+          <span className="text-muted">{t.genLocked}</span>
+        </p>
+      ) : (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="label mb-2 text-muted">{t.genPick}</legend>
+          <div className="flex flex-wrap gap-2">
+            {[...Array.from({ length: GENS }, (_, i) => i + 1), undefined].map((n) => (
+              <label key={n ?? "all"} className="chip cursor-pointer has-checked:bg-accent has-checked:text-ink has-focus-visible:ring-2 has-focus-visible:ring-brand">
+                <input type="radio" name="gen" checked={gen === n} onChange={() => saveGen(game.slug, n)} className="sr-only" />
+                {n ?? t.genAll}
+              </label>
+            ))}
+          </div>
+          <p className="text-xs text-muted">{t.genHint}</p>
+        </fieldset>
+      )}
+      <PlayLoader key={gen ?? "all"} {...props} game={limited} gen={gen} onLock={setLocked} />
+    </div>
+  );
 }
 
 /** Couleurs des essais, calculées par le serveur : la réponse n'arrive dans la page qu'une fois trouvée ou révélée. */
-async function check(game: Game, lang: Locale, day: string, guesses: string[], reveal = false): Promise<GuessResponse | null> {
+async function check(game: Game, lang: Locale, day: string, guesses: string[], gen?: number, reveal = false): Promise<GuessResponse | null> {
   try {
     const r = await fetch("/api/guess", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ game: game.slug, day, lang, guesses, ...(reveal && { reveal }) }),
+      body: JSON.stringify({ game: game.slug, day, lang, guesses, ...(reveal && { reveal }), ...(gen && { gen }) }),
     });
     return r.ok ? ((await r.json()) as GuessResponse) : null;
   } catch {
@@ -39,11 +76,12 @@ async function check(game: Game, lang: Locale, day: string, guesses: string[], r
   }
 }
 
-type BoardProps = { game: Game; lang: Locale; day: string; today: string; universes: UniverseMeta[] };
+/** game : limité au palier ; total : persos de tout l'univers (collection) ; onLock : le palier ne peut plus changer. */
+type BoardProps = { game: Game; lang: Locale; day: string; today: string; universes: UniverseMeta[]; total: number; gen?: number; onLock?: (locked: boolean) => void };
 
 /** Reprend la partie enregistrée : le serveur redonne les couleurs des essais déjà joués. */
 function PlayLoader(props: BoardProps) {
-  const { game, lang, day } = props;
+  const { game, lang, day, gen } = props;
   const [saved] = useState(() => {
     const play = loadPlay(game.slug, day);
     const ids = new Set(game.characters.map((c) => c.id));
@@ -52,11 +90,11 @@ function PlayLoader(props: BoardProps) {
   const [loaded, setLoaded] = useState<GuessResponse | null>(); // undefined : en cours, null : échec
   useEffect(() => {
     let live = true;
-    check(game, lang, day, saved.guesses, !!saved.revealed).then((r) => live && setLoaded(r));
+    check(game, lang, day, saved.guesses, gen, !!saved.revealed).then((r) => live && setLoaded(r));
     return () => {
       live = false;
     };
-  }, [game, lang, day, saved]);
+  }, [game, lang, day, gen, saved]);
   if (loaded === undefined) return <div aria-hidden className="h-16 bg-surface" />;
   if (loaded === null) {
     return (
@@ -68,7 +106,7 @@ function PlayLoader(props: BoardProps) {
   return <Board {...props} saved={saved} initial={loaded} />;
 }
 
-function Board({ game, lang, day, today, universes, saved, initial }: BoardProps & { saved: Play; initial: GuessResponse }) {
+function Board({ game, lang, day, today, universes, total, gen, onLock, saved, initial }: BoardProps & { saved: Play; initial: GuessResponse }) {
   useSeenInit(universes);
   const t = dictionaries[lang];
   const past = day !== today;
@@ -97,8 +135,13 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
   const guessed = new Set(guesses);
   const ids = (list: number[]) => list.map((i) => game.characters[i].id);
 
+  const locked = pending || guesses.length > 0 || revealed;
+  useEffect(() => onLock?.(locked), [onLock, locked]);
+
+  const save = (play: Play) => savePlay(game.slug, day, { ...play, ...(gen && { gen }) });
+
   function persist(next: number[], extra: Partial<Play> = {}) {
-    savePlay(game.slug, day, {
+    save({
       guesses: ids(next),
       won: answerIndex !== undefined && next.includes(answerIndex),
       late: past,
@@ -110,13 +153,13 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
   async function reveal() {
     if (pending) return;
     setPending(true);
-    const r = await check(game, lang, day, ids(guesses), true);
+    const r = await check(game, lang, day, ids(guesses), gen, true);
     setPending(false);
     if (!r?.answer) return setError(t.checkError);
     setAnswerId(r.answer);
     setRevealed(true);
     if (r.ranked) setRanked(r.ranked);
-    savePlay(game.slug, day, { guesses: ids(guesses), won: false, late: past, revealed: r.answer });
+    save({ guesses: ids(guesses), won: false, late: past, revealed: r.answer });
     track("puzzle_reveal", { universe: game.slug, attempts: guesses.length, mode });
   }
 
@@ -142,7 +185,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
     setInput("");
     setError("");
     setActiveIndex(0);
-    const r = await check(game, lang, day, ids(next));
+    const r = await check(game, lang, day, ids(next), gen);
     setPending(false);
     if (!r) {
       // Rien n'est compté : l'essai est retiré et rendu au champ.
@@ -158,7 +201,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
     setVerdicts(r.rows);
     if (r.answer) setAnswerId(r.answer);
     if (r.ranked) setRanked(r.ranked);
-    savePlay(game.slug, day, { guesses: ids(final), won: r.won, late: past });
+    save({ guesses: ids(final), won: r.won, late: past });
     if (final.length === 1) track("puzzle_start", { universe: game.slug, attempts: 1, mode });
     if (r.won) track("puzzle_win", { universe: game.slug, attempts: final.length, mode });
   }
@@ -186,7 +229,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
     // Au-delà de 8 essais : les 6 premiers, le nombre de lignes sautées, le dernier.
     const shown = rows.length > 8 ? [...rows.slice(0, 6), `⋯ +${rows.length - 7}`, rows[rows.length - 1]] : rows;
     const score = won ? t.shareFound(guesses.length) : t.shareLost(guesses.length);
-    return [t.shareTitle(game.title, formatDay(day, lang)), score, ...shown].join("\n");
+    return [t.shareTitle(gen ? `${game.title} (${t.genRange(gen)})` : game.title, formatDay(day, lang)), score, ...shown].join("\n");
   }
 
   async function share() {
@@ -212,7 +255,7 @@ function Board({ game, lang, day, today, universes, saved, initial }: BoardProps
   const link = "label flex min-h-11 items-center text-accent hover:text-text";
   const collectionLink = (
     <Link href={`/${lang}/${game.slug}/collection`} className={link}>
-      {t.addedToCollection(loadCollection(game.slug, game.start, today).size, game.characters.length)}
+      {t.addedToCollection(loadCollection(game.slug, game.start, today).size, total)}
     </Link>
   );
   // Partage : aperçu du résultat, puis le bouton (et le texte à copier à la main si le presse-papier refuse).

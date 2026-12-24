@@ -1,9 +1,10 @@
 import { compare, isDay, REVEAL_AFTER, type Game, type Verdict } from "./game.ts";
+import { isGen } from "./gen.ts";
 import { hasLocale, type Locale } from "./i18n.ts";
 
-export type GuessRequest = { game: string; day: string; lang: Locale; guesses: string[]; reveal?: boolean };
+export type GuessRequest = { game: string; day: string; lang: Locale; guesses: string[]; reveal?: boolean; gen?: number };
 /** Pourquoi la partie compte ou non au classement du jour (seulement pour un joueur connecté sur l'énigme du jour). */
-export type RankState = "ranked" | "not-signed-in" | "started-signed-out" | "past" | "revealed";
+export type RankState = "ranked" | "not-signed-in" | "started-signed-out" | "past" | "revealed" | "limited";
 /** guesses : la liste du serveur, quand elle diffère de celle envoyée (joueur connecté : le serveur fait foi). */
 export type GuessResponse = { rows: Verdict[][]; won: boolean; answer?: string; ranked?: RankState; guesses?: string[] };
 
@@ -13,12 +14,13 @@ export const MAX_ID = 200;
 
 /** Corps de POST /api/guess ; null si douteux. */
 export function parseGuessRequest(body: unknown): GuessRequest | null {
-  const { game, day, lang, guesses, reveal } = (body ?? {}) as Record<string, unknown>;
+  const { game, day, lang, guesses, reveal, gen } = (body ?? {}) as Record<string, unknown>;
   if (typeof game !== "string" || typeof day !== "string" || !isDay(day) || typeof lang !== "string" || !hasLocale(lang)) return null;
   if (!Array.isArray(guesses) || guesses.length > MAX_GUESSES || !guesses.every((g) => typeof g === "string" && g.length <= MAX_ID)) return null;
   if (new Set(guesses).size !== guesses.length) return null;
   if (reveal !== undefined && typeof reveal !== "boolean") return null;
-  return { game, day, lang, guesses, ...(reveal && { reveal }) };
+  if (gen !== undefined && !isGen(gen)) return null;
+  return { game, day, lang, guesses, ...(reveal && { reveal }), ...(gen !== undefined && { gen }) };
 }
 
 /** Couleurs de chaque essai. La réponse ne sort qu'à la victoire, ou à une révélation permise. null si un essai est invalide. */
