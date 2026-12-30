@@ -33,9 +33,9 @@ before(async () => {
     BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret",
     BETTER_AUTH_URL: "http://localhost:3000",
   });
-  const { register } = await import("../instrumentation.ts");
-  await register();
-  await register(); // une 2e instance qui démarre : rien à refaire, pas d'erreur
+  const { prepareDb } = await import("./prepare-db.ts");
+  await Promise.all([prepareDb(url!), prepareDb(url!)]); // deux instances à la fois : une seule crée les tables
+  await prepareDb(url!); // une autre plus tard : rien à refaire, pas d'erreur
   pool = (await import("./db.ts")).db()!;
   await pool.query(`truncate "user", versus_rooms cascade`);
   for (const [id, name] of [["u1", "Alice"], ["u2", "Bob"], ["u3", "Triche"]]) {

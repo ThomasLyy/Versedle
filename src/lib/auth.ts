@@ -38,7 +38,12 @@ function createAuth() {
     ],
     user: { deleteUser: { enabled: true } },
     // En base : les 2 instances du conteneur partagent les compteurs.
-    rateLimit: { enabled: true, storage: "database" },
+    // Sauf la lecture de session, demandée par chaque page : la compter réveillerait la base (facturée) à chaque visite.
+    rateLimit: { enabled: true, storage: "database", customRules: { "/get-session": false } },
+    // Schéma déjà garanti par prepare-db.ts : le revérifier réveillerait la base à la première visite de chaque instance.
+    advanced: { database: { validateSchema: false } },
+    // Session relue en base une fois par heure au plus, sinon dans son cookie signé.
+    session: { cookieCache: { enabled: true, maxAge: 60 * 60 } },
     hooks: {
       // Le pseudo affiché (casse d'origine) doit être le pseudo réservé : sinon on pourrait afficher celui d'un autre.
       before: createAuthMiddleware(async (ctx) => {
