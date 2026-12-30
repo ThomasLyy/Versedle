@@ -1,6 +1,6 @@
 import type { Pool } from "pg";
 
-/** Nos tables, dans l'ordre. Les tables de Better Auth (user, session, account…) sont créées avant, par lui (voir instrumentation.ts). */
+/** Nos tables, dans l'ordre. Les tables de Better Auth (user, session, account…) sont créées avant, par lui (voir prepare-db.ts). */
 export const migrations: { id: number; sql: string }[] = [
   {
     id: 2,

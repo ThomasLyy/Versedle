@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Portraits : nom de fichier tiré de l'image source, presque jamais modifiés. Sans ça, revérifiés à chaque visite.
+        source: "/characters/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "Content-Security-Policy", value: csp },

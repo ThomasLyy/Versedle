@@ -7,7 +7,7 @@ import type { RankState } from "@/lib/guess";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { formatDuration, topPercent, type Leaderboard } from "@/lib/leaderboard";
 
-/** Classement du jour, relu toutes les 30 s tant que la page est visible. undefined : en cours ; null : indisponible. */
+/** Classement du jour, relu au retour sur l'onglet (en boucle, il garderait la base éveillée, donc facturée). undefined : en cours ; null : indisponible. */
 function useLeaderboard(slug: string, refresh = true) {
   const [board, setBoard] = useState<Leaderboard | null>();
   useEffect(() => {
@@ -20,10 +20,10 @@ function useLeaderboard(slug: string, refresh = true) {
         .catch(() => live && setBoard(null));
     };
     load();
-    const id = refresh ? setInterval(load, 30_000) : undefined;
+    if (refresh) document.addEventListener("visibilitychange", load);
     return () => {
       live = false;
-      clearInterval(id);
+      document.removeEventListener("visibilitychange", load);
     };
   }, [slug, refresh]);
   return board;

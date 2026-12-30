@@ -32,7 +32,7 @@ GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
 ```
 
-Les tables sont créées ou mises à jour au démarrage du serveur (`src/instrumentation.ts`).
+Les tables sont créées ou mises à jour à la première connexion à la base (`src/lib/prepare-db.ts`).
 
 Avant d'ouvrir une pull request :
 
