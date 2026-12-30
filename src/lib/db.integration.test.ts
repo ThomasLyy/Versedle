@@ -266,4 +266,21 @@ test("versus : partie complète, spectateur, salon complet, égalité, prêt, ab
   await pool.query("update versus_rooms set status = 'finished', winner = 0 where code = $1", [code4]);
   const again = await call(mods.rematch.POST, `/api/versus/${code4}/rematch`, { code: code4, cookie: tier.cookie, body: {} });
   assert.equal((await pool.query("select max_gen from versus_rooms where code = $1", [again.body.code])).rows[0].max_gen, 1);
+
+  // Revanche de revanche : ne retire pas un perso des parties précédentes tant qu'il en reste un autre.
+  const { drawable } = await import("./versus.ts");
+  const { games } = await import("../games/index.ts");
+  const ids = drawable(games.find((g) => g.slug === "valorant")!, today);
+  const small = await call(mods.create.POST, "/api/versus", { body: { slugs: ["valorant"], bestOf: 3, pseudo: "Alice" } });
+  let room = small.body.code as string;
+  let cookie = small.cookie;
+  for (const played of [ids.slice(0, 10), ids.slice(10, -1)]) {
+    await pool.query("insert into versus_rounds (code, n, slug, answer, started_at) select $1, i, 'valorant', id, now() from unnest($2::text[]) with ordinality as t(id, i)", [room, played]);
+    await pool.query("update versus_rooms set status = 'finished', winner = 0 where code = $1", [room]);
+    const next = await call(mods.rematch.POST, `/api/versus/${room}/rematch`, { code: room, cookie, body: {} });
+    room = next.body.code;
+    cookie = next.cookie;
+  }
+  await call(mods.join.POST, `/api/versus/${room}/join`, { code: room, body: { pseudo: "Bobby", lang: "en" } });
+  assert.equal((await pool.query("select answer from versus_rounds where code = $1 and n = 1", [room])).rows[0].answer, ids.at(-1));
 });
