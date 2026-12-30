@@ -196,6 +196,10 @@ function useGame(slug: string | undefined, lang: Locale) {
 
 type Load = { state: VersusState } | { error: "not-found" | "network" } | null;
 
+/** Ni geste du joueur ni nouveauté dans le salon depuis ce délai : on cesse d'interroger le serveur, jusqu'au prochain geste.
+ * Un onglet oublié garderait sinon le conteneur et la base éveillés, donc facturés, des nuits entières. */
+const IDLE_MS = 15 * 60_000;
+
 /** Salon : attente, manches en direct (interrogation chaque seconde), fin et revanche. */
 export function VersusRoom({ code, lang, universes }: { code: string; lang: Locale; universes: UniverseCard[] }) {
   const t = dictionaries[lang];
@@ -219,9 +223,25 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   // Partie finie : on ralentit (5 s) jusqu'à voir la revanche de l'adversaire, puis on s'arrête.
   const every = gone || (finished && state?.rematch) ? 0 : finished ? 5000 : 1000;
 
+  const active = useRef(0); // dernier geste ou dernière nouveauté
+  const news = state && [state.status, state.players.length, state.round?.n, state.round?.mine.length, state.round?.theirs.length].join();
+  useEffect(() => {
+    active.current = Date.now();
+  }, [news]);
+  useEffect(() => {
+    const events = ["pointermove", "pointerdown", "keydown", "visibilitychange"];
+    const wake = () => {
+      const slept = Date.now() - active.current >= IDLE_MS;
+      active.current = Date.now();
+      if (slept) refresh();
+    };
+    events.forEach((e) => document.addEventListener(e, wake));
+    return () => events.forEach((e) => document.removeEventListener(e, wake));
+  }, [refresh]);
+
   useEffect(() => {
     let live = true;
-    const tick = () => live && refresh();
+    const tick = () => live && Date.now() - active.current < IDLE_MS && refresh();
     tick();
     // Toutes les secondes, même onglet caché : c'est aussi le signe de vie (60 s sans nouvelle = partie perdue).
     const id = every ? setInterval(tick, every) : undefined;

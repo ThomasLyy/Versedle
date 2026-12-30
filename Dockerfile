@@ -14,6 +14,8 @@ RUN npm run build
 FROM mirror.gcr.io/library/node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8080 HOSTNAME=0.0.0.0
+# Conteneur de 512 Mo (deploy.yml) : le tas de Node est plafonné pour ne pas le dépasser.
+ENV NODE_OPTIONS=--max-old-space-size=384
 # Le serveur autonome ne copie ni public/ ni .next/static : on les ajoute à la main.
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
