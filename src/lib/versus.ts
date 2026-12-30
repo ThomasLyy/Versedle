@@ -1,4 +1,4 @@
-import { answerId, daysBetween, type GameDef, type Schedule } from "./game.ts";
+import { answerId, type GameDef } from "./game.ts";
 import { isGen } from "./gen.ts";
 import { isValidPseudo } from "./pseudo.ts";
 
@@ -79,18 +79,9 @@ export function parsePseudo(raw: unknown): string | null {
 export const defaultPseudo = (typed: string | null, account: string | null | undefined, stored: string) =>
   typed ?? (account || stored);
 
-/** Persos que le versus peut tirer : réponses des jours déjà passés, pour ne jamais dévoiler celle du jour ni une à venir. */
-export function pastAnswers(schedule: Schedule, today: string): string[] {
-  const todays = answerId(schedule, today);
-  // Les calendriers repassent par les mêmes persos : celui du jour est souvent déjà sorti un jour passé.
-  return [...new Set(schedule.days.slice(0, Math.max(0, daysBetween(schedule.start, today))))].filter((id) => id !== todays);
-}
-
-/** Persos à tirer dans un univers. Avec un palier : tout le palier (les jours passés en donneraient trop peu), sans les jumeaux,
- * absents de son calendrier, ni la réponse du jour d'aucun palier. */
+/** Persos à tirer dans un univers : tout son calendrier (ou celui du palier), jumeaux exclus puisqu'ils n'y sont pas. Les jours
+ * passés seuls en donneraient trop peu, et une réponse à venir ne se reconnaît pas parmi tous. Jamais celle du jour, d'aucun palier. */
 export function drawable(def: Pick<GameDef, "schedule" | "genSchedules">, today: string, gen?: number): string[] {
-  const tier = gen && def.genSchedules?.[gen];
-  if (!tier) return pastAnswers(def.schedule, today);
-  const todays = new Set([def.schedule, ...Object.values(def.genSchedules!)].map((s) => answerId(s, today)));
-  return [...new Set(tier.days)].filter((id) => !todays.has(id));
+  const todays = new Set([def.schedule, ...Object.values(def.genSchedules ?? {})].map((s) => answerId(s, today)));
+  return [...new Set((def.genSchedules?.[gen ?? 0] ?? def.schedule).days)].filter((id) => !todays.has(id));
 }

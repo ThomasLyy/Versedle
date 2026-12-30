@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomInt } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { getGame } from "@/games";
 import { localGame } from "@/lib/answers";
-import { answerId, compare, localize, todayKey, type Verdict } from "@/lib/game";
+import { compare, todayKey, type Verdict } from "@/lib/game";
 import type { Locale } from "@/lib/i18n";
 import { matchWinner, newCode, drawable, roundResult, type BestOf, type Seat, type Side } from "@/lib/versus";
 
@@ -128,26 +128,26 @@ export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, 
 }
 
 /** Tire l'univers puis le perso d'une manche parmi ceux que donne drawable (jamais la réponse du jour), sans répéter
- * ceux du salon. Univers ouvert aujourd'hui (rien de passé) : tiré seulement si aucun autre ne peut l'être. */
+ * les manches déjà jouées (used) tant qu'il en reste. */
 function draw(slugs: string[], used: Set<string>, gen?: number, today = todayKey()): { slug: string; answer: string } {
   // Un univers masqué après la création du salon ne se tire plus.
-  const pools = slugs.filter((slug) => getGame(slug)).map((slug) => {
-    const def = getGame(slug)!;
-    const past = drawable(def, today, gen);
-    const todays = answerId(def.schedule, today);
-    return { slug, ids: past, fallback: def.characters.map((c) => String(localize(c.name, "en"))).filter((id) => id !== todays) };
-  });
-  const fresh = (list: string[], slug: string) => list.filter((id) => !used.has(`${slug}:${id}`));
-  const candidates =
-    [pools.map((p) => ({ slug: p.slug, ids: fresh(p.ids, p.slug) })), pools.map((p) => ({ slug: p.slug, ids: p.ids })), pools.map((p) => ({ slug: p.slug, ids: p.fallback }))]
-      .map((level) => level.filter((p) => p.ids.length))
-      .find((level) => level.length) ?? [];
+  const pools = slugs.filter((slug) => getGame(slug)).map((slug) => ({ slug, ids: drawable(getGame(slug)!, today, gen) }));
+  const fresh = pools.map((p) => ({ slug: p.slug, ids: p.ids.filter((id) => !used.has(`${p.slug}:${id}`)) })).filter((p) => p.ids.length);
+  const candidates = fresh.length ? fresh : pools;
   const pick = candidates[randomInt(candidates.length)];
   return { slug: pick.slug, answer: pick.ids[randomInt(pick.ids.length)] };
 }
 
 export async function startRound(c: PoolClient, room: Room, n: number, delayMs: number) {
-  const { rows } = await c.query<{ slug: string; answer: string }>("select slug, answer from versus_rounds where code = $1", [room.code]);
+  // Manches du salon et de ceux dont il est la revanche, de proche en proche (tant qu'ils existent : ROOM_TTL).
+  const { rows } = await c.query<{ slug: string; answer: string }>(
+    `with recursive chain as (
+       select $1::text as code
+       union select r.code from versus_rooms r join chain on r.rematch = chain.code
+     )
+     select slug, answer from versus_rounds where code in (select code from chain)`,
+    [room.code],
+  );
   const { slug, answer } = draw(room.slugs, new Set(rows.map((r) => `${r.slug}:${r.answer}`)), room.max_gen ?? undefined);
   await c.query(
     "insert into versus_rounds (code, n, slug, answer, started_at) values ($1, $2, $3, $4, now() + make_interval(secs => $5))",
