@@ -12,7 +12,7 @@ import { limitGame } from "@/lib/gen";
 import { track } from "@/lib/analytics";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { isValidPseudo } from "@/lib/pseudo";
-import { BEST_OF, MAX_UNIVERSES, defaultPseudo, triesLeftLimit, type BestOf, type Seat } from "@/lib/versus";
+import { ATTEMPT_MS, BEST_OF, MAX_RACERS, MAX_UNIVERSES, RACE_POINTS, RACE_ROUNDS, defaultPseudo, triesLeftLimit, type Seat } from "@/lib/versus";
 import type { RoundView, VersusState } from "@/lib/versus-db";
 
 export type UniverseCard = { slug: string; title: string; accent: string; image?: string; gens?: boolean };
@@ -44,12 +44,13 @@ function usePseudo(): [string, (p: string) => void] {
   return [defaultPseudo(typed, data && displayName(data.user), stored), setTyped];
 }
 
-/** Création d'un salon : 1 à 5 univers, Best of 3/5/7/9, règle d'égalité, pseudo. */
+/** Création d'un salon : 1 à 5 univers, duel (Best of, règle d'égalité) ou course (nombre de manches), pseudo. */
 export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; lang: Locale }) {
   const t = dictionaries[lang];
   const router = useRouter();
   const [chosen, setChosen] = useState<string[]>([]);
-  const [bestOf, setBestOf] = useState<BestOf>(5);
+  const [race, setRace] = useState(false);
+  const [bestOf, setBestOf] = useState(5);
   const [drawOnTie, setDrawOnTie] = useState(true);
   const [gen, setGen] = useState<number>();
   const [pseudo, setPseudo] = usePseudo();
@@ -74,14 +75,14 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
     const r = await fetch("/api/versus", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slugs: chosen, bestOf, drawOnTie, pseudo: p, ...(withGens && gen && { gen }) }),
+      body: JSON.stringify({ slugs: chosen, race, bestOf, drawOnTie, pseudo: p, ...(withGens && gen && { gen }) }),
     }).catch(() => null);
     if (!r?.ok) {
       setBusy(false);
       return setError(r?.status === 404 ? t.versusOff : t.versusCreateError);
     }
     rememberPseudo(p);
-    track("versus_create", { universes: chosen.length, best_of: bestOf });
+    track("versus_create", { universes: chosen.length, best_of: race ? 0 : bestOf }); // 0 : course
     const { code } = (await r.json()) as { code: string };
     router.push(`/${lang}/versus/${code}`);
   }
@@ -126,27 +127,51 @@ export function VersusLobby({ universes, lang }: { universes: UniverseCard[]; la
         </div>
       )}
       <fieldset className="flex flex-col gap-2">
-        <legend className="label mb-2 text-muted">{t.versusBestOf}</legend>
+        <legend className="label mb-2 text-muted">{t.versusMode}</legend>
         <div className="flex flex-wrap gap-2">
-          {BEST_OF.map((n) => (
-            <label key={n} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
-              <input type="radio" name="bestOf" checked={bestOf === n} onChange={() => setBestOf(n)} className="sr-only" />
-              {t.versusBestOfValue(n)}
+          {[false, true].map((mode) => (
+            <label key={String(mode)} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
+              <input
+                type="radio"
+                name="race"
+                checked={race === mode}
+                onChange={() => {
+                  setRace(mode);
+                  setBestOf(5); // seule longueur par défaut commune aux deux modes
+                }}
+                className="sr-only"
+              />
+              {mode ? t.versusModeRace(MAX_RACERS) : t.versusModeDuel}
             </label>
           ))}
         </div>
+        {race && <p className="max-w-prose text-sm text-muted">{t.versusModeRaceHint(RACE_POINTS.join(", "))}</p>}
+        <p className="max-w-prose text-sm text-muted">{t.versusClockHint(ATTEMPT_MS / 1000)}</p>
       </fieldset>
       <fieldset className="flex flex-col gap-2">
-        <legend className="label mb-2 text-muted">{t.versusTie}</legend>
+        <legend className="label mb-2 text-muted">{race ? t.versusRounds : t.versusBestOf}</legend>
         <div className="flex flex-wrap gap-2">
-          {([true, false] as const).map((draw) => (
-            <label key={String(draw)} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
-              <input type="radio" name="drawOnTie" checked={drawOnTie === draw} onChange={() => setDrawOnTie(draw)} className="sr-only" />
-              {draw ? t.versusTieDraw : t.versusTieFastest}
+          {(race ? RACE_ROUNDS : BEST_OF).map((n) => (
+            <label key={n} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
+              <input type="radio" name="bestOf" checked={bestOf === n} onChange={() => setBestOf(n)} className="sr-only" />
+              {race ? t.versusRoundsValue(n) : t.versusBestOfValue(n)}
             </label>
           ))}
         </div>
       </fieldset>
+      {!race && (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="label mb-2 text-muted">{t.versusTie}</legend>
+          <div className="flex flex-wrap gap-2">
+            {([true, false] as const).map((draw) => (
+              <label key={String(draw)} className="chip cursor-pointer has-checked:bg-brand has-checked:text-ink">
+                <input type="radio" name="drawOnTie" checked={drawOnTie === draw} onChange={() => setDrawOnTie(draw)} className="sr-only" />
+                {draw ? t.versusTieDraw : t.versusTieFastest}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <div className="flex max-w-md flex-col gap-2">
         <label htmlFor="vs-pseudo" className="label text-muted">
           {t.pseudoLabel}
@@ -224,7 +249,8 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
   const every = gone || (finished && state?.rematch) ? 0 : finished ? 5000 : 1000;
 
   const active = useRef(0); // dernier geste ou dernière nouveauté
-  const news = state && [state.status, state.players.length, state.round?.n, state.round?.mine.length, state.round?.theirs.length].join();
+  // Pas le numéro de manche : le chrono en enchaîne seul, deux onglets oubliés interrogeraient le serveur sans fin.
+  const news = state && [state.status, state.players.length, ...(state.round?.attempts ?? [])].join();
   useEffect(() => {
     active.current = Date.now();
   }, [news]);
@@ -290,17 +316,27 @@ export function VersusRoom({ code, lang, universes }: { code: string; lang: Loca
     );
   }
 
+  // Pendant la partie, la saisie et « Prêt » d'abord : à 8, le classement les repousserait sous l'écran d'un téléphone.
+  const live = s.status === "playing";
+  const board = s.race && <RaceBoard state={s} lang={lang} serverNow={serverNow} />;
+
   return (
     <div className="flex flex-col gap-6">
-      <Scoreboard state={s} lang={lang} />
-      <p className="text-sm text-muted">{[...s.slugs.map(setting), t.versusTieRule(s.drawOnTie)].join(" · ")}</p>
+      {!s.race ? <Scoreboard state={s} lang={lang} /> : !live && board}
+      <p className="text-sm text-muted">
+        {[...s.slugs.map(setting), s.race ? t.versusRoundsValue(s.bestOf) : t.versusTieRule(s.drawOnTie), t.versusClockRule(ATTEMPT_MS / 1000)].join(" · ")}
+      </p>
       {s.status === "waiting" ? (
-        <Invite code={code} lang={lang} />
+        <>
+          {s.race && <RaceStart state={s} lang={lang} onChange={refresh} />}
+          <Invite code={code} lang={lang} race={s.race} />
+        </>
       ) : s.status === "finished" ? (
         <Finished state={s} lang={lang} title={title} />
       ) : (
         <Playing key={s.round?.n} state={s} lang={lang} serverNow={serverNow} title={title} onChange={refresh} />
       )}
+      {live && board}
     </div>
   );
 }
@@ -327,15 +363,124 @@ function Scoreboard({ state, lang }: { state: VersusState; lang: Locale }) {
   );
 }
 
-function Invite({ code, lang }: { code: string; lang: Locale }) {
+/** Essais, issue et points d'un joueur de course dans une manche. */
+function outcomeOf(round: RoundView, seat: Seat, lang: Locale) {
+  const t = dictionaries[lang];
+  const n = round.attempts[seat];
+  if (round.timedOut[seat]) return t.versusSideTimedOut(n);
+  if (round.gaveUp[seat]) return t.versusSideGaveUp(n);
+  if (round.found[seat]) return t.versusSideFound(n);
+  return round.ended ? t.versusSideMissed(n) : t.attempts(n);
+}
+
+/** Course : classement général, et où en est chacun dans la manche (ou ce que la dernière lui a rapporté). */
+function RaceBoard({ state, lang, serverNow }: { state: VersusState; lang: Locale; serverNow: number }) {
+  const t = dictionaries[lang];
+  const current = state.round;
+  // Pendant le récap ou à la fin : la dernière manche finie.
+  const round = current && (current.ended || (state.status === "playing" && Date.parse(current.startsAt) <= serverNow)) ? current : state.last;
+  return (
+    <table className="w-full border-l-8 border-brand bg-surface text-left">
+      <caption className="label mb-2 text-left text-muted">
+        {state.status === "waiting" ? t.versusRacePlayers(state.players.length, MAX_RACERS) : t.versusRaceStandings}
+      </caption>
+      <thead className="sr-only">
+        <tr>
+          <th scope="col">{t.versusRacePlace}</th>
+          <th scope="col">{t.versusRacePlayer}</th>
+          <th scope="col">{t.versusRaceStatus}</th>
+          <th scope="col">{t.versusRacePoints}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {state.standings?.map(({ seat, points }, i) => {
+          const p = state.players[seat];
+          const gain = round?.ranking && (RACE_POINTS[round.ranking.indexOf(seat)] ?? 0);
+          return (
+            <tr key={seat} className={`border-b border-line last:border-0 ${seat === state.seat ? "bg-brand/15" : ""}`}>
+              <td className="headline w-10 py-2 pl-4 text-2xl tabular-nums">{i + 1}</td>
+              <td className="w-2/5 max-w-0 truncate px-2 py-2 font-semibold">
+                <span dir="auto">{p.pseudo}</span>
+                {seat === state.seat && <span className="text-xs text-muted"> ({t.versusYou})</span>}
+                {!p.online && <span className="text-xs text-muted"> ({t.versusOffline})</span>}
+              </td>
+              <td className={`px-2 py-2 text-sm ${round?.found[seat] ? "font-semibold" : "text-muted"}`}>{round && outcomeOf(round, seat, lang)}</td>
+              <td className="whitespace-nowrap py-2 pr-4 text-right">
+                {gain !== undefined && <span className="mr-2 text-sm text-muted tabular-nums">+{gain}</span>}
+                <span className="headline text-2xl tabular-nums">{points}</span>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+function RaceStart({ state, lang, onChange }: { state: VersusState; lang: Locale; onChange: () => void }) {
+  const t = dictionaries[lang];
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  if (state.seat !== state.host) return <p role="status" className="text-muted">{t.versusRaceWaitHost(state.players[state.host ?? 0].pseudo)}</p>;
+  async function start() {
+    setBusy(true);
+    const r = await fetch(`/api/versus/${state.code}/start`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang }),
+    }).catch(() => null);
+    setBusy(false);
+    setError(r?.ok ? "" : t.versusError);
+    onChange();
+  }
+  const alone = state.players.length < 2;
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <button type="button" disabled={busy || alone} onClick={start} className="btn btn-brand">
+        {t.versusRaceStart}
+      </button>
+      {alone && <p className="text-sm text-muted">{t.versusRaceAlone}</p>}
+      <p role="alert" className="text-sm text-wrong">
+        {error}
+      </p>
+    </div>
+  );
+}
+
+const secondsLeft = (round: RoundView, seat: Seat, serverNow: number) =>
+  Math.min(ATTEMPT_MS / 1000, Math.max(0, Math.ceil((Date.parse(round.deadlines[seat]) - serverNow) / 1000)));
+
+/** Chrono de l'essai en cours ; c'est le serveur qui décide de la fin. */
+function AttemptClock({ left, lang }: { left: number; lang: Locale }) {
+  const t = dictionaries[lang];
+  const hurry = left <= 10;
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="label text-muted">{t.versusClock}</span>
+        <span role="timer" className={`headline text-3xl tabular-nums ${hurry ? "text-rose-300" : ""}`}>
+          {t.versusSeconds(left)}
+        </span>
+      </div>
+      <div aria-hidden className="h-1.5 bg-surface-2">
+        <div className={`h-full transition-[width] duration-300 ease-linear motion-reduce:transition-none ${hurry ? "bg-rose-300" : "bg-brand"}`} style={{ width: `${(left * 100_000) / ATTEMPT_MS}%` }} />
+      </div>
+      <p role="status" className="min-h-5 text-sm text-rose-300">
+        {hurry && t.versusClockHurry}
+      </p>
+    </div>
+  );
+}
+
+function Invite({ code, lang, race }: { code: string; lang: Locale; race: boolean }) {
   const t = dictionaries[lang];
   const [copied, setCopied] = useState(false);
   const url = typeof location === "undefined" ? "" : `${location.origin}/${lang}/versus/${code}`;
   return (
     <section className="flex flex-col gap-3 bg-surface p-5">
-      <h2 className="headline text-3xl">{t.versusWaiting}…</h2>
-      <p className="text-muted">{t.versusInvite}</p>
-      <input readOnly value={url} onFocus={(e) => e.target.select()} aria-label={t.versusInvite} className={field} />
+      <h2 className="headline text-3xl">{race ? t.versusRaceWaiting : t.versusWaiting}…</h2>
+      <p className="text-muted">{race ? t.versusRaceInvite : t.versusInvite}</p>
+      <input readOnly value={url} onFocus={(e) => e.target.select()} aria-label={race ? t.versusRaceInvite : t.versusInvite} className={field} />
       <button
         type="button"
         className="btn btn-brand"
@@ -397,33 +542,31 @@ function RoundSummary({ round, state, lang, game }: { round: RoundView; state: V
     <section role="status" className="flex items-center gap-4 border-t-8 border-brand bg-surface p-5">
       {answer && <Avatar character={answer} size={72} />}
       <div className="flex flex-col gap-1">
-        <p className="headline text-2xl">{round.winner === null ? t.versusRoundDraw : t.versusRoundWon(state.players[round.winner]?.pseudo ?? "")}</p>
+        <p className="headline text-2xl">{round.winner === null ? (state.race ? t.versusRaceNobody : t.versusRoundDraw) : t.versusRoundWon(state.players[round.winner]?.pseudo ?? "")}</p>
         {answer && <p className="text-muted">{t.versusAnswer(answer.name)}</p>}
       </div>
     </section>
   );
 }
 
-/** Récap d'une manche finie : qui l'emporte, puis les essais des deux joueurs, persos compris. */
+/** Récap d'une manche finie : qui l'emporte, puis les essais des deux joueurs, persos compris (course : les
+ * siens seulement, le classement dit le reste). */
 function RoundRecap({ round, state, lang, game }: { round: RoundView; state: VersusState; lang: Locale; game: Game | null }) {
-  const t = dictionaries[lang];
   const me = state.seat ?? 0;
   const indexById = useMemo(() => new Map(game?.characters.map((c, i) => [c.id, i]) ?? []), [game]);
   const sides: [Seat, RoundView["mine"] | RoundView["theirs"]][] = [
     [me, round.mine],
-    [me === 0 ? 1 : 0, round.theirs],
+    ...(state.race ? [] : [[me === 0 ? 1 : 0, round.theirs] as [Seat, RoundView["theirs"]]]),
   ];
   return (
     <div className="flex flex-col gap-4">
       <RoundSummary round={round} state={state} lang={lang} game={game} />
       {game &&
         sides.map(([seat, rows]) => {
-          const n = rows.length;
-          const outcome = round.found[seat] ? t.versusSideFound(n) : round.gaveUp[seat] ? t.versusSideGaveUp(n) : t.versusSideMissed(n);
           return (
             <section key={seat} className="flex flex-col gap-2">
               <h3 className="label text-muted">
-                <span dir="auto">{state.players[seat]?.pseudo}</span> · {outcome}
+                <span dir="auto">{state.players[seat]?.pseudo}</span> · {outcomeOf(round, seat, lang)}
               </h3>
               <GuessRows
                 game={game}
@@ -439,12 +582,13 @@ function RoundRecap({ round, state, lang, game }: { round: RoundView; state: Ver
 }
 
 /** Couleurs des essais de l'adversaire, sans ses persos. */
-function OpponentRows({ rows, lang }: { rows: RoundView["theirs"]; lang: Locale }) {
+function OpponentRows({ rows, left, lang }: { rows: RoundView["theirs"]; left?: number; lang: Locale }) {
   const t = dictionaries[lang];
   return (
     <section className="flex flex-col gap-2">
       <h3 className="label text-muted">
         {t.versusOpponent} · {t.attempts(rows.length)}
+        {left !== undefined && <span className="tabular-nums"> · {t.versusSeconds(left)}</span>}
       </h3>
       <ul className="flex flex-col gap-1">
         {[...rows].reverse().map((r, i) => (
@@ -490,6 +634,14 @@ function Playing({
   // L'un a trouvé : essais auxquels l'autre a encore droit (même nombre, ou un de moins si le plus rapide gagne).
   const leftFor = (seat: Seat) => Math.max(0, triesLeftLimit(round.found[me] ? round.mine.length : round.theirs.length, state.drawOnTie) - (seat === me ? round.mine.length : round.theirs.length));
 
+  // Manche finie pour moi, pas pour les autres.
+  const waitText = () => {
+    if (round.timedOut[me]) return t.versusTimedOut;
+    if (state.race) return round.found[me] ? t.versusRaceFoundWait(round.mine.length) : t.versusRaceGaveUpWait;
+    if (round.found[me] && !round.ended) return t.versusYouFound(round.mine.length, opponent, leftFor(them));
+    return round.gaveUp[me] && !round.found[me] ? t.versusGaveUpWait : t.versusFoundWait;
+  };
+
   const indexById = useMemo(() => new Map(game?.characters.map((c, i) => [c.id, i]) ?? []), [game]);
   const indexByName = useMemo(() => new Map(game?.characters.map((c, i) => [normalize(c.name), i]) ?? []), [game]);
   const tried = new Set(round.mine.map((r) => r.id));
@@ -525,30 +677,26 @@ function Playing({
       {state.last && startsIn > 0 && <RoundRecap round={state.last} state={state} lang={lang} game={lastGame} />}
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="headline text-3xl">{title(round.slug)}</h2>
-        <span className="label text-muted">{t.versusRound(round.n, state.bestOf)}</span>
+        <span className="label text-muted">{state.race ? t.versusRaceRound(round.n, state.bestOf) : t.versusRound(round.n, state.bestOf)}</span>
       </header>
       {startsIn > 0 ? (
         <div role="status" className="flex flex-wrap items-center gap-4">
           <p className="headline text-4xl tabular-nums">{t.versusStartsIn(startsIn)}</p>
-          {/* Récap entre deux manches : la suite démarre quand les deux sont prêts (30 s au plus). */}
+          {/* Récap entre deux manches : la suite démarre quand tous sont prêts (30 s au plus). */}
           {state.last &&
             (!round.ready[me] ? (
               <button type="button" disabled={pending} onClick={() => post("ready", {})} className="btn btn-brand">
                 {t.versusReady}
               </button>
             ) : (
-              !round.ready[them] && <p className="text-muted">{t.versusReadyWait(opponent)}</p>
+              (state.race || !round.ready[them]) && <p className="text-muted">{state.race ? t.versusRaceReadyWait : t.versusReadyWait(opponent)}</p>
             ))}
         </div>
       ) : !game ? (
         <div aria-hidden className="h-16 bg-surface" />
       ) : done ? (
         <p role="status" className="bg-surface px-5 py-4">
-          {round.found[me] && !round.ended
-            ? t.versusYouFound(round.mine.length, opponent, leftFor(them))
-            : round.gaveUp[me] && !round.found[me]
-              ? t.versusGaveUpWait
-              : t.versusFoundWait}
+          {waitText()}
         </p>
       ) : (
         <form
@@ -558,7 +706,8 @@ function Playing({
           }}
           className="flex flex-col gap-2"
         >
-          {round.found[them] && (
+          <AttemptClock left={secondsLeft(round, me, serverNow)} lang={lang} />
+          {!state.race && round.found[them] && (
             <p role="status" className="border-l-4 border-brand bg-surface px-5 py-3">
               {t.versusTheyFound(opponent, round.theirs.length, leftFor(me), state.drawOnTie)}
             </p>
@@ -609,7 +758,13 @@ function Playing({
           </button>
         </form>
       )}
-      {startsIn <= 0 && <OpponentRows rows={round.theirs} lang={lang} />}
+      {startsIn <= 0 && !state.race && (
+        <OpponentRows
+          rows={round.theirs}
+          left={round.ended || round.found[them] || round.gaveUp[them] ? undefined : secondsLeft(round, them, serverNow)}
+          lang={lang}
+        />
+      )}
       {game && (
         <GuessRows
           game={game}
@@ -642,7 +797,7 @@ function Finished({ state, lang, title }: { state: VersusState; lang: Locale; ti
       {last && <RoundRecap round={last} state={state} lang={lang} game={lastGame} />}
       <section role="status" className="flex flex-col items-center gap-4 border-t-8 border-brand bg-surface px-6 py-8 text-center">
         <p dir="auto" className="headline text-5xl text-balance">
-          {state.winner === null ? "" : youWin ? t.versusYouWin : t.versusWinner(state.players[state.winner]?.pseudo ?? "")}
+          {state.winner === null ? (state.race ? t.versusRaceNoWinner : "") : youWin ? t.versusYouWin : t.versusWinner(state.players[state.winner]?.pseudo ?? "")}
         </p>
         <p className="text-sm text-muted">{last && title(last.slug)}</p>
         {state.record && state.seat !== null && (

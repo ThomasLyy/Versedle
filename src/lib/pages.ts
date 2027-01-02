@@ -21,6 +21,14 @@ export type ChangeKind = keyof typeof changeKinds;
 /** Journal des nouveautés, le plus récent en premier. Ajouter une entrée à chaque mise en ligne notable. */
 export const changelog: { date: string; title: Record<Locale, string>; items: { kind: ChangeKind; fr: string; en: string }[] }[] = [
   {
+    date: "2027-01-02",
+    title: { fr: "Versus : la course jusqu'à 8", en: "Versus: races for up to 8" },
+    items: [
+      { kind: "feature", fr: "Nouveau mode course : de 2 à 8 joueurs dans le même salon, chacun pour soi. Chaque manche rapporte des points selon la place, et le meilleur total gagne.", en: "New race mode: 2 to 8 players in the same room, everyone for themselves. Each round gives points by place, and the best total wins." },
+      { kind: "feature", fr: "En duel comme en course, 60 secondes par essai : passé ce délai, la manche est perdue.", en: "In duels and races alike, 60 seconds per guess: after that, the round is lost." },
+    ],
+  },
+  {
     date: "2026-12-24",
     title: { fr: "Tekken, Street Fighter et SoulCalibur", en: "Tekken, Street Fighter and SoulCalibur" },
     items: [
@@ -396,7 +404,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "Si tu joues en versus",
           body: [
-            "Le versus fonctionne sans compte. Pour faire jouer la partie, nous gardons le pseudo que tu choisis (visible par ton adversaire), tes essais et leur heure, et un cookie propre au salon, strictement nécessaire pour te reconnaître pendant la partie. Le salon et tout son contenu sont effacés après une heure sans activité. Ton navigateur garde seulement le résultat (gagné ou perdu) pour les succès, et le pseudo utilisé, pour le proposer la prochaine fois.",
+            "Le versus fonctionne sans compte. Pour faire jouer la partie, nous gardons le pseudo que tu choisis (visible par les autres joueurs du salon), tes essais et leur heure, et un cookie propre au salon, strictement nécessaire pour te reconnaître pendant la partie. Le salon et tout son contenu sont effacés après une heure sans activité. Ton navigateur garde seulement le résultat (gagné ou perdu) pour les succès, et le pseudo utilisé, pour le proposer la prochaine fois.",
             "Si ton adversaire et toi êtes tous les deux connectés à un compte, le résultat de la partie (date, pseudos, score) est gardé pour votre historique d'affrontements, visible de vous deux seulement. Il est effacé si l'un de vous supprime son compte.",
           ],
         },
@@ -454,7 +462,7 @@ export const pages: Record<InfoPage, Record<Locale, InfoContent>> = {
         {
           heading: "If you play versus",
           body: [
-            "Versus works without an account. To run the game, we keep the username you choose (shown to your opponent), your guesses and their time, and a cookie for that room, strictly needed to recognize you during the game. The room and everything in it are erased after one hour without activity. Your browser only keeps the result (won or lost) for achievements, and the username you used, to suggest it next time.",
+            "Versus works without an account. To run the game, we keep the username you choose (shown to the other players in the room), your guesses and their time, and a cookie for that room, strictly needed to recognize you during the game. The room and everything in it are erased after one hour without activity. Your browser only keeps the result (won or lost) for achievements, and the username you used, to suggest it next time.",
             "If you and your opponent are both signed in, the game's result (date, usernames, score) is kept for your match history, visible only to the two of you. It is erased if either of you deletes their account.",
           ],
         },

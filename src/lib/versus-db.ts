@@ -4,14 +4,19 @@ import { getGame } from "@/games";
 import { localGame } from "@/lib/answers";
 import { compare, todayKey, type Verdict } from "@/lib/game";
 import type { Locale } from "@/lib/i18n";
-import { matchWinner, newCode, drawable, roundResult, type BestOf, type Seat, type Side } from "@/lib/versus";
+import { ATTEMPT_MS, matchWinner, newCode, drawable, raceRanking, roundResult, standings, type Seat, type Side } from "@/lib/versus";
 
-/** Pause entre deux manches, au plus : le récap reste affiché jusqu'à ce que les deux joueurs soient prêts. */
+/** Pause entre deux manches, au plus : le récap reste affiché jusqu'à ce que tous les joueurs soient prêts. */
 const BETWEEN_ROUNDS_MS = 30_000;
-/** Les deux joueurs prêts : la manche suivante démarre après ce décompte. */
+/** Tous prêts : la manche suivante démarre après ce décompte. */
 const READY_MS = 3000;
-/** Sans nouvelle d'un joueur depuis ce délai, l'autre gagne la partie. */
+/** Sans nouvelle d'un joueur depuis ce délai, il est parti. Duel : l'autre gagne la partie. Course : il perd la manche, et la
+ * partie s'arrête s'il ne reste qu'un joueur. */
 const TIMEOUT_MS = 60_000;
+/** Sans nouvelle depuis ce délai : hors ligne. */
+const OFFLINE_MS = 15_000;
+/** Marge du chrono par essai, pour un essai envoyé à la dernière seconde. */
+const GRACE_MS = 1500;
 /** Salon sans activité depuis ce délai : supprimé. */
 const ROOM_TTL = "1 hour";
 
@@ -23,10 +28,15 @@ export type RoundView = {
   winner: Seat | null;
   answer?: string; // seulement une fois la manche finie
   mine: { id: string; verdicts: Verdict[] }[];
-  theirs: { id?: string; verdicts: Verdict[] }[]; // persos de l'adversaire seulement une fois la manche finie
-  gaveUp: [boolean, boolean];
-  found: [boolean, boolean]; // dit dès qu'un joueur trouve : l'autre sait combien d'essais il lui reste
-  ready: [boolean, boolean]; // prêts pour cette manche, pendant la pause qui la précède
+  theirs: { id?: string; verdicts: Verdict[] }[]; // persos de l'adversaire seulement une fois la manche finie ; vide en course
+  // Par siège :
+  attempts: number[];
+  gaveUp: boolean[]; // abandon ou temps écoulé
+  timedOut: boolean[];
+  found: boolean[]; // dit dès qu'un joueur trouve : l'autre sait combien d'essais il lui reste
+  deadlines: string[]; // fin du chrono de l'essai en cours, pour qui joue encore
+  ready: boolean[]; // prêts pour cette manche, pendant la pause qui la précède
+  ranking?: Seat[]; // course, manche finie : du 1er au dernier, abandons absents
 };
 
 export type VersusState = {
@@ -34,12 +44,15 @@ export type VersusState = {
   now: string; // heure du serveur, pour le décompte entre deux manches
   seat: Seat | null; // null : pas (encore) dans ce salon
   status: "waiting" | "playing" | "finished";
-  bestOf: BestOf;
+  race: boolean; // course jusqu'à 8, sinon duel
+  bestOf: number; // course : nombre de manches
   drawOnTie: boolean; // égalité d'essais : manche nulle, sinon le plus rapide gagne
   slugs: string[];
   gen?: number; // palier de générations (Pokémon) ; absent : toutes
   players: { pseudo: string; online: boolean }[];
-  wins: [number, number];
+  wins: number[]; // duel
+  standings?: { seat: Seat; points: number }[]; // course : classement général
+  host?: Seat; // course en attente : qui peut la lancer
   winner: Seat | null;
   round?: RoundView; // dernière manche (en cours, ou à venir pendant la pause)
   last?: RoundView; // manche précédente, finie
@@ -51,10 +64,11 @@ type Room = {
   code: string;
   slugs: string[];
   max_gen: number | null;
-  best_of: BestOf;
+  best_of: number;
+  race: boolean;
   draw_on_tie: boolean;
   status: VersusState["status"];
-  wins: [number, number];
+  wins: number[];
   winner: Seat | null;
   rematch: string | null;
 };
@@ -66,10 +80,14 @@ type Round = {
   started_at: Date;
   ended_at: Date | null;
   winner: Seat | null;
-  gave_up: [boolean, boolean];
-  ready: [boolean, boolean];
+  gave_up: boolean[];
+  timed_out: boolean[];
+  ready: boolean[];
+  ranking: Seat[] | null;
 };
 type Guess = { n: number; seat: Seat; k: number; guess: string; at: Date };
+
+const ROOM = "code, slugs, max_gen, best_of, race, draw_on_tie, status, wins, winner, rematch";
 
 export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 export const newToken = () => randomBytes(32).toString("base64url");
@@ -110,7 +128,7 @@ export async function withRoom<T>(pool: Pool, code: string, fn: (c: PoolClient, 
   const client = await pool.connect();
   try {
     await client.query("begin");
-    const { rows } = await client.query<Room>("select code, slugs, max_gen, best_of, draw_on_tie, status, wins, winner, rematch from versus_rooms where code = $1 for update", [code]);
+    const { rows } = await client.query<Room>(`select ${ROOM} from versus_rooms where code = $1 for update`, [code]);
     if (!rows[0]) {
       await client.query("rollback");
       return null;
@@ -150,7 +168,9 @@ export async function startRound(c: PoolClient, room: Room, n: number, delayMs: 
   );
   const { slug, answer } = draw(room.slugs, new Set(rows.map((r) => `${r.slug}:${r.answer}`)), room.max_gen ?? undefined);
   await c.query(
-    "insert into versus_rounds (code, n, slug, answer, started_at) values ($1, $2, $3, $4, now() + make_interval(secs => $5))",
+    `insert into versus_rounds (code, n, slug, answer, started_at, gave_up, timed_out, ready)
+     select $1, $2, $3, $4, now() + make_interval(secs => $5), f, f, f
+     from (select array_fill(false, array[count(*)::int]) as f from versus_players where code = $1) seats`,
     [room.code, n, slug, answer, delayMs / 1000],
   );
 }
@@ -166,28 +186,31 @@ export async function pruneRooms(pool: Pool) {
 
 /** Crée un salon : le créateur prend le siège 0. Une seule requête (salon et siège ensemble), sur la connexion donnée :
  * la revanche passe celle qui tient déjà le salon verrouillé, sans en prendre une 2e au pool. */
-export async function createRoom(c: Queryable, slugs: string[], bestOf: BestOf, drawOnTie: boolean, pseudo: string, userId: string | null, gen: number | null) {
+export async function createRoom(c: Queryable, slugs: string[], race: boolean, bestOf: number, drawOnTie: boolean, pseudo: string, userId: string | null, gen: number | null) {
   const token = newToken();
   for (let tries = 0; tries < 5; tries++) {
     const code = newCode();
     const { rowCount } = await c.query(
-      `with room as (insert into versus_rooms (code, slugs, best_of, draw_on_tie, max_gen) values ($1, $2, $3, $7, $8) on conflict do nothing returning code)
+      `with room as (insert into versus_rooms (code, slugs, best_of, draw_on_tie, max_gen, race) values ($1, $2, $3, $7, $8, $9) on conflict do nothing returning code)
        insert into versus_players (code, seat, token_hash, pseudo, user_id) select code, 0, $4, $5, $6 from room`,
-      [code, slugs, bestOf, hashToken(token), pseudo, userId, drawOnTie, gen],
+      [code, slugs, bestOf, hashToken(token), pseudo, userId, drawOnTie, gen, race],
     );
     if (rowCount) return { code, token }; // sinon code déjà pris : on en tire un autre
   }
   throw new Error("no free room code");
 }
 
+/** Tout le salon, à l'heure de la base. */
 async function load(c: Queryable, code: string) {
-  const [players, rounds, guesses] = await Promise.all([
+  const [room, players, rounds, guesses] = await Promise.all([
+    c.query<Room & { now: Date }>(`select ${ROOM}, now() as now from versus_rooms where code = $1`, [code]),
     c.query<Player>("select seat, token_hash, pseudo, last_seen, user_id from versus_players where code = $1 order by seat", [code]),
-    c.query<Round>("select n, slug, answer, started_at, ended_at, winner, gave_up, ready from versus_rounds where code = $1 order by n", [code]),
+    c.query<Round>("select n, slug, answer, started_at, ended_at, winner, gave_up, timed_out, ready, ranking from versus_rounds where code = $1 order by n", [code]),
     c.query<Guess>("select n, seat, k, guess, at from versus_guesses where code = $1 order by n, seat, k", [code]),
   ]);
-  return { players: players.rows, rounds: rounds.rows, guesses: guesses.rows };
+  return { room: room.rows[0], players: players.rows, rounds: rounds.rows, guesses: guesses.rows };
 }
+type Data = Awaited<ReturnType<typeof load>>;
 
 /** Siège du porteur du jeton, ou null. */
 export async function seatOf(c: Queryable, code: string, token: string | undefined): Promise<Seat | null> {
@@ -196,18 +219,41 @@ export async function seatOf(c: Queryable, code: string, token: string | undefin
   return rows[0]?.seat ?? null;
 }
 
-/** Sides d'une manche, pour roundResult. */
-function sides(round: Round, guesses: Guess[]): [Side, Side] {
-  return ([0, 1] as const).map((seat) => {
+/** Sides d'une manche, pour roundResult et raceRanking. */
+function sides(round: Round, guesses: Guess[]): Side[] {
+  return round.gave_up.map((gaveUp, seat) => {
     const mine = guesses.filter((g) => g.n === round.n && g.seat === seat);
     const last = mine.at(-1);
     const found = last?.guess === round.answer;
-    return {
-      attempts: mine.length,
-      gaveUp: round.gave_up[seat],
-      ...(found && { foundAt: last!.at.getTime() - round.started_at.getTime() }),
-    };
-  }) as [Side, Side];
+    return { attempts: mine.length, gaveUp, ...(found && { foundAt: last!.at.getTime() - round.started_at.getTime() }) };
+  });
+}
+
+/** Fin du chrono de l'essai en cours : ATTEMPT_MS après le début de la manche ou l'essai précédent. */
+const deadline = (round: Round, guesses: Guess[], seat: Seat) =>
+  (guesses.findLast((g) => g.n === round.n && g.seat === seat)?.at ?? round.started_at).getTime() + ATTEMPT_MS;
+
+/** Ce que le temps a tranché sans que ce soit encore écrit, vu par `seat` (lui est là, puisqu'il appelle).
+ * deserted : tous les autres sont partis. late : ceux qui perdent la manche, chrono écoulé ou partis. */
+function overdue({ room, players, rounds, guesses }: Data, seat: Seat) {
+  const now = room.now.getTime();
+  const gone = (s: Seat) => s !== seat && now - players[s].last_seen.getTime() > TIMEOUT_MS;
+  const round = rounds.at(-1);
+  const live = !!round && !round.ended_at && round.started_at.getTime() <= now;
+  return {
+    deserted: players.every((p) => p.seat === seat || gone(p.seat)),
+    late: !live
+      ? []
+      : sides(round, guesses).flatMap((s, i) =>
+          !s.gaveUp && s.foundAt === undefined && (gone(i) || now > deadline(round, guesses, i) + GRACE_MS) ? [i] : [],
+        ),
+  };
+}
+
+async function finish(c: PoolClient, room: Room, winner: Seat | null) {
+  await c.query("update versus_rooms set status = 'finished', winner = $2 where code = $1", [room.code, winner]);
+  Object.assign(room, { status: "finished", winner });
+  if (!room.race) await recordMatch(c, room.code);
 }
 
 /** Après un essai ou un abandon : clôt la manche si l'issue est jouée, compte la victoire, lance la suivante ou finit la partie. */
@@ -215,16 +261,24 @@ export async function settle(c: PoolClient, room: Room) {
   const { rounds, guesses } = await load(c, room.code);
   const round = rounds.at(-1);
   if (!round || round.ended_at) return;
-  const result = roundResult(sides(round, guesses), room.draw_on_tie);
+  const played = sides(round, guesses);
+  if (room.race) {
+    const ranking = raceRanking(played);
+    if (!ranking) return;
+    await c.query("update versus_rounds set ended_at = now(), winner = $3, ranking = $4 where code = $1 and n = $2", [room.code, round.n, ranking[0] ?? null, ranking]);
+    if (round.n < room.best_of) return startRound(c, room, round.n + 1, BETWEEN_ROUNDS_MS);
+    const [first] = standings([...rounds.slice(0, -1).map((r) => r.ranking ?? []), ranking], played.length);
+    return finish(c, room, first.points ? first.seat : null);
+  }
+  const result = roundResult(played, room.draw_on_tie);
   if (!result.done) return;
   await c.query("update versus_rounds set ended_at = now(), winner = $3 where code = $1 and n = $2", [room.code, round.n, result.winner]);
   // Manche nulle (deux abandons, ou même nombre d'essais si le salon le veut) : rejouée avec un autre perso, sans point.
-  const wins: [number, number] = [...room.wins];
-  if (result.winner !== null) wins[result.winner]++;
-  const winner = matchWinner(wins, room.best_of);
-  await c.query("update versus_rooms set wins = $2, winner = $3, status = $4 where code = $1", [room.code, wins, winner, winner === null ? "playing" : "finished"]);
+  if (result.winner !== null) room.wins[result.winner]++;
+  await c.query("update versus_rooms set wins = $2 where code = $1", [room.code, room.wins]);
+  const winner = matchWinner(room.wins, room.best_of);
   if (winner === null) await startRound(c, room, round.n + 1, BETWEEN_ROUNDS_MS);
-  else await recordMatch(c, room.code);
+  else await finish(c, room, winner);
 }
 
 /** Partie finie entre deux comptes différents : gardée pour leur historique (le salon, lui, est effacé après 1 h). */
@@ -241,16 +295,31 @@ async function recordMatch(c: Queryable, code: string) {
   );
 }
 
-/** Prêt pour la manche n, pendant la pause qui la précède ; les deux prêts : elle démarre dans READY_MS. false si refusé. */
+/** Lance la course : au moins 2 joueurs, et le premier en ligne dans l'ordre d'arrivée (le créateur, ou le suivant s'il est parti). */
+export async function startRace(c: PoolClient, room: Room, seat: Seat): Promise<boolean> {
+  if (!room.race || room.status !== "waiting") return false;
+  const { room: fresh, players } = await load(c, room.code);
+  if (players.length < 2 || hostOf(players, fresh.now) !== seat) return false;
+  await c.query("update versus_rooms set status = 'playing' where code = $1", [room.code]);
+  await startRound(c, room, 1, READY_MS);
+  return true;
+}
+
+const online = (p: Player, now: Date) => now.getTime() - p.last_seen.getTime() < OFFLINE_MS;
+const hostOf = (players: Player[], now: Date): Seat => (players.find((p) => online(p, now)) ?? players[0]).seat;
+
+/** Prêt pour la manche n, pendant la pause qui la précède ; tous prêts : elle démarre dans READY_MS. false si refusé.
+ * En course, on n'attend pas ceux qui sont hors ligne. */
 export async function setReady(c: PoolClient, room: Room, n: number, seat: Seat): Promise<boolean> {
-  const { rows } = await c.query<{ ready: [boolean, boolean] }>(
+  const { rows } = await c.query<{ ready: boolean[] }>(
     `update versus_rounds set ready[$3 + 1] = true
      where code = $1 and n = $2 and started_at > now() and n = (select max(n) from versus_rounds where code = $1)
      returning ready`,
     [room.code, n, seat],
   );
   if (!rows[0]) return false;
-  if (rows[0].ready.every(Boolean)) {
+  const { room: fresh, players } = await load(c, room.code);
+  if (players.every((p) => rows[0].ready[p.seat] || (room.race && !online(p, fresh.now)))) {
     await c.query(
       "update versus_rounds set started_at = least(started_at, now() + make_interval(secs => $3)) where code = $1 and n = $2",
       [room.code, n, READY_MS / 1000],
@@ -259,27 +328,31 @@ export async function setReady(c: PoolClient, room: Room, n: number, seat: Seat)
   return true;
 }
 
-/** Signe de vie du joueur ; règle des 60 s pour l'autre. */
-export async function heartbeat(c: PoolClient, room: Room, seat: Seat | null) {
-  if (seat !== null) await c.query("update versus_players set last_seen = now() where code = $1 and seat = $2", [room.code, seat]);
-  if (room.status !== "playing" || seat === null) return;
-  const { rows } = await c.query<{ stale: boolean }>(
-    "select last_seen < now() - make_interval(secs => $3) as stale from versus_players where code = $1 and seat = $2",
-    [room.code, seat === 0 ? 1 : 0, TIMEOUT_MS / 1000],
-  );
-  // status = 'playing' en base : room peut dater d'avant un settle qui vient de finir la partie, son vainqueur reste.
-  if (!rows[0]?.stale) return;
-  const { rowCount } = await c.query("update versus_rooms set status = 'finished', winner = $2 where code = $1 and status = 'playing'", [room.code, seat]);
-  if (rowCount) await recordMatch(c, room.code);
+/** Signe de vie du joueur, puis application de ce que le temps a tranché (voir overdue). Met room à jour si la partie finit. */
+export async function heartbeat(c: PoolClient, room: Room, seat: Seat) {
+  await c.query("update versus_players set last_seen = now() where code = $1 and seat = $2", [room.code, seat]);
+  if (room.status !== "playing") return;
+  const data = await load(c, room.code);
+  const { deserted, late } = overdue(data, seat);
+  if (deserted) return finish(c, room, seat);
+  if (!late.length) return;
+  const round = data.rounds.at(-1)!;
+  const mark = (flags: boolean[]) => round.gave_up.map((_, s) => !!flags[s] || late.includes(s));
+  await c.query("update versus_rounds set gave_up = $3, timed_out = $4 where code = $1 and n = $2", [room.code, round.n, mark(round.gave_up), mark(round.timed_out)]);
+  await settle(c, room);
 }
 
 /** État du salon vu par un siège : couleurs de l'adversaire, mais ni ses persos ni la réponse avant la fin de la manche. */
-export async function view(c: Queryable, code: string, seat: Seat | null, lang: Locale): Promise<VersusState> {
-  const { rows } = await c.query<Room & { now: Date }>("select code, slugs, max_gen, best_of, draw_on_tie, status, wins, winner, rematch, now() as now from versus_rooms where code = $1", [code]);
-  const room = rows[0];
-  const { players, rounds, guesses } = await load(c, code);
-  const now = room.now.getTime();
+export const view = async (c: Queryable, code: string, seat: Seat | null, lang: Locale) => render(c, await load(c, code), seat, lang);
 
+/** view, et s'il reste à appliquer sous verrou ce que le temps a tranché (heartbeat). */
+export async function poll(c: Queryable, code: string, seat: Seat | null, lang: Locale) {
+  const data = await load(c, code);
+  const { deserted, late } = seat !== null && data.room.status === "playing" ? overdue(data, seat) : { deserted: false, late: [] };
+  return { state: await render(c, data, seat, lang), due: deserted || late.length > 0 };
+}
+
+async function render(c: Queryable, { room, players, rounds, guesses }: Data, seat: Seat | null, lang: Locale): Promise<VersusState> {
   const roundView = (round: Round): RoundView => {
     const game = localGame(round.slug, lang)!;
     const byId = new Map(game.characters.map((ch) => [ch.id, ch]));
@@ -290,7 +363,7 @@ export async function view(c: Queryable, code: string, seat: Seat | null, lang: 
         .map((g) => ({ id: g.guess, verdicts: game.attributes.map((a) => compare(a, byId.get(g.guess)!, answer)) }));
     const ended = !!round.ended_at;
     const me = seat ?? 0;
-    const found = sides(round, guesses).map((s) => s.foundAt !== undefined) as [boolean, boolean];
+    const played = sides(round, guesses);
     return {
       n: round.n,
       slug: round.slug,
@@ -299,10 +372,14 @@ export async function view(c: Queryable, code: string, seat: Seat | null, lang: 
       winner: round.winner,
       ...(ended && { answer: round.answer }),
       mine: rowsOf(me),
-      theirs: rowsOf(me === 0 ? 1 : 0).map((r) => (ended ? r : { verdicts: r.verdicts })),
+      theirs: room.race ? [] : rowsOf(me === 0 ? 1 : 0).map((r) => (ended ? r : { verdicts: r.verdicts })),
+      attempts: played.map((s) => s.attempts),
       gaveUp: round.gave_up,
-      found,
+      timedOut: round.timed_out,
+      found: played.map((s) => s.foundAt !== undefined),
+      deadlines: played.map((_, s) => new Date(deadline(round, guesses, s)).toISOString()),
       ready: round.ready,
+      ...(round.ranking && { ranking: round.ranking }),
     };
   };
 
@@ -310,18 +387,22 @@ export async function view(c: Queryable, code: string, seat: Seat | null, lang: 
   const previous = rounds.filter((r) => r.ended_at).at(-1);
   // Pas dans le salon : seulement qui joue et le score, rien de la manche.
   const inRoom = seat !== null;
-  const record = inRoom && room.status === "finished" ? await headToHead(c, players, seat) : undefined;
+  const record = inRoom && !room.race && room.status === "finished" ? await headToHead(c, players, seat) : undefined;
   return {
-    code,
+    code: room.code,
     now: room.now.toISOString(),
     seat,
     status: room.status,
+    race: room.race,
     bestOf: room.best_of,
     drawOnTie: room.draw_on_tie,
     slugs: room.slugs,
     ...(room.max_gen && { gen: room.max_gen }),
-    players: players.map((p) => ({ pseudo: p.pseudo, online: now - p.last_seen.getTime() < 15_000 })),
+    players: players.map((p) => ({ pseudo: p.pseudo, online: online(p, room.now) })),
     wins: room.wins,
+    // Le vainqueur d'abord : il peut l'être parce que tous les autres sont partis.
+    ...(room.race && { standings: standings(rounds.flatMap((r) => (r.ranking ? [r.ranking] : [])), players.length).sort((a, b) => +(b.seat === room.winner) - +(a.seat === room.winner)) }),
+    ...(room.race && room.status === "waiting" && { host: hostOf(players, room.now) }),
     winner: room.winner,
     ...(inRoom && current && { round: roundView(current) }),
     ...(inRoom && previous && previous !== current && { last: roundView(previous) }),

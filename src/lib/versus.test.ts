@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { games } from "../games/index.ts";
 import { answerId } from "./game.ts";
-import { CODE_ALPHABET, defaultPseudo, drawable, matchWinner, newCode, parseCreate, roundResult, type Side } from "./versus.ts";
+import { CODE_ALPHABET, defaultPseudo, drawable, matchWinner, newCode, parseCreate, raceRanking, roundResult, standings, type Side } from "./versus.ts";
 
 const playing = (attempts: number): Side => ({ attempts, gaveUp: false });
 const found = (attempts: number, foundAt: number): Side => ({ attempts, foundAt, gaveUp: false });
@@ -50,6 +50,29 @@ test("matchWinner : premier à (N+1)/2", () => {
   assert.equal(matchWinner([2, 2], 5), null);
 });
 
+test("raceRanking : essais, puis vitesse ; abandons non classés", () => {
+  assert.deepEqual(raceRanking([found(3, 900), found(2, 5000), found(3, 800), gaveUp(1)]), [1, 2, 0]);
+  assert.deepEqual(raceRanking([gaveUp(), gaveUp(), gaveUp()]), []);
+});
+
+test("raceRanking : fini dès que le dernier en jeu ne peut plus gagner de place", () => {
+  assert.equal(raceRanking([found(2, 100), playing(5), playing(5)]), null); // ils se disputent encore la 2e place
+  assert.equal(raceRanking([found(2, 100), found(5, 100), playing(3)]), null); // en 4, il passerait 2e
+  assert.deepEqual(raceRanking([found(2, 100), found(5, 100), playing(4)]), [0, 1, 2]);
+  assert.deepEqual(raceRanking([gaveUp(2), playing(0), gaveUp()]), [1]); // seul en piste
+  assert.equal(raceRanking([playing(0), playing(0)]), null);
+});
+
+test("standings : points, puis places d'honneur, puis dernière manche", () => {
+  assert.deepEqual(standings([[1, 0], [1]], 3), [{ seat: 1, points: 30 }, { seat: 0, points: 12 }, { seat: 2, points: 0 }]);
+  // 20 points partout : 15 + 5 contre 10 + 10.
+  const tie = standings([[0, 2, 1, 3, 4, 5, 6, 7], [3, 2, 1, 4, 5, 6, 7, 0]], 8);
+  assert.deepEqual(tie.filter((r) => r.points === 20).map((r) => r.seat), [0, 1]);
+  // Mêmes places échangées : la dernière manche départage.
+  assert.deepEqual(standings([[0, 1], [1, 0]], 2).map((r) => r.seat), [1, 0]);
+  assert.deepEqual(standings([], 2).map((r) => r.points), [0, 0]);
+});
+
 test("newCode : 8 caractères lisibles, sans 0 O 1 I L", () => {
   for (let i = 0; i < 1000; i++) {
     const c = newCode();
@@ -60,15 +83,19 @@ test("newCode : 8 caractères lisibles, sans 0 O 1 I L", () => {
 
 test("parseCreate : réglages valides, sinon null", () => {
   const slugs = new Set(["a", "b", "c", "d", "e", "f"]);
-  assert.deepEqual(parseCreate({ slugs: ["a", "b"], bestOf: 3, drawOnTie: false, pseudo: "Lydo" }, slugs), { slugs: ["a", "b"], bestOf: 3, drawOnTie: false, pseudo: "Lydo" });
+  assert.deepEqual(parseCreate({ slugs: ["a", "b"], bestOf: 3, drawOnTie: false, pseudo: "Lydo" }, slugs), { slugs: ["a", "b"], race: false, bestOf: 3, drawOnTie: false, pseudo: "Lydo" });
   // Sans réglage (page d'avant la mise à jour) : manche nulle.
-  assert.deepEqual(parseCreate({ slugs: ["a"], bestOf: 5, pseudo: "Lydo" }, slugs), { slugs: ["a"], bestOf: 5, drawOnTie: true, pseudo: "Lydo" });
+  assert.deepEqual(parseCreate({ slugs: ["a"], bestOf: 5, pseudo: "Lydo" }, slugs), { slugs: ["a"], race: false, bestOf: 5, drawOnTie: true, pseudo: "Lydo" });
+  assert.equal(parseCreate({ slugs: ["a"], race: true, bestOf: 10, pseudo: "Lydo" }, slugs)?.race, true);
   for (const bad of [
     { slugs: [], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["a", "b", "c", "d", "e", "f"], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["a", "a"], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["zzz"], bestOf: 5, pseudo: "Lydo" },
     { slugs: ["a"], bestOf: 4, pseudo: "Lydo" },
+    { slugs: ["a"], bestOf: 10, pseudo: "Lydo" },
+    { slugs: ["a"], race: true, bestOf: 9, pseudo: "Lydo" },
+    { slugs: ["a"], race: "oui", bestOf: 5, pseudo: "Lydo" },
     { slugs: ["a"], bestOf: 5, drawOnTie: "oui", pseudo: "Lydo" },
     { slugs: ["a"], bestOf: 5, pseudo: "ab" },
     { slugs: ["a"], bestOf: 5, pseudo: "Lydo", gen: 9 },
