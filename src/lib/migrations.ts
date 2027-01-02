@@ -101,6 +101,13 @@ export const migrations: { id: number; sql: string }[] = [
   },
   // Palier de générations du salon (gen.ts) ; null : toutes.
   { id: 7, sql: `alter table versus_rooms add column max_gen int` },
+  {
+    // Course jusqu'à 8 (best_of : nombre de manches) et chrono par essai. ranking : sièges classés, pour une manche de course.
+    id: 8,
+    sql: `alter table versus_rooms add column race boolean not null default false;
+    alter table versus_rounds add column ranking int[];
+    alter table versus_rounds add column timed_out boolean[] not null default '{false,false}'`,
+  },
 ];
 
 /** Joue les migrations manquantes, une instance à la fois (verrou consultatif : le conteneur peut démarrer 2 instances). */

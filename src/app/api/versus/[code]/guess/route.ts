@@ -16,6 +16,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
   const result = await withRoom(room.pool, room.code, async (c, r) => {
     const seat = await seatOf(c, r.code, tokenOf(request, r.code));
     if (seat === null) return { status: 403 };
+    await heartbeat(c, r, seat); // d'abord : un essai après la fin du chrono est refusé
     if (r.status !== "playing") return { status: 409 };
     const { rows } = await c.query<{ n: number; slug: string; answer: string; started: boolean; ended: boolean; gave_up: boolean[] }>(
       `select n, slug, answer, started_at <= now() as started, ended_at is not null as ended, gave_up
@@ -30,7 +31,6 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
     if (tried.includes(round.answer) || tried.includes(guess)) return { status: 409 };
     await c.query("insert into versus_guesses (code, n, seat, k, guess) values ($1, $2, $3, $4, $5)", [r.code, n, seat, tried.length, guess]);
     await settle(c, r);
-    await heartbeat(c, r, seat);
     return { state: await view(c, r.code, seat, lang) };
   });
   if (!result) return json({ error: "not found" }, 404);

@@ -3,7 +3,7 @@ import { createRoom, seatOf, withRoom } from "@/lib/versus-db";
 import { json } from "@/lib/http";
 import { roomContext, tokenCookie, tokenOf } from "@/lib/versus-http";
 
-/** Revanche : POST → { code } d'un nouveau salon aux mêmes réglages (créé une seule fois ; l'autre joueur le rejoint). */
+/** Revanche : POST → { code } d'un nouveau salon aux mêmes réglages (créé une seule fois ; les autres le rejoignent). */
 export async function POST(request: Request, ctx: RouteContext<"/api/versus/[code]/rematch">) {
   const room = await roomContext(ctx);
   if (room.error) return room.error;
@@ -13,7 +13,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/versus/[cod
     if (seat === null || r.status !== "finished") return { status: 409 };
     if (r.rematch) return { code: r.rematch };
     const { rows } = await c.query<{ pseudo: string }>("select pseudo from versus_players where code = $1 and seat = $2", [r.code, seat]);
-    const created = await createRoom(c, r.slugs, r.best_of, r.draw_on_tie, rows[0].pseudo, user, r.max_gen);
+    const created = await createRoom(c, r.slugs, r.race, r.best_of, r.draw_on_tie, rows[0].pseudo, user, r.max_gen);
     await c.query("update versus_rooms set rematch = $2 where code = $1", [r.code, created.code]);
     return created;
   });

@@ -21,6 +21,7 @@ const mods = {} as {
   giveUp: typeof import("../app/api/versus/[code]/give-up/route.ts");
   rematch: typeof import("../app/api/versus/[code]/rematch/route.ts");
   ready: typeof import("../app/api/versus/[code]/ready/route.ts");
+  start: typeof import("../app/api/versus/[code]/start/route.ts");
   versusDb: typeof import("./versus-db.ts");
 };
 
@@ -58,6 +59,7 @@ before(async () => {
     giveUp: await import("../app/api/versus/[code]/give-up/route.ts"),
     rematch: await import("../app/api/versus/[code]/rematch/route.ts"),
     ready: await import("../app/api/versus/[code]/ready/route.ts"),
+    start: await import("../app/api/versus/[code]/start/route.ts"),
     versusDb: await import("./versus-db.ts"),
   });
 });
@@ -150,19 +152,19 @@ test("palier de générations : jamais enregistré au classement", { skip }, asy
   assert.equal(await count(), before);
 });
 
-test("versus : partie complète, spectateur, salon complet, égalité, prêt, abandon refusé après la fin, revanche, historique", { skip, timeout: 30_000 }, async () => {
-  const call = async (handler: (r: Request, ctx: never) => Promise<Response>, path: string, opts: { body?: unknown; cookie?: string; code?: string } = {}) => {
-    const res = await handler(
-      new Request(`http://localhost${path}`, {
-        method: opts.body === undefined ? "GET" : "POST",
-        headers: { "content-type": "application/json", ...(opts.cookie && { cookie: opts.cookie }) },
-        ...(opts.body !== undefined && { body: JSON.stringify(opts.body) }),
-      }),
-      { params: Promise.resolve({ code: opts.code ?? "" }) } as never,
-    );
-    return { status: res.status, body: await res.json(), cookie: res.headers.get("set-cookie")?.split(";")[0] };
-  };
+const call = async (handler: (r: Request, ctx: never) => Promise<Response>, path: string, opts: { body?: unknown; cookie?: string; code?: string } = {}) => {
+  const res = await handler(
+    new Request(`http://localhost${path}`, {
+      method: opts.body === undefined ? "GET" : "POST",
+      headers: { "content-type": "application/json", ...(opts.cookie && { cookie: opts.cookie }) },
+      ...(opts.body !== undefined && { body: JSON.stringify(opts.body) }),
+    }),
+    { params: Promise.resolve({ code: opts.code ?? "" }) } as never,
+  );
+  return { status: res.status, body: await res.json(), cookie: res.headers.get("set-cookie")?.split(";")[0] };
+};
 
+test("versus : partie complète, spectateur, salon complet, égalité, prêt, abandon refusé après la fin, revanche, historique", { skip, timeout: 30_000 }, async () => {
   const created = await call(mods.create.POST, "/api/versus", { body: { slugs: ["pokemon"], bestOf: 5, drawOnTie: false, pseudo: "Alice" } });
   assert.equal(created.status, 200);
   const code = created.body.code as string;
@@ -283,4 +285,120 @@ test("versus : partie complète, spectateur, salon complet, égalité, prêt, ab
   }
   await call(mods.join.POST, `/api/versus/${room}/join`, { code: room, body: { pseudo: "Bobby", lang: "en" } });
   assert.equal((await pool.query("select answer from versus_rounds where code = $1 and n = 1", [room])).rows[0].answer, ids.at(-1));
+});
+
+/** Fait comme si la manche n avait commencé il y a `secs` secondes (et ses essais aussi). */
+const age = async (code: string, n: number, secs: number) => {
+  await pool.query("update versus_rounds set started_at = now() - make_interval(secs => $3) where code = $1 and n = $2", [code, n, secs]);
+  await pool.query("update versus_guesses set at = now() - make_interval(secs => $3) where code = $1 and n = $2", [code, n, secs]);
+};
+const answerOf = async (code: string, n: number) =>
+  (await pool.query<{ answer: string }>("select answer from versus_rounds where code = $1 and n = $2", [code, n])).rows[0].answer;
+
+test("versus : 60 s sans essai, la manche est perdue (pas la partie)", { skip, timeout: 30_000 }, async () => {
+  const created = await call(mods.create.POST, "/api/versus", { body: { slugs: ["pokemon"], bestOf: 3, pseudo: "Alice" } });
+  const code = created.body.code as string;
+  const a = created.cookie!;
+  const b = (await call(mods.join.POST, `/api/versus/${code}/join`, { code, body: { pseudo: "Bobby", lang: "en" } })).cookie!;
+  const state = (cookie: string) => call(mods.state.GET, `/api/versus/${code}?lang=en`, { code, cookie });
+  const guess = (cookie: string, n: number, guess: string) => call(mods.guess.POST, `/api/versus/${code}/guess`, { code, cookie, body: { n, guess, lang: "en" } });
+
+  // 55 s : rien. Un essai relance le chrono de son auteur seulement.
+  await age(code, 1, 55);
+  const wrong = (await answerOf(code, 1)) === "Pikachu" ? "Mew" : "Pikachu";
+  const after = await guess(a, 1, wrong);
+  assert.equal(after.body.round.ended, false);
+  assert.ok(Date.parse(after.body.round.deadlines[0]) - Date.parse(after.body.round.deadlines[1]) > 50_000);
+
+  // Bobby dépasse son minute, Alice vient de jouer : manche pour Alice, la partie continue.
+  await pool.query("update versus_rounds set started_at = now() - interval '62 seconds' where code = $1", [code]);
+  const late = await state(a);
+  assert.deepEqual([late.body.status, late.body.wins, late.body.last.timedOut, late.body.last.winner], ["playing", [1, 0], [false, true], 0]);
+
+  // Un essai envoyé après la fin du chrono est refusé, même si personne n'a interrogé le salon entre-temps.
+  await age(code, 2, 62);
+  await pool.query("insert into versus_guesses (code, n, seat, k, guess) values ($1, 2, 0, 0, $2)", [code, (await answerOf(code, 2)) === "Pikachu" ? "Mew" : "Pikachu"]);
+  assert.equal((await guess(b, 2, await answerOf(code, 2))).status, 409);
+  const end = await state(b);
+  assert.deepEqual([end.body.status, end.body.winner], ["finished", 0]);
+});
+
+test("versus : course à 8, lancement, points, abandon, joueurs partis, revanche", { skip, timeout: 30_000 }, async () => {
+  const open = async (bestOf: number, others: number) => {
+    const created = await call(mods.create.POST, "/api/versus", { body: { slugs: ["pokemon"], race: true, bestOf, pseudo: "Alice" } });
+    const code = created.body.code as string;
+    const cookies = [created.cookie!];
+    for (let i = 1; i <= others; i++) cookies.push((await call(mods.join.POST, `/api/versus/${code}/join`, { code, body: { pseudo: `Joueur${i}`, lang: "en" } })).cookie!);
+    return { code, cookies };
+  };
+  const post = (name: "start" | "guess" | "giveUp" | "ready", code: string, cookie: string, body: object = {}) =>
+    call(mods[name].POST, `/api/versus/${code}/x`, { code, cookie, body: { lang: "en", ...body } });
+
+  const { code, cookies } = await open(3, 7);
+  assert.equal(new Set(cookies).size, 8);
+  const ninth = () => call(mods.join.POST, `/api/versus/${code}/join`, { code, body: { pseudo: "Neuvieme", lang: "en" } });
+  assert.equal((await ninth()).status, 409);
+  const state = (i: number) => call(mods.state.GET, `/api/versus/${code}?lang=en`, { code, cookie: cookies[i] });
+  const lobby = await state(3);
+  assert.deepEqual([lobby.body.status, lobby.body.seat, lobby.body.host, lobby.body.players.length], ["waiting", 3, 0, 8]);
+  // La place d'un joueur parti depuis plus de 2 min est reprise.
+  await pool.query("update versus_players set last_seen = now() - interval '3 minutes' where code = $1 and seat = 5", [code]);
+  const replaced = await ninth();
+  assert.deepEqual([replaced.status, replaced.body.seat, replaced.body.players.length], [200, 5, 8]);
+  assert.equal((await state(5)).body.seat, null);
+  cookies[5] = replaced.cookie!;
+
+  assert.equal((await post("start", code, cookies[1])).status, 409); // pas le créateur
+  assert.equal((await post("start", code, cookies[0])).status, 200);
+  assert.equal((await post("start", code, cookies[0])).status, 409);
+
+  for (let n = 1; n <= 3; n++) {
+    await age(code, n, 1);
+    const answer = await answerOf(code, n);
+    const wrong = ["Pikachu", "Mew", "Ditto"].filter((g) => g !== answer);
+    // 0 trouve en 2, 1 et 2 en 1 (1 plus rapide), 3 abandonne, 4 à 6 ne jouent pas, 7 a essayé deux fois.
+    await post("guess", code, cookies[1], { n, guess: answer });
+    await post("guess", code, cookies[2], { n, guess: answer });
+    await post("guess", code, cookies[0], { n, guess: wrong[0] });
+    await post("guess", code, cookies[0], { n, guess: answer });
+    await post("giveUp", code, cookies[3], { n });
+    await post("guess", code, cookies[7], { n, guess: wrong[0] });
+    const mid = await post("guess", code, cookies[7], { n, guess: wrong[1] });
+    assert.equal(mid.body.round.ended, false);
+    assert.deepEqual(mid.body.round.attempts, [2, 1, 1, 0, 0, 0, 0, 2]);
+    assert.deepEqual(mid.body.round.theirs, []);
+    assert.equal(mid.body.round.answer, undefined);
+    // 4, 5 et 6 dépassent la minute : il ne reste que 7, qui ne peut plus gagner de place.
+    await pool.query("update versus_rounds set started_at = now() - interval '62 seconds' where code = $1 and n = $2", [code, n]);
+    const done = (await state(0)).body;
+    const ended = n < 3 ? done.last : done.round;
+    assert.deepEqual(ended.ranking, [1, 2, 0, 7]);
+    assert.deepEqual(ended.timedOut, [false, false, false, false, true, true, true, false]);
+    assert.deepEqual(done.standings.slice(0, 5).map((s: { points: number }) => s.points), [15 * n, 12 * n, 10 * n, 9 * n, 0]);
+    if (n < 3) {
+      // Prêts : on n'attend pas les joueurs hors ligne.
+      await pool.query("update versus_players set last_seen = now() - interval '20 seconds' where code = $1 and seat = 6", [code]);
+      for (let i = 0; i < 6; i++) await post("ready", code, cookies[i], { n: n + 1 });
+      const ready = (await post("ready", code, cookies[7], { n: n + 1 })).body;
+      assert.ok(Date.parse(ready.round.startsAt) - Date.parse(ready.now) <= 3000);
+    }
+  }
+  const end = (await state(2)).body;
+  assert.deepEqual([end.status, end.winner, end.record], ["finished", 1, undefined]);
+  // Revanche : encore une course, de même longueur.
+  const again = await call(mods.rematch.POST, `/api/versus/${code}/rematch`, { code, cookie: cookies[2], body: {} });
+  assert.deepEqual((await pool.query("select race, best_of from versus_rooms where code = $1", [again.body.code])).rows, [{ race: true, best_of: 3 }]);
+
+  // Un joueur parti perd les manches sans qu'on attende une minute ; s'il ne reste qu'un joueur, il gagne.
+  const small = await open(5, 2);
+  await post("start", small.code, small.cookies[0]);
+  await age(small.code, 1, 1);
+  await pool.query("update versus_players set last_seen = now() - interval '2 minutes' where code = $1 and seat = 1", [small.code]);
+  const look = (i: number) => call(mods.state.GET, `/api/versus/${small.code}?lang=en`, { code: small.code, cookie: small.cookies[i] });
+  const gone = (await look(0)).body;
+  assert.deepEqual([gone.status, gone.round.timedOut], ["playing", [false, true, false]]);
+  await pool.query("update versus_players set last_seen = now() - interval '2 minutes' where code = $1 and seat = 0", [small.code]);
+  const alone = (await look(2)).body;
+  assert.deepEqual([alone.status, alone.winner], ["finished", 2]);
+  assert.equal((await pool.query("select 1 from versus_matches where code = $1 or code = $2", [code, small.code])).rowCount, 0);
 });
